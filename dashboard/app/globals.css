@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: #0f172a; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button { font: inherit; color: inherit; background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+button:hover { background: #334155; }
+button.active { background: #2563eb; border-color: #3b82f6; }
+label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+input[type="range"] { width: 100%; }
+.panel { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.pill.mavsdk { background: #064e3b; color: #6ee7b7; }
+.pill.gazebo { background: #78350f; color: #fcd34d; }
+.pill.stale { background: #7f1d1d; color: #fca5a5; }
+.pill.init { background: #334155; color: #94a3b8; }

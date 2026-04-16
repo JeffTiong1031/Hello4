@@ -1,0 +1,787 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+    <asset>
+        <contributor>
+            <authoring_tool>SketchUp 21.0.0</authoring_tool>
+        </contributor>
+        <created>2026-03-09T08:39:02Z</created>
+        <modified>2026-03-09T08:39:02Z</modified>
+        <unit meter="0.0254" name="inch"/>
+        <up_axis>Z_UP</up_axis>
+    </asset>
+    <library_cameras>
+        <camera id="ID1" name="skp_camera_Last_Saved_SketchUp_View">
+            <optics>
+                <technique_common>
+                    <perspective>
+                        <yfov>35</yfov>
+                        <aspect_ratio>0</aspect_ratio>
+                        <znear>1</znear>
+                        <zfar>1000</zfar>
+                    </perspective>
+                </technique_common>
+            </optics>
+        </camera>
+    </library_cameras>
+    <library_visual_scenes>
+        <visual_scene id="ID2">
+            <node name="SketchUp">
+                <instance_geometry url="#ID114">
+                    <bind_material>
+                        <technique_common>
+                            <instance_material symbol="Material2" target="#ID12">
+                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                            </instance_material>
+                        </technique_common>
+                    </bind_material>
+                </instance_geometry>
+                <node name="skp_camera_Last_Saved_SketchUp_View">
+                    <matrix>0.5470492 0.4400403 -0.7121108 -2623.189 -0.8371005 0.2875684 -0.4653678 -4021.443 -5.551115e-17 0.8506873 0.525672 3583.201 0 0 0 1</matrix>
+                    <instance_camera url="#ID1"/>
+                </node>
+                <node id="ID3" name="SketchUp_Instance_0">
+                    <matrix>4.499329e-11 -90.0536 0 7513.448 53.16021 7.621881e-11 0 -2217.66 0 0 15.7248 7.105427e-15 0 0 0 1</matrix>
+                    <instance_node url="#ID4"/>
+                </node>
+                <node id="ID92" name="SketchUp_Instance_1">
+                    <matrix>4.499329e-11 -90.0536 0 11270.17 53.16021 7.621881e-11 0 -2217.66 0 0 15.7248 7.105427e-15 0 0 0 1</matrix>
+                    <instance_node url="#ID4"/>
+                </node>
+                <node id="ID93" name="SketchUp_Instance_2">
+                    <matrix>4.499329e-11 -90.0536 0 3756.724 53.16021 7.621881e-11 0 -2217.66 0 0 15.7248 7.105427e-15 0 0 0 1</matrix>
+                    <instance_node url="#ID4"/>
+                </node>
+                <node id="ID94" name="SketchUp_Instance_3">
+                    <matrix>1 0 0 5178.825 0 1 0 -4.219663 0 0 1 7.634313 0 0 0 1</matrix>
+                    <instance_node url="#ID95"/>
+                </node>
+            </node>
+        </visual_scene>
+    </library_visual_scenes>
+    <library_nodes>
+        <node id="ID4" name="GTAIV_Styled_Road">
+            <instance_geometry url="#ID5">
+                <bind_material>
+                    <technique_common>
+                        <instance_material symbol="Material2" target="#ID7">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material3" target="#ID12">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                    </technique_common>
+                </bind_material>
+            </instance_geometry>
+            <instance_geometry url="#ID17">
+                <bind_material>
+                    <technique_common>
+                        <instance_material symbol="Material2" target="#ID18">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material3" target="#ID12">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                    </technique_common>
+                </bind_material>
+            </instance_geometry>
+            <instance_geometry url="#ID32">
+                <bind_material>
+                    <technique_common>
+                        <instance_material symbol="Material2" target="#ID33">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material3" target="#ID43">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material4" target="#ID12">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                    </technique_common>
+                </bind_material>
+            </instance_geometry>
+            <instance_geometry url="#ID52">
+                <bind_material>
+                    <technique_common>
+                        <instance_material symbol="Material2" target="#ID18">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material3" target="#ID12">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                    </technique_common>
+                </bind_material>
+            </instance_geometry>
+            <instance_geometry url="#ID62">
+                <bind_material>
+                    <technique_common>
+                        <instance_material symbol="Material2" target="#ID43">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material3" target="#ID63">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material4" target="#ID12">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                    </technique_common>
+                </bind_material>
+            </instance_geometry>
+            <instance_geometry url="#ID77">
+                <bind_material>
+                    <technique_common>
+                        <instance_material symbol="Material2" target="#ID78">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                        <instance_material symbol="Material3" target="#ID12">
+                            <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                        </instance_material>
+                    </technique_common>
+                </bind_material>
+            </instance_geometry>
+        </node>
+        <node id="ID95" name="Meio_Fio">
+            <node id="ID96" name="group_0">
+                <matrix>1 0 0 -46.69885 0 1 0 0 0 0 1 -1.546435e-17 0 0 0 1</matrix>
+                <instance_geometry url="#ID97">
+                    <bind_material>
+                        <technique_common>
+                            <instance_material symbol="Material2" target="#ID98">
+                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                            </instance_material>
+                            <instance_material symbol="Material3" target="#ID12">
+                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                            </instance_material>
+                            <instance_material symbol="Material4" target="#ID108">
+                                <bind_vertex_input semantic="UVSET0" input_semantic="TEXCOORD" input_set="0"/>
+                            </instance_material>
+                        </technique_common>
+                    </bind_material>
+                </instance_geometry>
+            </node>
+        </node>
+    </library_nodes>
+    <library_geometries>
+        <geometry id="ID5">
+            <mesh>
+                <source id="ID8">
+                    <float_array id="ID14" count="24">41.71654 0 0 41.65012 41.71654 0 41.65012 0 0 41.71654 41.71654 0 41.71654 41.71654 0 41.65012 41.71654 0 41.65012 0 0 41.71654 0 0</float_array>
+                    <technique_common>
+                        <accessor count="8" source="#ID14" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID9">
+                    <float_array id="ID15" count="24">0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+                    <technique_common>
+                        <accessor count="8" source="#ID15" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID10">
+                    <Name_array id="ID16" count="0"/>
+                    <technique_common>
+                        <accessor count="0" source="#ID16" stride="1">
+                            <param name="skp_material" type="Name"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID11">
+                    <input semantic="POSITION" source="#ID8"/>
+                    <input semantic="NORMAL" source="#ID9"/>
+                </vertices>
+                <triangles count="2" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID11"/>
+                    <p>0 1 2 1 0 3</p>
+                </triangles>
+                <lines count="4" material="Material3">
+                    <input offset="0" semantic="VERTEX" source="#ID11"/>
+                    <p>4 5 6 5 6 7 7 4</p>
+                </lines>
+            </mesh>
+        </geometry>
+        <geometry id="ID17">
+            <mesh>
+                <source id="ID23">
+                    <float_array id="ID28" count="24">7.191437 0 0.6023622 0 41.71654 0.6023622 0 0 0.6023622 7.191437 41.71654 0.6023622 0 0 0.6023622 7.191437 0 0.6023622 7.191437 41.71654 0.6023622 0 41.71654 0.6023622</float_array>
+                    <technique_common>
+                        <accessor count="8" source="#ID28" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID24">
+                    <float_array id="ID29" count="24">0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+                    <technique_common>
+                        <accessor count="8" source="#ID29" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID25">
+                    <Name_array id="ID31" count="0"/>
+                    <technique_common>
+                        <accessor count="0" source="#ID31" stride="1">
+                            <param name="skp_material" type="Name"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID27">
+                    <float_array id="ID30" count="8">0.9999991 1.00304 3.577392e-06 6.8039 -1.878051e-06 1.003037 1.000005 6.803902</float_array>
+                    <technique_common>
+                        <accessor count="4" source="#ID30" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID26">
+                    <input semantic="POSITION" source="#ID23"/>
+                    <input semantic="NORMAL" source="#ID24"/>
+                </vertices>
+                <triangles count="2" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID26"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID27"/>
+                    <p>0 0 1 1 2 2 1 1 0 0 3 3</p>
+                </triangles>
+                <lines count="4" material="Material3">
+                    <input offset="0" semantic="VERTEX" source="#ID26"/>
+                    <p>4 5 5 6 6 7 7 4</p>
+                </lines>
+            </mesh>
+        </geometry>
+        <geometry id="ID32">
+            <mesh>
+                <source id="ID38">
+                    <float_array id="ID48" count="72">7.191437 0 0.6023622 0 0 0 7.191437 0 0 0 0 0.6023622 0 0 0 7.191437 0 0 7.191437 0 0.6023622 0 0 0.6023622 7.191437 41.71654 0 7.191437 0 0.6023622 7.191437 0 0 7.191437 41.71654 0.6023622 7.191437 41.71654 0 7.191437 41.71654 0.6023622 0 41.71654 0.6023622 0 0 0 0 0 0.6023622 0 41.71654 0 0 41.71654 0 0 41.71654 0.6023622 0 41.71654 0.6023622 7.191437 41.71654 0 0 41.71654 0 7.191437 41.71654 0.6023622</float_array>
+                    <technique_common>
+                        <accessor count="24" source="#ID48" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID39">
+                    <float_array id="ID49" count="72">0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 -1 -0 -0 -1 -0 -0 -1 -0 -0 -1 -0 -0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0</float_array>
+                    <technique_common>
+                        <accessor count="24" source="#ID49" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID40">
+                    <Name_array id="ID51" count="0"/>
+                    <technique_common>
+                        <accessor count="0" source="#ID51" stride="1">
+                            <param name="skp_material" type="Name"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID42">
+                    <float_array id="ID50" count="30">1 1 0 0 1 0 0 1 41.72644 0 4.480008e-07 0.6025048 41.72644 0.6025048 -9.438391 0.5913782 31.51721 0 31.51721 0.5913782 -9.438391 0 5.98161 0.6105933 -1.308091 0 5.981609 0 -1.308091 0.6105933</float_array>
+                    <technique_common>
+                        <accessor count="15" source="#ID50" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID41">
+                    <input semantic="POSITION" source="#ID38"/>
+                    <input semantic="NORMAL" source="#ID39"/>
+                </vertices>
+                <triangles count="2" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID41"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID42"/>
+                    <p>0 0 1 1 2 2 1 1 0 0 3 3</p>
+                </triangles>
+                <lines count="12" material="Material4">
+                    <input offset="0" semantic="VERTEX" source="#ID41"/>
+                    <p>4 5 5 6 7 6 4 7 5 12 12 13 6 13 18 4 19 7 18 19 12 18 13 19</p>
+                </lines>
+                <triangles count="6" material="Material3">
+                    <input offset="0" semantic="VERTEX" source="#ID41"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID42"/>
+                    <p>8 4 9 5 10 1 9 5 8 4 11 6 14 7 15 8 16 9 15 8 14 7 17 10 20 11 21 12 22 13 21 12 20 11 23 14</p>
+                </triangles>
+            </mesh>
+        </geometry>
+        <geometry id="ID52">
+            <mesh>
+                <source id="ID53">
+                    <float_array id="ID58" count="24">41.65012 0 0.6023622 34.45868 41.71654 0.6023622 34.45868 0 0.6023622 41.65012 41.71654 0.6023622 34.45868 0 0.6023622 41.65012 0 0.6023622 41.65012 41.71654 0.6023622 34.45868 41.71654 0.6023622</float_array>
+                    <technique_common>
+                        <accessor count="8" source="#ID58" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID54">
+                    <float_array id="ID59" count="24">0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0</float_array>
+                    <technique_common>
+                        <accessor count="8" source="#ID59" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID55">
+                    <Name_array id="ID61" count="0"/>
+                    <technique_common>
+                        <accessor count="0" source="#ID61" stride="1">
+                            <param name="skp_material" type="Name"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID57">
+                    <float_array id="ID60" count="8">12.99809 8.997866 14.00705 3.14521 14.00707 8.997893 12.99806 3.145183</float_array>
+                    <technique_common>
+                        <accessor count="4" source="#ID60" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID56">
+                    <input semantic="POSITION" source="#ID53"/>
+                    <input semantic="NORMAL" source="#ID54"/>
+                </vertices>
+                <triangles count="2" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID56"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID57"/>
+                    <p>0 0 1 1 2 2 1 1 0 0 3 3</p>
+                </triangles>
+                <lines count="4" material="Material3">
+                    <input offset="0" semantic="VERTEX" source="#ID56"/>
+                    <p>4 5 5 6 6 7 7 4</p>
+                </lines>
+            </mesh>
+        </geometry>
+        <geometry id="ID62">
+            <mesh>
+                <source id="ID68">
+                    <float_array id="ID73" count="72">41.65012 0 0.6023622 34.45868 0 0 41.65012 0 0 34.45868 0 0.6023622 34.45868 0 0 41.65012 0 0 41.65012 0 0.6023622 34.45868 0 0.6023622 41.65012 41.71654 0 41.65012 0 0.6023622 41.65012 0 0 41.65012 41.71654 0.6023622 41.65012 41.71654 0 41.65012 41.71654 0.6023622 34.45868 41.71654 0.6023622 34.45868 0 0 34.45868 0 0.6023622 34.45868 41.71654 0 34.45868 41.71654 0 34.45868 41.71654 0.6023622 34.45868 41.71654 0.6023622 41.65012 41.71654 0 34.45868 41.71654 0 41.65012 41.71654 0.6023622</float_array>
+                    <technique_common>
+                        <accessor count="24" source="#ID73" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID69">
+                    <float_array id="ID74" count="72">0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 -1 -0 -0 -1 -0 -0 -1 -0 -0 -1 -0 -0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0</float_array>
+                    <technique_common>
+                        <accessor count="24" source="#ID74" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID70">
+                    <Name_array id="ID76" count="0"/>
+                    <technique_common>
+                        <accessor count="0" source="#ID76" stride="1">
+                            <param name="skp_material" type="Name"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID72">
+                    <float_array id="ID75" count="30">1 1 0 0 1 0 0 1 42.18686 0 3.289778e-07 0.6091531 42.18686 0.6091531 -35.29588 0.5819991 5.010412 0 5.010412 0.5819991 -35.29588 0 -5.23622 0.5842553 -12.21146 0 -5.23622 0 -12.21146 0.5842553</float_array>
+                    <technique_common>
+                        <accessor count="15" source="#ID75" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID71">
+                    <input semantic="POSITION" source="#ID68"/>
+                    <input semantic="NORMAL" source="#ID69"/>
+                </vertices>
+                <triangles count="2" material="Material3">
+                    <input offset="0" semantic="VERTEX" source="#ID71"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID72"/>
+                    <p>0 0 1 1 2 2 1 1 0 0 3 3</p>
+                </triangles>
+                <lines count="12" material="Material4">
+                    <input offset="0" semantic="VERTEX" source="#ID71"/>
+                    <p>4 5 5 6 7 6 4 7 5 12 12 13 6 13 18 4 19 7 18 19 12 18 13 19</p>
+                </lines>
+                <triangles count="6" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID71"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID72"/>
+                    <p>8 4 9 5 10 1 9 5 8 4 11 6 14 7 15 8 16 9 15 8 14 7 17 10 20 11 21 12 22 13 21 12 20 11 23 14</p>
+                </triangles>
+            </mesh>
+        </geometry>
+        <geometry id="ID77">
+            <mesh>
+                <source id="ID83">
+                    <float_array id="ID88" count="36">20.82506 0 0 7.191437 41.71654 0 7.191437 0 0 20.82506 41.71654 0 7.191437 0 0 20.82506 0 0 20.82506 41.71654 0 7.191437 41.71654 0 34.45868 0 0 34.45868 41.71654 0 34.45868 41.71654 0 34.45868 0 0</float_array>
+                    <technique_common>
+                        <accessor count="12" source="#ID88" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID84">
+                    <float_array id="ID89" count="36">0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 0 0 0 0</float_array>
+                    <technique_common>
+                        <accessor count="12" source="#ID89" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID85">
+                    <Name_array id="ID91" count="0"/>
+                    <technique_common>
+                        <accessor count="0" source="#ID91" stride="1">
+                            <param name="skp_material" type="Name"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID87">
+                    <float_array id="ID90" count="16">2.999164 5.803136 4 2.740748 4 5.803135 2.999165 2.740749 8.00002 3.571628 7.001485 6.626965 7.001484 3.571626 8.000021 6.626967</float_array>
+                    <technique_common>
+                        <accessor count="8" source="#ID90" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID86">
+                    <input semantic="POSITION" source="#ID83"/>
+                    <input semantic="NORMAL" source="#ID84"/>
+                </vertices>
+                <triangles count="4" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID86"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID87"/>
+                    <p>0 0 1 1 2 2 1 1 0 0 3 3 8 4 3 5 0 6 3 5 8 4 9 7</p>
+                </triangles>
+                <lines count="7" material="Material3">
+                    <input offset="0" semantic="VERTEX" source="#ID86"/>
+                    <p>4 5 6 5 6 7 4 7 10 6 5 11 10 11</p>
+                </lines>
+            </mesh>
+        </geometry>
+        <geometry id="ID97">
+            <mesh>
+                <source id="ID103">
+                    <float_array id="ID110" count="1704">327.6873 0.1846107 6.500108 327.8402 0 5.815176 330.0872 0 6.31362 327.6873 0.1846107 6.500108 327.8402 0 5.815176 330.0872 0 6.31362 325.6558 0.1846107 5.815176 325.8547 0 5.134289 325.6558 0.1846107 5.815176 325.8547 0 5.134289 334.6368 1.786528e-16 6.496063 315.2427 0 0 334.6368 3.553542e-16 0 315.2427 0 0.5862637 325.8547 0 5.134289 327.8402 0 5.815176 330.0872 0 6.31362 331.9936 0 6.496063 334.6368 3.553542e-16 0 315.2427 0 0 334.6368 1.786528e-16 6.496063 331.9936 0 6.496063 315.2427 0 0.5862637 330.0411 0.1846107 7.001512 330.0411 0.1846107 7.001512 325.4422 0.6889764 6.31362 325.4422 0.6889764 6.31362 315.1016 0.1846107 1.291958 315.2427 0 0.5862637 315.1016 0.1846107 1.291958 386.3882 3.552714e-15 6.496063 334.6368 3.553542e-16 0 386.3882 3.552714e-15 0 334.6368 1.786528e-16 6.496063 386.3882 3.552714e-15 6.496063 386.3882 3.552714e-15 0 334.6368 0.1846107 7.185039 331.9936 0 6.496063 334.6368 1.786528e-16 6.496063 332.0865 0.1846107 7.185039 334.6368 0.1846107 7.185039 332.0865 0.1846107 7.185039 315.2427 0 0.5862637 117.8282 0 0 315.2427 0 0 117.8282 0 0.5862637 117.8282 0 0.5862637 117.8282 0 0 327.5074 0.6889764 7.001512 327.5074 0.6889764 7.001512 314.9984 0.6889764 1.837712 314.9984 0.6889764 1.837712 117.9692 0.1846107 1.291958 117.8282 0 0.5862637 117.9692 0.1846107 1.291958 386.3882 0.1846107 7.185039 334.6368 1.786528e-16 6.496063 386.3882 3.552714e-15 6.496063 334.6368 0.1846107 7.185039 386.3882 0.1846107 7.185039 334.6368 0.6889764 7.689405 332.0865 0.6889764 7.689405 334.6368 0.6889764 7.689405 332.0865 0.6889764 7.689405 329.9393 0.6889764 7.505085 329.9393 0.6889764 7.505085 98.44292 0 0 98.44292 0 6.496063 107.2161 0 5.134289 105.2307 0 5.815176 102.9837 0 6.31362 101.0773 0 6.496063 101.0773 0 6.496063 98.44292 0 6.496063 98.44292 0 0 107.2161 0 5.134289 105.2307 0 5.815176 102.9837 0 6.31362 325.2711 1.377953 6.496063 314.9606 1.377953 2.07729 325.2711 1.377953 6.496063 314.9606 1.377953 2.07729 118.0725 0.6889764 1.837712 118.0725 0.6889764 1.837712 327.3486 1.377953 7.185039 327.3486 1.377953 7.185039 107.2161 0 5.134289 107.415 0.1846107 5.815176 107.415 0.1846107 5.815176 386.3882 0.6889764 7.689405 334.6368 0.6889764 7.689405 386.3882 0.6889764 7.689405 334.6368 1.377953 7.874016 331.9936 1.377953 7.874016 334.6368 1.377953 7.874016 331.9936 1.377953 7.874016 100.9844 0.1846107 7.185039 98.44292 0 6.496063 101.0773 0 6.496063 98.44292 0.1846107 7.185039 98.44292 0.1846107 7.185039 100.9844 0.1846107 7.185039 46.69885 0 1.546435e-17 46.69885 0 6.496063 46.69885 0 1.546435e-17 46.69885 0 6.496063 105.2307 0 5.815176 105.3836 0.1846107 6.500108 105.3836 0.1846107 6.500108 102.9837 0 6.31362 103.0298 0.1846107 7.001512 103.0298 0.1846107 7.001512 325.2711 1.377953 6.496063 314.9606 3.323759 2.230906 314.9606 1.377953 2.07729 324.9127 3.323759 6.496063 324.9127 3.323759 6.496063 314.9606 3.323759 2.230906 118.1102 1.377953 2.07729 118.1102 1.377953 2.07729 107.6287 0.6889764 6.31362 107.6287 0.6889764 6.31362 326.9902 3.323759 7.185039 324.9127 3.323759 6.496063 326.9902 3.323759 7.185039 334.6368 1.377953 7.874016 386.3882 1.377953 7.874016 386.3882 1.377953 7.874016 331.9936 1.377953 7.874016 334.6368 3.323759 7.874016 331.6351 3.323759 7.874016 334.6368 1.377953 7.874016 334.6368 3.323759 7.874016 331.6351 3.323759 7.874016 329.8092 1.377953 7.689405 329.8092 1.377953 7.689405 100.9844 0.6889764 7.689405 98.44292 0.6889764 7.689405 98.44292 0.6889764 7.689405 100.9844 0.6889764 7.689405 98.44292 0.1846107 7.185039 46.69885 0 6.496063 98.44292 0 6.496063 46.69885 0.1846107 7.185039 46.69885 0.1846107 7.185039 103.1315 0.6889764 7.505085 103.1315 0.6889764 7.505085 324.9127 3.323759 6.496063 314.9795 3.54647 2.155952 314.9606 3.323759 2.230906 324.9054 3.54647 6.409914 324.9054 3.54647 6.409914 314.9795 3.54647 2.155952 118.1102 1.377953 2.07729 314.9606 3.323759 2.230906 118.1102 3.323759 2.230906 314.9606 1.377953 2.07729 118.1102 3.323759 2.230906 107.7998 1.377953 6.496063 107.7998 1.377953 6.496063 329.4508 3.323759 7.689405 329.4508 3.323759 7.689405 326.9738 3.54647 7.095859 326.9902 3.323759 7.185039 326.9738 3.54647 7.095859 386.3882 1.377953 7.874016 334.6368 3.323759 7.874016 334.6368 1.377953 7.874016 386.3882 3.323759 7.874016 386.3882 3.323759 7.874016 331.6351 3.323759 7.874016 334.6368 3.54647 7.781766 331.598 3.547187 7.781763 334.6368 3.323759 7.874016 334.6368 3.54647 7.781766 331.598 3.547187 7.781763 331.6351 3.323759 7.874016 98.44292 1.377953 7.874016 101.0773 1.377953 7.874016 98.44292 1.377953 7.874016 101.0773 1.377953 7.874016 98.44292 0.6889764 7.689405 46.69885 0.6889764 7.689405 46.69885 0.6889764 7.689405 105.5635 0.6889764 7.001512 105.5635 0.6889764 7.001512 324.97 3.63872 6.201931 315.0251 3.63872 1.939831 324.97 3.63872 6.201931 315.0251 3.63872 1.939831 118.1102 3.323759 2.230906 118.0914 3.54647 2.155952 118.0914 3.54647 2.155952 118.1102 1.377953 2.07729 108.1582 3.323759 6.496063 107.7998 1.377953 6.496063 118.1102 3.323759 2.230906 108.1582 3.323759 6.496063 105.7223 1.377953 7.185039 105.7223 1.377953 7.185039 329.4234 3.54647 7.597968 329.4508 3.323759 7.689405 329.4234 3.54647 7.597968 327.0163 3.63872 6.880558 327.0163 3.63872 6.880558 386.3882 3.323759 7.874016 386.3882 3.54647 7.781766 386.3882 3.54647 7.781766 334.6368 3.63872 7.559055 331.5904 3.641167 7.559045 334.6368 3.63872 7.559055 331.5904 3.641167 7.559045 101.0773 1.377953 7.874016 98.44292 3.323759 7.874016 98.44292 1.377953 7.874016 101.4357 3.323759 7.874016 101.4357 3.323759 7.874016 98.44292 3.323759 7.874016 46.69885 1.377953 7.874016 98.44292 1.377953 7.874016 46.69885 1.377953 7.874016 103.2617 1.377953 7.689405 103.2617 1.377953 7.689405 331.5909 3.63872 7.559055 334.6368 3.63872 7.559055 329.4393 3.63872 7.377218 314.9606 3.63872 1.66522 315.0251 3.63872 1.939831 324.8546 3.63872 5.905512 314.9606 3.63872 1.939831 324.97 3.63872 6.201931 326.9321 3.63872 6.594488 327.0163 3.63872 6.880558 329.3927 3.63872 7.098854 331.5771 3.63872 7.283465 334.6368 3.63872 7.283465 386.3882 3.63872 7.283465 386.3882 3.63872 7.559055 314.9606 3.63872 1.939831 314.9606 3.63872 1.66522 329.4393 3.63872 7.377218 331.5909 3.63872 7.559055 386.3882 3.63872 7.559055 386.3882 3.63872 7.283465 334.6368 3.63872 7.283465 331.5771 3.63872 7.283465 329.3927 3.63872 7.098854 326.9321 3.63872 6.594488 324.8546 3.63872 5.905512 314.9606 3.63872 1.939831 118.0458 3.63872 1.939831 118.0458 3.63872 1.939831 108.1654 3.54647 6.409914 108.1582 3.323759 6.496063 108.1654 3.54647 6.409914 106.0807 3.323759 7.185039 108.1582 3.323759 6.496063 106.0807 3.323759 7.185039 329.4393 3.63872 7.377218 386.3882 3.63872 7.559055 101.4357 3.323759 7.874016 103.6201 3.323759 7.689405 103.6201 3.323759 7.689405 101.4357 3.323759 7.874016 98.44292 3.54647 7.781766 98.44292 3.323759 7.874016 101.4729 3.547187 7.781763 101.4729 3.547187 7.781763 98.44292 3.54647 7.781766 98.44292 1.377953 7.874016 46.69885 3.323759 7.874016 46.69885 1.377953 7.874016 98.44292 3.323759 7.874016 46.69885 3.323759 7.874016 46.69885 3.63872 7.559055 101.4937 3.63872 7.283465 46.69885 3.63872 7.283465 103.6316 3.63872 7.377218 98.44292 3.63872 7.559055 101.48 3.63872 7.559055 118.1102 3.63872 1.66522 118.0458 3.63872 1.939831 108.2162 3.63872 5.905512 108.1009 3.63872 6.201931 106.1387 3.63872 6.594488 106.0546 3.63872 6.880558 103.6781 3.63872 7.098854 46.69885 3.63872 7.559055 46.69885 3.63872 7.283465 98.44292 3.63872 7.559055 101.48 3.63872 7.559055 103.6316 3.63872 7.377218 106.0546 3.63872 6.880558 108.1009 3.63872 6.201931 118.1102 3.63872 1.66522 108.2162 3.63872 5.905512 106.1387 3.63872 6.594488 103.6781 3.63872 7.098854 101.4937 3.63872 7.283465 334.6368 3.63872 7.283465 386.3882 4.03242 7.283465 334.6368 4.03242 7.283465 386.3882 3.63872 7.283465 334.6368 4.03242 7.283465 386.3882 4.03242 7.283465 331.5771 3.63872 7.283465 331.5046 4.03242 7.283465 331.5046 4.03242 7.283465 329.3927 3.63872 7.098854 331.5046 4.03242 7.283465 329.3202 4.03242 7.098854 331.5771 3.63872 7.283465 329.3202 4.03242 7.098854 326.9321 3.63872 6.594488 329.3202 4.03242 7.098854 326.8596 4.03242 6.594488 329.3927 3.63872 7.098854 326.8596 4.03242 6.594488 324.8546 3.63872 5.905512 326.8596 4.03242 6.594488 324.7821 4.03242 5.905512 326.9321 3.63872 6.594488 324.7821 4.03242 5.905512 324.8546 3.63872 5.905512 314.9606 4.03242 1.696302 314.9606 3.63872 1.66522 324.7821 4.03242 5.905512 314.9606 4.03242 1.696302 108.1009 3.63872 6.201931 106.0971 3.54647 7.095859 106.0807 3.323759 7.185039 106.0971 3.54647 7.095859 103.6201 3.323759 7.689405 103.6475 3.54647 7.597968 103.6475 3.54647 7.597968 98.44292 3.63872 7.559055 101.4805 3.641167 7.559045 101.4805 3.641167 7.559045 46.69885 3.54647 7.781766 46.69885 3.323759 7.874016 46.69885 3.54647 7.781766 46.69885 3.63872 7.559055 103.6316 3.63872 7.377218 106.0546 3.63872 6.880558 314.9606 3.63872 1.66522 118.1102 4.03242 1.696302 118.1102 3.63872 1.66522 314.9606 4.03242 1.696302 118.1102 4.03242 1.696302 118.1102 3.63872 1.66522 108.2887 4.03242 5.905512 108.2162 3.63872 5.905512 118.1102 4.03242 1.696302 108.2887 4.03242 5.905512 108.2162 3.63872 5.905512 106.2113 4.03242 6.594488 106.1387 3.63872 6.594488 108.2887 4.03242 5.905512 106.2113 4.03242 6.594488 106.1387 3.63872 6.594488 103.7507 4.03242 7.098854 103.6781 3.63872 7.098854 106.2113 4.03242 6.594488 103.7507 4.03242 7.098854 103.6781 3.63872 7.098854 101.5663 4.03242 7.283465 101.4937 3.63872 7.283465 103.7507 4.03242 7.098854 101.5663 4.03242 7.283465 101.4937 3.63872 7.283465 46.69885 4.03242 7.283465 46.69885 3.63872 7.283465 101.5663 4.03242 7.283465 46.69885 4.03242 7.283465 386.3882 4.03242 7.559055 334.6368 4.03242 7.283465 386.3882 4.03242 7.283465 331.5046 4.03242 7.283465 329.3668 4.03242 7.377218 334.6368 4.03242 7.559055 331.5183 4.03242 7.559055 324.7821 4.03242 5.905512 315.0251 4.03242 1.970912 314.9606 4.03242 1.696302 324.8975 4.03242 6.201931 326.8596 4.03242 6.594488 326.9438 4.03242 6.880558 329.3202 4.03242 7.098854 314.9606 4.03242 1.970912 386.3882 4.03242 7.559055 334.6368 4.03242 7.559055 331.5183 4.03242 7.559055 329.3668 4.03242 7.377218 326.9438 4.03242 6.880558 324.8975 4.03242 6.201931 315.0251 4.03242 1.970912 314.9606 4.03242 1.970912 101.5525 4.03242 7.559055 98.44292 4.03242 7.559055 103.7041 4.03242 7.377218 118.1102 4.03242 1.696302 118.0458 4.03242 1.970912 108.2887 4.03242 5.905512 108.1734 4.03242 6.201931 106.2113 4.03242 6.594488 106.1271 4.03242 6.880558 103.7507 4.03242 7.098854 101.5663 4.03242 7.283465 46.69885 4.03242 7.283465 46.69885 4.03242 7.559055 118.0458 4.03242 1.970912 108.1734 4.03242 6.201931 106.1271 4.03242 6.880558 103.7041 4.03242 7.377218 101.5525 4.03242 7.559055 98.44292 4.03242 7.559055 46.69885 4.03242 7.559055 386.3882 4.12467 7.781766 334.6368 4.03242 7.559055 386.3882 4.03242 7.559055 334.6368 4.12467 7.781766 386.3882 4.12467 7.781766 334.6368 4.12467 7.781766 329.3668 4.03242 7.377218 326.8673 4.12467 7.095859 326.9438 4.03242 6.880558 329.3169 4.12467 7.597968 326.8673 4.12467 7.095859 329.3169 4.12467 7.597968 324.7989 4.12467 6.409914 324.8975 4.03242 6.201931 324.7989 4.12467 6.409914 314.9795 4.12467 2.201599 315.0251 4.03242 1.970912 314.9795 4.12467 2.201599 314.9606 4.03242 1.970912 118.0458 4.03242 1.970912 118.0914 4.12467 2.201599 118.0914 4.12467 2.201599 108.1734 4.03242 6.201931 108.272 4.12467 6.409914 108.272 4.12467 6.409914 106.1271 4.03242 6.880558 106.2036 4.12467 7.095859 106.2036 4.12467 7.095859 103.7041 4.03242 7.377218 103.754 4.12467 7.597968 103.754 4.12467 7.597968 98.44292 4.12467 7.781766 46.69885 4.03242 7.559055 98.44292 4.03242 7.559055 46.69885 4.12467 7.781766 98.44292 4.12467 7.781766 46.69885 4.12467 7.781766 334.6368 4.347381 7.874016 386.3882 4.347381 7.874016 334.6368 4.347381 7.874016 386.3882 4.347381 7.874016 331.4915 4.125387 7.781763 331.5179 4.034868 7.559045 331.4915 4.125387 7.781763 331.5179 4.034868 7.559045 329.2622 4.347381 7.689405 326.8016 4.347381 7.185039 329.2622 4.347381 7.689405 326.8016 4.347381 7.185039 324.7241 4.347381 6.496063 324.7241 4.347381 6.496063 314.9606 4.347381 2.311718 314.9606 4.347381 2.311718 118.1102 4.347381 2.311718 118.1102 4.347381 2.311718 108.3468 4.347381 6.496063 108.3468 4.347381 6.496063 106.2693 4.347381 7.185039 106.2693 4.347381 7.185039 103.8087 4.347381 7.689405 103.8087 4.347381 7.689405 101.553 4.034868 7.559045 101.5794 4.125387 7.781763 101.5794 4.125387 7.781763 101.553 4.034868 7.559045 46.69885 4.347381 7.874016 98.44292 4.347381 7.874016 46.69885 4.347381 7.874016 98.44292 4.347381 7.874016 386.3882 4.347381 7.874016 334.6368 78.74016 7.874016 334.6368 4.347381 7.874016 386.3882 78.74016 7.874016 334.6368 78.74016 7.874016 386.3882 78.74016 7.874016 331.4466 4.347381 7.874016 331.4466 4.347381 7.874016 326.8016 4.347381 7.185039 316.6567 72.77718 7.689405 315.4151 66.15983 7.185039 329.2622 4.347381 7.689405 315.4151 66.15983 7.185039 316.6567 72.77718 7.689405 324.7241 4.347381 6.496063 314.9606 57.34908 6.496063 314.9606 57.34908 6.496063 324.7241 4.347381 6.496063 314.9606 57.34908 6.496063 314.9606 4.347381 2.311718 118.1102 57.34908 6.496063 314.9606 74.80315 7.874016 118.1102 74.80315 7.874016 118.1102 4.347381 2.311718 314.9606 4.347381 2.311718 314.9606 57.34908 6.496063 118.1102 57.34908 6.496063 314.9606 74.80315 7.874016 118.1102 74.80315 7.874016 118.1102 4.347381 2.311718 118.1102 57.34908 6.496063 108.3468 4.347381 6.496063 108.3468 4.347381 6.496063 117.6558 66.15983 7.185039 106.2693 4.347381 7.185039 118.1102 57.34908 6.496063 117.6558 66.15983 7.185039 116.4142 72.77718 7.689405 103.8087 4.347381 7.689405 116.4142 72.77718 7.689405 101.6243 4.347381 7.874016 101.6243 4.347381 7.874016 98.44292 4.347381 7.874016 46.69885 78.74016 7.874016 46.69885 4.347381 7.874016 98.44292 78.74016 7.874016 46.69885 78.74016 7.874016 98.44292 78.74016 7.874016 318.3528 75.42802 7.874016 314.9606 78.74016 7.874016 314.9606 74.80315 7.874016 334.6368 78.74016 7.874016 331.4466 4.347381 7.874016 334.6368 4.347381 7.874016 318.3528 75.42802 7.874016 314.9606 78.74016 7.874016 318.3528 75.42802 7.874016 331.4466 4.347381 7.874016 315.4151 66.15983 7.185039 314.9606 74.80315 7.874016 314.9606 57.34908 6.496063 316.6567 72.77718 7.689405 318.3528 75.42802 7.874016 314.9606 74.80315 7.874016 118.1102 78.74016 7.874016 118.1102 74.80315 7.874016 314.9606 78.74016 7.874016 118.1102 78.74016 7.874016 116.4142 72.77718 7.689405 118.1102 74.80315 7.874016 114.7181 75.42802 7.874016 117.6558 66.15983 7.185039 118.1102 57.34908 6.496063 114.7181 75.42802 7.874016 114.7181 75.42802 7.874016 101.6243 4.347381 7.874016 101.6243 4.347381 7.874016 98.44292 78.74016 7.874016 98.44292 4.347381 7.874016 114.7181 75.42802 7.874016 118.1102 78.74016 7.874016 118.1102 74.80315 7.874016</float_array>
+                    <technique_common>
+                        <accessor count="568" source="#ID110" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID104">
+                    <float_array id="ID111" count="1704">-0.1295167 -0.8697888 0.4761228 -0.06885343 -0.9672578 0.2442776 -0.04009364 -0.9656316 0.2568037 0 0 0 0 0 0 0 0 0 -0.173429 -0.8735289 0.4548293 -0.09127413 -0.967317 0.236573 0 0 0 0 0 0 1.857395e-17 -1 -4.05424e-17 1.857395e-17 -1 -4.05424e-17 1.857395e-17 -1 -4.05424e-17 1.857395e-17 -1 -4.05424e-17 1.857395e-17 -1 -4.05424e-17 1.857395e-17 -1 -4.05424e-17 1.857395e-17 -1 -4.05424e-17 1.857395e-17 -1 -4.05424e-17 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.07351887 -0.8638154 0.4984155 0 0 0 -0.2984119 -0.5379 0.788425 0 0 0 -0.09012766 -0.8932138 0.4405066 -0.04982876 -0.9686353 0.2434393 0 0 0 6.349025e-17 -1 -1.360065e-17 6.349025e-17 -1 -1.360065e-17 6.349025e-17 -1 -1.360065e-17 6.349025e-17 -1 -1.360065e-17 0 0 0 0 0 0 7.554764e-17 -0.8660254 0.5 -0.01331586 -0.9657013 0.259314 7.352596e-17 -0.9659258 0.258819 -0.02187841 -0.8627659 0.5051301 0 0 0 0 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 0 0 0 0 -0.2196368 -0.5258451 0.8217339 0 0 0 -0.1653097 -0.5678577 0.8063562 0 0 0 0.09012766 -0.8932138 0.4405066 0.04982876 -0.9686353 0.2434393 0 0 0 7.31868e-17 -0.8660254 0.5 6.962939e-17 -0.9659258 0.258819 6.962939e-17 -0.9659258 0.258819 7.31868e-17 -0.8660254 0.5 0 0 0 3.328903e-17 -0.5 0.8660254 -0.03499093 -0.499243 0.8657552 0 0 0 0 0 0 -0.122084 -0.5082075 0.8525378 0 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.3332755 -0.2263861 0.9152468 -0.1916086 -0.3317125 0.9237169 0 0 0 0 0 0 0.1653097 -0.5678577 0.8063562 0 0 0 -0.2539582 -0.1755099 0.951158 0 0 0 0.09127413 -0.967317 0.236573 0.173429 -0.8735289 0.4548293 0 0 0 5.682803e-17 -0.5 0.8660254 5.682803e-17 -0.5 0.8660254 0 0 0 -8.111405e-18 -0.258819 0.9659258 -0.05678526 -0.1894688 0.9802433 0 0 0 0 0 0 0.02187841 -0.8627659 0.5051301 -5.26897e-19 -0.9659258 0.258819 0.01331586 -0.9657013 0.259314 -2.72742e-19 -0.8660254 0.5 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 0 0 0 0 0.06885343 -0.9672578 0.2442776 0.1295167 -0.8697888 0.4761228 0 0 0 0.04009364 -0.9656316 0.2568037 0.07351887 -0.8638154 0.4984155 0 0 0 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 0 0 0 0 0 0 0.1916086 -0.3317125 0.9237169 0 0 0 0.2984119 -0.5379 0.788425 0 0 0 -0.2642866 -0.04868437 0.9632146 -0.3142514 -0.05788841 0.9475732 0 0 0 3.802668e-17 -0.258819 0.9659258 3.802668e-17 -0.258819 0.9659258 0 0 0 8.333096e-16 -1.064392e-15 1 8.333096e-16 -1.064392e-15 1 8.333096e-16 -1.064392e-15 1 8.333096e-16 -1.064392e-15 1 0 0 0 0 0 0 -0.1403063 -0.1530629 0.9782054 0 0 0 0.03499093 -0.499243 0.8657552 -8.264082e-17 -0.5 0.8660254 0 0 0 0 0 0 -8.466011e-18 -0.8660254 0.5 2.990688e-19 -0.9659258 0.258819 2.990688e-19 -0.9659258 0.258819 -8.466011e-18 -0.8660254 0.5 0 0 0 0.122084 -0.5082075 0.8525378 0 0 0 -0.3309837 0.3310573 0.8836577 -0.1418009 0.7121054 0.6876034 -0.188138 0.3275685 0.9259066 -0.2624156 0.6782981 0.6863307 0 0 0 0 0 0 3.375726e-18 -0.07870249 0.9968981 3.375726e-18 -0.07870249 0.9968981 3.375726e-18 -0.07870249 0.9968981 3.375726e-18 -0.07870249 0.9968981 0 0 0 0.3332755 -0.2263861 0.9152468 0 0 0 -0.1493763 -0.02751668 0.9883975 0 0 0 -0.191367 0.6828473 0.705052 -0.2368551 0.3460951 0.9078094 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 -0.03491729 0.3769679 0.9255679 0.0001418611 0.7064098 0.7078031 -0.03219437 0.697891 0.71548 2.259206e-05 0.3824247 0.9239867 0 0 0 0 0 0 -0.0842034 -0.01551115 0.9963279 -1.596498e-16 -0.258819 0.9659258 0.05678526 -0.1894688 0.9802433 0 0 0 0 0 0 -1.235402e-17 -0.5 0.8660254 -1.235402e-17 -0.5 0.8660254 0 0 0 0.2196368 -0.5258451 0.8217339 0 0 0 -0.1391496 0.9205148 0.365089 -0.07769624 0.9227511 0.3774833 0 0 0 0 0 0 0.188138 0.3275685 0.9259066 0.1418009 0.7121054 0.6876034 0 0 0 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0 0 0 0.2539582 -0.1755099 0.951158 0 0 0 -0.1062836 0.6898633 0.7160952 -0.1273991 0.3629645 0.9230527 0 0 0 -0.1011786 0.9215374 0.3748756 0 0 0 0 0.3826834 0.9238795 0 0.7071068 0.7071068 0 0 0 0.0002396472 0.923247 0.3842068 -0.0171677 0.9222744 0.3861545 0 0 0 0 0 0 -1.672128e-16 -2.128277e-16 1 -1.672128e-16 -2.128277e-16 1 -1.672128e-16 -2.128277e-16 1 -1.672128e-16 -2.128277e-16 1 0 0 0 0 0 0 -7.211981e-18 -0.258819 0.9659258 -7.211981e-18 -0.258819 0.9659258 0 0 0 0.1403063 -0.1530629 0.9782054 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.192929e-17 0.9197194 0.3925764 0.07769624 0.9227511 0.3774833 0 0 0 0.2624156 0.6782981 0.6863307 0.3309837 0.3310573 0.8836577 0 0 0 0.2642866 -0.04868437 0.9632146 0.3142514 -0.05788841 0.9475732 0 0 0 -0.05648554 0.9220229 0.3829924 0 0.9238795 0.3826834 0.0842034 -0.01551115 0.9963279 0.1493763 -0.02751668 0.9883975 0 0 0 0.03491722 0.3769679 0.9255679 -0.0001422753 0.7064097 0.7078031 -2.265879e-05 0.3824247 0.9239867 0.03219395 0.697891 0.71548 0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 0 0 1 0 0 1 0 0 0 -0.0842034 -0.01551115 0.9963279 -0.0842034 -0.01551115 0.9963279 -0.0842034 -0.01551115 0.9963279 -0.0842034 -0.01551115 0.9963279 0 0 0 -0.2006646 -0.03696454 0.9789624 -0.2006646 -0.03696454 0.9789624 -0.2006646 -0.03696454 0.9789624 -0.2006646 -0.03696454 0.9789624 0 0 0 -0.3142514 -0.05788841 0.9475732 -0.3142514 -0.05788841 0.9475732 -0.3142514 -0.05788841 0.9475732 -0.3142514 -0.05788841 0.9475732 0 0 0 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 0 0 0 0.1391496 0.9205148 0.365089 0.191367 0.6828473 0.705052 0.2368551 0.3460951 0.9078094 0 0 0 0.1273991 0.3629645 0.9230527 0.1062836 0.6898633 0.7160952 0 0 0 -0.0002403462 0.9232471 0.3842067 0.01716704 0.9222744 0.3861545 0 0 0 0 0.7071068 0.7071068 0 0.3826834 0.9238795 0 0 0 0 0.9238795 0.3826834 0.05648554 0.9220229 0.3829924 0.1011786 0.9215374 0.3748756 0 -0.07870249 0.9968981 0 -0.07870249 0.9968981 0 -0.07870249 0.9968981 0 -0.07870249 0.9968981 0 0 0 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0 0 0 0.3142514 -0.05788841 0.9475732 0.3142514 -0.05788841 0.9475732 0.3142514 -0.05788841 0.9475732 0.3142514 -0.05788841 0.9475732 0 0 0 0.2006646 -0.03696454 0.9789624 0.2006646 -0.03696454 0.9789624 0.2006646 -0.03696454 0.9789624 0.2006646 -0.03696454 0.9789624 0 0 0 0.0842034 -0.01551115 0.9963279 0.0842034 -0.01551115 0.9963279 0.0842034 -0.01551115 0.9963279 0.0842034 -0.01551115 0.9963279 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.785761e-18 -0.7071068 0.7071068 -0.0002334686 -0.9245195 0.3811347 0 -0.9238795 0.3826834 -0.0001381729 -0.7078149 0.706398 0 0 0 0 0 0 -0.05247738 -0.926228 0.3732933 -0.1774852 -0.7169948 0.674105 -0.09590089 -0.9268237 0.3630439 -0.09767878 -0.7101584 0.697233 0 0 0 0 0 0 -0.2426464 -0.7249705 0.6446243 -0.1316114 -0.9277802 0.3491451 0 0 0 -0.1296906 -0.7620136 0.6344412 -0.07316496 -0.9309229 0.3578119 0 0 0 1.432591e-17 -0.9285111 0.3713045 0.07316496 -0.9309229 0.3578119 0.1296906 -0.7620136 0.6344412 0 0 0 0.1316114 -0.9277802 0.3491451 0.2426464 -0.7249705 0.6446243 0 0 0 0.09590089 -0.9268237 0.3630439 0.1774852 -0.7169948 0.674105 0 0 0 0.05247738 -0.926228 0.3732933 0.09767878 -0.7101584 0.697233 0 0 0 0.0001385626 -0.7078149 0.7063979 0 -0.9238795 0.3826834 0.0002341279 -0.9245195 0.3811347 0 -0.7071068 0.7071068 0 0 0 0 0 0 -2.173129e-05 -0.3829506 0.9237688 -3.299657e-18 -0.3826834 0.9238795 0 0 0 0 0 0 -0.02781668 -0.7060604 0.707605 -0.01513138 -0.9256625 0.3780476 0 0 0 0 0 0 -0.1360518 -0.4048957 0.9041844 -0.2394904 -0.4209547 0.8748952 0 0 0 0 0 0 -0.3230721 -0.4338644 0.8410625 0 0 0 -0.1815318 -0.4481884 0.8753133 0 0 0 0.1815318 -0.4481884 0.8753133 0 0 0 0.3230721 -0.4338644 0.8410625 0 0 0 0.2394904 -0.4209547 0.8748952 0 0 0 0.1360518 -0.4048957 0.9041844 0 0 0 0.01513207 -0.9256625 0.3780476 0.02781705 -0.7060604 0.7076051 0 0 0 0 0 0 0 -0.3826834 0.9238795 2.179167e-05 -0.3829506 0.9237688 0 0 0 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 -0.04288044 -0.3902478 0.9197108 0 0 0 -0.2515651 -0.04634093 0.9667303 -0.1000853 -0.01843677 0.994808 -0.2100567 -0.03869465 0.9769232 -0.1360097 -0.02505442 0.9903907 0 0 0 0 0 0 -0.3142514 -0.05788841 0.9475732 -0.3142514 -0.05788841 0.9475732 0 0 0 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 -0.3928863 -0.07237379 0.9167346 -1.367448e-17 -0.07870249 0.9968981 -1.367448e-17 -0.07870249 0.9968981 -1.367448e-17 -0.07870249 0.9968981 -1.367448e-17 -0.07870249 0.9968981 -1.367448e-17 -0.07870249 0.9968981 -1.367448e-17 -0.07870249 0.9968981 0 0 0 0 0 0 0 0 0 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0.3928863 -0.07237379 0.9167346 0.3142514 -0.05788841 0.9475732 0.2100567 -0.03869465 0.9769232 0.2515651 -0.04634093 0.9667303 0.3142514 -0.05788841 0.9475732 0 0 0 0.1000853 -0.01843677 0.994808 0.1360097 -0.02505442 0.9903907 0 0 0 0.04288049 -0.3902478 0.9197108 0 0 0 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 0 0 0 4.323378e-18 6.820315e-18 1 4.323378e-18 6.820315e-18 1 4.323378e-18 6.820315e-18 1 4.323378e-18 6.820315e-18 1 4.323378e-18 6.820315e-18 1 4.323378e-18 6.820315e-18 1 0 0 0 0 0 0 -0.0842034 -0.01551115 0.9963279 -0.0842034 -0.01551115 0.9963279 0.0144963 -0.07869422 0.9967934 0.0144963 -0.07869422 0.9967934 0.0144963 -0.07869422 0.9967934 0.0144963 -0.07869422 0.9967934 0.0144963 -0.07869422 0.9967934 0 0 1 0 0 1 0 0 1 0 0 1 0 0 0 -0.0144963 -0.07869422 0.9967934 -0.0144963 -0.07869422 0.9967934 -0.0144963 -0.07869422 0.9967934 -0.0144963 -0.07869422 0.9967934 -0.0144963 -0.07869422 0.9967934 0 0 0 0.0842034 -0.01551115 0.9963279 0.0842034 -0.01551115 0.9963279 -4.314092e-18 6.818661e-18 1 -4.314092e-18 6.818661e-18 1 -4.314092e-18 6.818661e-18 1 -4.314092e-18 6.818661e-18 1 -4.314092e-18 6.818661e-18 1 -4.314092e-18 6.818661e-18 1</float_array>
+                    <technique_common>
+                        <accessor count="568" source="#ID111" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID105">
+                    <Name_array id="ID113" count="0"/>
+                    <technique_common>
+                        <accessor count="0" source="#ID113" stride="1">
+                            <param name="skp_material" type="Name"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <source id="ID107">
+                    <float_array id="ID112" count="1176">0.4449449 0.9308548 0.445717 0.9255638 0.4566927 0.9292875 0.445717 0.9255638 0.4350097 0.9257309 0.4360187 0.9204772 0.4449321 0.9308504 0.4789157 0.9306504 0.3841829 0.882121 0.4789157 0.882121 0.3841829 0.8865007 0.4360187 0.9204772 0.445717 0.9255638 0.4566927 0.9292875 0.4660047 0.9306504 0.4564416 0.9346056 0.4449449 0.9308548 0.4566927 0.9292875 0.4449321 0.9308504 0.4336555 0.9308612 0.4350097 0.9257309 0.4360187 0.9204772 0.3834483 0.8919361 0.3841829 0.8865007 0.4350014 0.9257272 0.751703 0.811431 0.4989173 0.7629016 0.751703 0.7629016 0.4989173 0.811431 0.4789157 0.935979 0.4660047 0.9306504 0.4789157 0.9306504 0.4664585 0.935979 0.4660047 0.9306504 0.4564562 0.9346071 0.4566927 0.9292875 0.466447 0.9359813 0.003597252 1.889688 -1.001497 1.885124 0.003597251 1.885123 -1.001497 1.889689 0.4564416 0.9346056 0.4438592 0.9360776 0.4449449 0.9308548 0.4350014 0.9257272 0.3825625 0.8973748 0.3834483 0.8919361 0.4335764 0.9308125 0.4437391 0.9360181 0.4336555 0.9308612 0.4449321 0.9308504 0.003597252 1.889688 -1.000779 1.895369 -1.001497 1.889689 0.002879308 1.895368 0.751703 0.8167596 0.751703 0.811431 0.4989173 0.8167596 0.4789157 0.9413077 0.4664585 0.935979 0.4789157 0.935979 0.4664585 0.9413077 0.4558681 0.9399098 0.4564562 0.9346071 0.466447 0.9359813 -0.6559114 1.003001 -0.7506011 0.998621 -0.6559114 0.998621 -0.7506011 1.04715 -0.7077472 1.036977 -0.7174455 1.042064 -0.7284212 1.045787 -0.7377332 1.04715 0.4557338 0.9398739 0.4438592 0.9360776 0.4564416 0.9346056 0.3825625 0.8973748 0.4317922 0.9355599 0.3814295 0.902549 0.4335764 0.9308125 0.002879308 1.895368 -1.000254 1.901155 -1.000779 1.895369 0.002353737 1.901155 0.4336555 0.9308612 0.4421876 0.9409322 0.4320468 0.9357531 0.4437391 0.9360181 -0.6551768 1.008436 -0.7077472 1.036977 -0.6559114 1.003001 -0.7067299 1.042227 0.751703 0.8220883 0.4989173 0.8167596 0.751703 0.8167596 0.4989173 0.8220883 0.4664585 0.9413077 0.4789157 0.9466363 0.4660047 0.9466363 0.4789157 0.9413077 0.4663549 0.9413081 0.4558681 0.9399098 0.466447 0.9359813 -0.738187 1.052479 -0.7506011 1.04715 -0.7377332 1.04715 -0.7506011 1.052479 -0.499103 0.9333822 -0.7518529 0.8848528 -0.499103 0.8848528 -0.7518529 0.9333822 -0.7067382 1.042231 -0.7174455 1.042064 -0.7077472 1.036977 -0.7166607 1.04735 -0.7166735 1.047355 -0.7284212 1.045787 -0.7174455 1.042064 -0.7281848 1.051107 -0.7377332 1.04715 -0.7284212 1.045787 -0.7381755 1.052481 0.4557338 0.9398739 0.4425734 0.9411679 0.4438592 0.9360776 0.4317922 0.9355599 0.3779474 0.9161232 0.3814295 0.902549 0.4265592 0.9479865 0.002353737 1.901155 -1.000061 1.906835 -1.000254 1.901155 0.002161365 1.906835 -0.654291 1.013875 -0.7067299 1.042227 -0.6551768 1.008436 -0.7053049 1.047312 0.4320468 0.9357531 0.4375959 0.9539382 0.4274551 0.9487592 0.4421876 0.9409322 0.751703 0.8220883 0.4989173 0.8274169 0.4989173 0.8220883 0.751703 0.8274169 0.4660047 0.9466363 0.4789157 0.9611726 0.4642538 0.9611726 0.4789157 0.9466363 0.4558681 0.9399098 0.4656778 0.946581 0.45501 0.9451644 0.4663549 0.9413081 -0.738187 1.057808 -0.7506011 1.052479 -0.738187 1.052479 -0.7506011 1.057808 -0.499103 0.9387108 -0.7518529 0.9333822 -0.499103 0.9333822 -0.7518529 0.9387108 -0.7166607 1.04735 -0.7067382 1.042231 -0.705384 1.047361 -0.7281701 1.051106 -0.7284212 1.045787 -0.7166735 1.047355 -0.7275966 1.05641 -0.7381755 1.052481 -0.7281848 1.051107 0.4557338 0.9398739 0.4545842 0.9449966 0.4425734 0.9411679 -1.053998 1.602002 -1.022971 1.536361 -1.022089 1.537494 -1.054796 1.600699 -1.000061 1.906835 0.002161368 1.922033 -1.000061 1.922034 0.002161365 1.906835 -0.654291 1.013875 -0.7035207 1.05206 -0.7053049 1.047312 -0.653158 1.019049 0.4425734 0.9411679 0.4509645 0.9587016 0.4389536 0.9548729 0.4545842 0.9449966 -1.20104 1.440315 -1.209311 1.450312 -1.201733 1.438879 -1.208651 1.451799 0.751703 0.8274169 0.4989173 0.8419532 0.4989173 0.8274169 0.751703 0.8419532 -1.619908 -0.0007359862 -1.63457 -0.002539299 -1.619727 -0.002541775 -1.63457 -0.0007384362 0.45501 0.9451644 0.4631176 0.9608338 0.4524498 0.9594172 0.4656778 0.946581 -0.738187 1.057808 -0.7506011 1.063136 -0.7506011 1.057808 -0.7377332 1.063136 -0.499103 0.9440395 -0.7518529 0.9387108 -0.499103 0.9387108 -0.7518529 0.9440395 -0.7380834 1.057808 -0.7381755 1.052481 -0.7275966 1.05641 -0.7154676 1.052518 -0.7166607 1.04735 -0.705384 1.047361 -0.7155877 1.052578 -0.7281701 1.051106 -0.7166735 1.047355 -0.7274624 1.056374 -0.7281701 1.051106 -0.7155877 1.052578 -1.520214 0.1458348 -1.568416 0.1782349 -1.520509 0.1441041 -1.56803 0.1799005 -0.5769231 -0.01821729 -1.538554 -0.01997277 -0.5768309 -0.01997277 -1.538462 -0.01821729 -0.653158 1.019049 -0.6982877 1.064486 -0.7035207 1.05206 -0.6496759 1.032623 -0.705384 1.047361 -0.7139161 1.057432 -0.7154676 1.052518 -0.7037753 1.052253 -1.417766 1.052768 -1.42877 1.060479 -1.418207 1.051102 -1.428378 1.062187 -1.5754 0.1535681 -1.58568 0.1573532 -1.575772 0.1518955 -1.585414 0.1590847 -1.887358 -0.0004295406 -1.634572 -0.002230404 -1.634572 -0.0004295406 -1.887358 -0.002230404 -1.61972 0.04291747 -1.634563 0.04111415 -1.619682 0.04111159 -1.634563 0.042915 -1.577705 0.4711727 -1.588192 0.4729978 -1.5778 0.4693683 -1.588144 0.4748233 -0.7377332 1.063136 -0.7506011 1.077673 -0.7506011 1.063136 -0.7359824 1.077673 -0.499103 0.9440395 -0.7518529 0.9493681 -0.7518529 0.9440395 -0.499103 0.9493681 -0.7275966 1.05641 -0.7374064 1.063081 -0.7380834 1.057808 -0.7267386 1.061664 -0.7143019 1.057668 -0.7274624 1.056374 -0.7155877 1.052578 0.4633532 0.9976982 0.4782314 0.9976982 0.4528436 0.9976982 0.3821209 0.9976982 0.3824358 0.9976982 0.4304494 0.9976982 0.4310128 0.9976982 0.4405971 0.9976982 0.4410081 0.9976982 0.4526162 0.9976982 0.4632861 0.9976982 0.4782314 0.9976982 0.7310172 0.9976982 -0.5768309 0.004412204 -1.538462 0.002656723 -0.5766082 0.002656723 -1.538776 0.002656723 -1.538554 0.004412204 -0.3664423 -0.584727 -0.3337362 -0.5215223 -0.3345337 -0.5202194 -0.3655611 -0.5858606 -0.7035207 1.05206 -0.7081376 1.070845 -0.7133706 1.058418 -0.6982877 1.064486 -1.592939 0.1170168 -1.604977 0.1192888 -1.593183 0.1152782 -1.604861 0.1210714 -1.634572 0.04357026 -1.887358 0.04176939 -1.634572 0.04176939 -1.887358 0.04357026 -1.608681 0.07649239 -1.619276 0.07617712 -1.608775 0.07470689 -1.619297 0.07798363 -0.7270253 1.063126 -0.7359824 1.077673 -0.7377332 1.063136 -0.7252744 1.077662 -0.4954764 -0.0003822621 -0.4808578 -0.002185575 -0.4808577 -0.0003847121 -0.4956579 -0.002188051 -0.499103 0.9493681 -0.7518529 0.9639044 -0.7518529 0.9493681 -0.499103 0.9639044 -0.7143019 1.057668 -0.7263127 1.061497 -0.7274624 1.056374 -1.252008 0.9971323 -0.9843559 0.9971323 -0.9739134 0.9971323 -0.999258 0.9971323 -0.984423 0.9971323 -0.9031907 0.9971323 -0.9035056 0.9971323 0.05834776 0.9971323 -0.9515192 0.9971323 -0.9520826 0.9971323 -0.9616669 0.9971323 -0.9620779 0.9971323 -0.973686 0.9971323 0.4984237 0.9976982 0.7512095 1.000639 0.4984237 1.000639 0.7512095 0.9976982 0.4782314 1.000639 0.4629319 1.000639 0.452262 1.000639 0.4402429 1.000639 0.4300951 1.000639 0.3821209 1.000639 -0.5178127 -0.01455593 -0.5660143 -0.04695608 -0.5657201 -0.04868678 -0.5181983 -0.01289041 -0.3854936 -0.4726551 -0.3772232 -0.4626578 -0.3778828 -0.4611714 -0.3848005 -0.474091 -0.7147564 1.063055 -0.7252744 1.077662 -0.7270253 1.063126 -0.7130055 1.077592 -0.4918055 -0.1492103 -0.4813184 -0.1473852 -0.481367 -0.1455597 -0.491711 -0.1510147 -0.480865 0.04176283 -0.4956648 0.04356615 -0.4957022 0.04176027 -0.4808647 0.04356369 -0.4808558 -0.0004295406 -0.2281059 -0.002230404 -0.2281059 -0.0004295406 -0.4808558 -0.002230404 -0.2281059 0.04357026 -0.4808558 0.04176939 -0.2281059 0.04176939 -0.4808558 0.04357026 -0.5029116 0.01598291 -0.5149499 0.01371091 -0.5147052 0.01197234 -0.503027 0.01776549 -0.5111399 -0.001010473 -0.5214197 -0.004795495 -0.5210475 -0.006468137 -0.5114052 0.0007210266 -0.5794175 1.000639 -0.5794175 0.9976982 -0.9511649 1.000074 -0.9031907 1.000074 -0.9613127 1.000074 -0.9733317 1.000074 -0.9840016 1.000074 -1.005203 0.9990891 -1.272855 1.00203 -1.272855 0.9990891 -1.004849 1.00203 0.7310172 1.000639 0.4524894 1.000639 0.462999 1.000639 0.3824358 1.000639 0.4306586 1.000639 0.4406539 1.000639 -0.4498478 -0.3397056 -0.4388437 -0.3319942 -0.4392365 -0.3302866 -0.4494075 -0.341371 -0.4947263 0.03099013 -0.5053213 0.03130541 -0.5052273 0.02951991 -0.4947058 0.03279664 -0.9840687 1.000074 -0.999258 1.000074 -0.9735591 1.000074 0.05834776 1.000074 -0.9035056 1.000074 -0.9517284 1.000074 -0.9617237 1.000074 -1.252008 1.000074 1.887358 0.06550105 1.634572 0.06370019 1.887358 0.06370019 1.634572 0.06550105 1.601859 0.1365562 1.589654 0.1342939 1.590063 0.1325627 1.601579 0.1383312 1.581762 0.1681379 1.571312 0.1643763 1.571846 0.162714 1.581334 0.1698587 1.564479 0.1833319 1.516557 0.1515272 1.516847 0.1496931 1.563933 0.1849854 1.538554 0.02671272 1.538462 0.02485666 1.538776 0.02485666 0.5766082 0.02485666 0.5768309 0.02671272 0.572907 -0.02124267 0.5249849 0.01056199 0.5726168 -0.02307675 0.5255308 0.01221556 0.5271856 0.01937077 0.5167357 0.02313236 0.5266512 0.01770848 0.5171631 0.02485314 0.518678 0.03666862 0.5064728 0.03893094 0.5182688 0.03493745 0.5067526 0.04070592 0.4808558 0.06550105 0.2281059 0.06370019 0.4808558 0.06370019 0.2281059 0.06550105 1.887358 0.05071522 1.634572 0.05251608 1.634572 0.05071522 1.887358 0.05251608 1.634562 0.06415796 1.619198 0.06595632 1.619327 0.06416037 1.634562 0.06595881 1.450654 0.9350115 1.460901 0.9448573 1.449919 0.9364908 1.461587 0.9433406 1.617761 0.09496559 1.607001 0.09527941 1.60726 0.09349703 1.617617 0.09675896 1.309522 1.200273 1.317063 1.211549 1.308615 1.201526 1.317933 1.210251 1.1844 1.250216 1.22075 1.307144 1.183644 1.251676 1.221718 1.306002 1.538554 0.03491157 0.5769231 0.03676762 0.5768309 0.03491157 1.538462 0.03676762 0.4614544 -0.4287543 0.4251043 -0.3718261 0.4241365 -0.3729681 0.4622096 -0.4272945 0.4514156 -0.3379755 0.4438752 -0.3266999 0.4430053 -0.3279972 0.4523226 -0.3367223 0.4821847 -0.2388622 0.471938 -0.2290163 0.471252 -0.2305331 0.4829199 -0.2373828 0.5071892 0.05437883 0.4964294 0.054065 0.5069304 0.05259644 0.4965731 0.05585837 0.4808558 0.05071522 0.2281059 0.05251608 0.2281059 0.05071522 0.4808558 0.05251608 0.4961863 0.06533604 0.4808657 0.06353767 0.4960572 0.06354008 0.4808659 0.06533852 1.001448 1.004447 0.7486623 1.560205 0.7486623 1.004447 1.001448 1.560205 1.619206 0.05100381 1.63457 0.0528022 1.618987 0.0527997 1.63457 0.05100134 0.4404043 1.004836 0.3908504 1.516047 0.3847856 1.466612 0.4524234 1.004836 1.574838 0.4825542 1.584839 0.4876733 1.574367 0.4842522 1.585262 0.4859649 0.4302566 1.004836 0.3825658 1.40079 0.3825658 1.004836 -1.000811 1.414656 0.001411888 1.550989 -1.000811 1.550989 -1.000811 1.000665 0.001411728 1.000665 0.001411848 1.414656 -0.9992411 1.002368 -1.008677 1.416108 -1.053322 1.002048 -1.053322 1.002048 -1.012398 1.484779 -1.064465 1.001889 -1.008677 1.416107 -1.064465 1.001889 -1.019611 1.536182 -1.077252 1.001596 -1.012398 1.484779 0.5012491 -0.08556295 0.4912481 -0.08044382 0.4908248 -0.08215223 0.5017198 -0.08386496 -0.999258 1.002426 -1.252008 1.558184 -1.252008 1.002426 -0.999258 1.558184 0.4961784 0.05066468 0.4808582 0.05246306 0.4808581 0.0506622 0.496398 0.05246057 0.3991351 1.53585 0.3825658 1.560594 0.3825658 1.531182 0.4786762 1.560594 0.4630933 1.004836 0.4786762 1.004836 0.1473985 2.327726 0.1451784 2.392501 0.1451784 2.261703 0.1534639 2.377304 0.1617495 2.397155 0.003684211 1.488864 -0.9985387 1.519521 -0.9985387 1.488865 0.003684221 1.51952 -0.8246067 2.377355 -0.8163978 2.392649 -0.8329918 2.397108 -0.8182921 2.327849 -0.81574 2.261855 -1.077252 1.001596 -1.028537 1.556582 -1.088411 1.001287 -1.019611 1.536182 -1.088411 1.001287 -1.1117 1.579994 -1.104606 1.000823 -1.028537 1.556582 -1.011586 1.582863 -1.01121 1.552212</float_array>
+                    <technique_common>
+                        <accessor count="588" source="#ID112" stride="2">
+                            <param name="S" type="float"/>
+                            <param name="T" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID106">
+                    <input semantic="POSITION" source="#ID103"/>
+                    <input semantic="NORMAL" source="#ID104"/>
+                </vertices>
+                <triangles count="342" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID106"/>
+                    <input offset="1" semantic="TEXCOORD" source="#ID107"/>
+                    <p>0 0 1 1 2 2 1 3 6 4 7 5 6 4 1 3 0 6 10 7 11 8 12 9 11 8 10 7 13 10 13 10 10 7 14 11 14 11 10 7 15 12 15 12 10 7 16 13 16 13 10 7 17 14 23 15 0 16 2 17 0 18 25 19 6 20 7 21 27 22 28 23 27 22 7 21 6 24 30 25 31 26 32 27 31 26 30 25 33 28 36 29 37 30 38 31 37 30 36 29 39 32 37 33 23 34 2 35 23 34 37 33 39 36 42 37 43 38 44 39 43 38 42 37 45 40 23 41 48 42 0 43 6 44 50 45 27 46 50 45 6 44 25 47 48 48 25 49 0 50 28 51 52 52 53 53 52 52 28 51 27 54 55 55 56 28 57 56 56 28 55 55 58 57 60 58 39 59 36 60 39 59 60 58 61 61 64 62 23 63 39 64 45 65 66 66 43 67 66 66 45 65 67 68 67 68 45 65 68 69 67 68 68 69 69 70 67 68 69 70 70 71 67 68 70 71 71 72 64 73 48 74 23 75 50 76 78 77 79 78 78 77 50 76 25 79 27 80 82 81 52 82 82 81 27 80 50 83 25 84 84 85 78 86 84 85 25 84 48 87 52 88 86 89 53 90 86 89 52 88 87 91 89 92 58 93 55 94 58 93 89 92 90 95 61 96 92 97 93 98 92 97 61 96 60 99 61 100 64 101 39 102 96 103 97 104 98 105 97 104 96 103 99 106 67 107 102 108 66 109 102 108 67 107 103 110 87 111 106 112 86 113 106 112 87 111 107 114 107 115 109 116 106 117 110 118 98 119 109 120 98 119 110 118 96 121 64 122 84 123 48 124 112 125 113 126 114 127 113 126 112 125 115 128 50 129 118 130 82 131 118 130 50 129 79 132 82 133 87 134 52 135 87 134 82 133 120 136 78 137 122 138 123 139 122 138 78 137 84 140 89 141 125 142 90 143 125 142 89 141 126 144 128 145 129 146 130 147 129 146 128 145 131 148 64 149 93 150 134 151 93 150 64 149 61 152 136 153 99 154 96 155 99 154 136 153 137 156 140 157 141 158 142 159 141 158 140 157 143 160 107 161 87 162 120 163 110 164 109 165 107 166 145 167 96 168 110 169 64 170 134 171 84 172 147 173 148 174 149 175 148 174 147 173 150 176 153 177 154 178 155 179 154 178 153 177 156 180 82 181 158 182 120 183 158 182 82 181 118 184 84 185 160 186 122 187 160 186 84 185 134 188 147 189 162 190 150 191 162 190 147 189 163 192 165 193 166 194 167 195 166 194 165 193 168 196 170 197 171 198 172 199 171 198 170 197 173 200 134 201 176 202 160 203 176 202 134 201 93 204 136 205 177 206 137 207 177 206 136 205 178 208 181 209 143 210 140 211 143 210 181 209 182 212 136 213 96 214 145 215 184 216 107 217 120 218 184 219 110 220 107 221 145 222 110 223 184 224 148 225 186 226 187 227 186 226 148 225 150 228 190 229 148 230 191 231 148 230 190 229 149 232 193 233 194 234 195 235 194 234 193 233 196 236 120 237 198 238 184 239 198 238 120 237 158 240 163 241 200 242 162 243 200 242 163 241 201 244 150 245 203 246 186 247 203 246 150 245 162 248 205 249 171 250 173 251 171 250 205 249 206 252 172 253 208 254 209 255 208 254 172 253 171 256 201 257 172 258 200 259 172 258 201 257 170 260 212 261 213 262 214 263 213 262 212 261 215 264 181 265 218 266 182 267 218 266 181 265 219 268 145 269 178 270 136 271 178 270 145 269 221 272 198 273 145 274 184 275 223 276 224 277 225 278 226 279 227 280 228 281 227 280 226 279 229 279 228 281 227 280 230 282 228 281 230 282 231 283 231 283 230 282 232 284 231 283 232 284 233 285 233 285 232 284 225 278 233 285 225 278 234 286 234 286 225 278 235 287 235 287 225 278 236 288 236 288 225 278 237 288 237 288 225 278 224 277 191 289 249 290 250 291 249 290 191 289 187 292 187 292 191 289 148 293 190 294 252 295 253 296 252 295 190 294 191 297 158 298 255 299 198 300 255 299 158 298 256 301 162 302 258 303 203 304 258 303 162 302 200 305 171 306 259 307 208 308 259 307 171 306 206 309 200 310 209 311 258 312 209 311 200 310 172 313 221 314 260 315 178 316 260 315 221 314 261 317 263 318 264 319 265 320 264 319 263 318 266 321 269 322 270 323 271 324 270 323 269 322 272 325 198 326 221 327 145 328 274 329 275 330 276 329 275 330 274 329 277 331 277 331 274 329 278 332 277 331 278 332 279 333 280 334 281 335 226 336 281 335 280 334 282 337 281 335 282 337 283 338 283 338 282 337 284 339 283 338 284 339 285 340 285 340 284 339 286 341 285 340 286 341 277 331 277 331 286 341 275 330 229 336 226 336 281 335 299 342 300 343 301 344 300 343 299 342 302 345 305 286 301 346 306 347 301 346 305 286 299 287 308 285 309 347 310 348 309 347 308 285 311 286 313 283 314 348 315 349 314 348 313 283 316 285 318 281 319 349 320 350 319 349 318 281 321 283 323 281 324 351 325 279 324 351 323 281 326 350 328 352 191 353 250 354 191 353 328 352 252 355 253 356 329 357 330 358 329 357 253 356 252 359 198 360 261 361 221 362 261 361 198 360 255 363 332 364 266 365 263 366 266 365 332 364 333 367 335 368 266 369 336 370 266 369 335 368 264 371 265 372 338 373 339 374 338 373 265 372 264 375 338 376 335 377 341 378 335 377 338 376 264 379 342 380 329 381 343 382 329 381 342 380 333 383 343 384 252 385 328 386 252 385 343 384 329 387 344 279 345 388 346 389 345 388 344 279 347 351 349 334 350 390 351 337 350 390 349 334 352 391 354 337 355 392 356 339 355 392 354 337 357 390 359 339 360 393 361 341 360 393 359 339 362 392 364 341 365 394 366 330 365 394 364 341 367 393 369 395 370 396 371 397 370 396 369 395 372 398 374 399 375 346 376 399 375 346 374 399 377 347 377 347 374 399 378 400 378 400 374 399 379 346 378 400 379 346 380 401 381 350 382 402 383 351 382 402 381 350 384 403 384 403 381 350 385 349 384 403 385 349 386 404 386 404 385 349 387 348 386 404 387 348 378 400 378 400 387 348 377 347 388 351 383 351 382 402 330 405 333 406 332 407 333 406 330 405 329 408 336 409 333 410 342 411 333 410 336 409 266 412 397 413 398 414 399 415 388 416 400 391 383 416 400 391 388 416 401 417 400 391 401 417 402 390 402 390 401 417 403 418 402 390 403 418 404 392 404 392 403 418 405 419 404 392 405 419 406 393 406 393 405 419 399 415 406 393 399 415 407 394 407 394 399 415 408 420 408 420 399 415 409 420 409 420 399 415 398 414 417 421 418 422 419 423 418 422 417 421 420 424 423 425 424 426 425 427 424 426 423 425 426 428 425 429 429 430 430 431 429 430 425 429 424 432 430 433 432 434 433 435 432 434 430 433 429 436 432 437 435 438 433 439 435 438 432 437 436 440 436 440 432 437 437 441 437 442 439 443 436 444 439 443 437 442 440 445 440 446 442 447 439 448 442 447 440 446 443 449 443 450 445 451 442 452 445 451 443 450 446 453 448 454 449 455 450 456 449 455 448 454 451 457 417 458 454 459 420 460 454 459 417 458 455 461 418 462 458 463 459 464 458 463 418 462 420 465 424 466 462 467 463 468 462 467 424 466 426 469 459 470 426 471 423 472 426 471 459 470 458 473 429 474 463 475 466 476 463 475 429 474 424 477 432 478 466 479 468 480 466 479 432 478 429 481 432 482 470 483 437 484 470 483 432 482 468 485 437 486 472 487 440 488 472 487 437 486 470 489 440 490 474 491 443 492 474 491 440 490 472 493 443 494 476 495 446 496 476 495 443 494 474 497 446 498 478 499 445 500 478 499 446 498 479 501 448 502 482 503 451 504 482 503 448 502 483 505 479 506 450 507 478 508 450 507 479 506 448 509 486 510 487 511 488 512 487 511 486 510 489 513 458 514 454 515 492 516 454 515 458 514 420 517 494 518 495 519 496 520 495 519 494 518 497 521 426 522 492 523 462 524 492 523 426 522 458 525 500 526 496 520 501 527 496 520 500 526 494 518 503 526 504 527 505 528 506 529 507 530 508 531 507 530 506 529 509 532 507 530 509 532 510 533 507 530 510 533 511 534 515 535 516 536 517 537 518 538 519 539 520 540 519 539 518 538 521 541 520 542 523 543 524 544 523 543 520 542 519 545 446 546 526 547 479 548 526 547 446 546 476 549 528 550 529 551 530 552 529 551 528 550 531 553 479 554 483 555 448 556 483 555 479 554 526 557 534 558 535 559 536 560 535 559 534 558 537 561 537 561 534 558 538 562 537 561 538 562 539 563 497 521 542 558 495 519 542 558 497 521 543 562 544 564 545 565 546 566 545 565 544 564 547 567 545 565 547 567 548 568 549 569 550 570 551 571 550 570 549 569 552 572 554 573 555 574 556 575 555 574 554 573 557 576 555 574 557 576 558 577 524 578 560 579 561 580 560 579 524 578 523 581 562 582 563 583 564 584 563 583 562 582 565 585 563 583 565 585 566 586 566 586 565 585 567 587</p>
+                </triangles>
+                <lines count="347" material="Material3">
+                    <input offset="0" semantic="VERTEX" source="#ID106"/>
+                    <p>3 4 4 5 3 5 3 8 8 9 9 4 18 19 20 18 20 21 5 21 9 22 22 19 24 5 24 3 26 8 26 3 29 8 29 22 34 20 35 18 35 34 40 20 41 40 21 41 41 24 22 46 46 47 19 47 49 3 49 24 51 26 51 29 49 26 54 29 46 54 40 59 59 34 62 40 63 62 41 63 65 24 65 41 72 73 73 74 47 74 75 46 75 76 76 77 77 72 65 49 80 26 81 80 81 51 83 51 54 83 85 49 80 85 54 88 88 75 62 91 91 59 94 62 95 94 63 95 63 65 100 101 100 73 101 72 74 104 73 105 104 105 108 76 108 88 108 77 111 77 101 111 85 65 116 80 117 116 81 117 119 81 83 119 83 121 121 88 124 85 116 124 94 127 127 91 132 94 133 132 95 133 135 95 135 65 138 139 138 100 139 101 144 100 105 144 121 108 111 108 146 111 146 101 85 135 151 116 151 152 152 117 157 117 119 157 119 159 159 121 161 135 124 161 124 164 164 151 169 127 132 169 174 132 174 175 175 133 161 133 179 180 179 138 180 139 183 138 144 183 139 146 185 108 185 121 185 111 146 185 188 151 189 188 189 152 152 192 157 192 197 157 197 159 199 185 159 199 161 202 202 164 164 204 188 204 169 207 207 174 210 174 210 211 211 175 175 202 180 216 217 216 217 179 220 179 183 220 222 146 222 180 199 146 238 239 238 189 204 240 240 241 241 210 210 242 243 242 243 244 245 244 246 245 247 246 248 247 239 248 251 238 192 251 192 254 197 254 257 197 257 199 202 240 207 242 211 240 262 222 216 262 267 216 267 268 217 268 273 217 220 273 199 222 287 288 289 287 289 290 290 291 291 292 292 293 293 251 294 239 294 295 295 296 296 297 297 298 288 298 303 244 304 243 307 303 307 245 312 307 312 246 317 312 317 247 322 317 322 248 322 327 239 327 254 293 254 331 331 257 262 257 262 334 334 267 337 267 337 289 268 289 268 340 340 273 287 340 331 334 292 331 334 291 327 348 348 294 348 353 353 295 353 358 358 296 358 363 363 297 363 368 368 298 368 373 288 373 389 304 390 389 390 391 391 392 392 393 394 393 394 395 396 395 396 327 291 337 410 396 410 411 411 412 412 413 414 413 415 414 415 416 373 416 421 422 390 422 421 389 427 428 427 393 392 428 431 427 394 431 434 431 395 434 438 434 438 410 438 441 441 411 441 444 412 444 444 447 447 413 452 453 416 453 452 415 456 457 422 456 457 421 460 422 460 461 461 390 464 465 465 427 428 464 428 460 392 461 465 467 431 467 467 469 434 469 469 471 471 438 473 471 473 441 475 473 444 475 477 475 477 447 447 480 481 480 413 481 484 485 453 484 485 452 480 452 481 415 490 456 491 457 490 491 456 493 493 460 498 465 499 464 499 498 493 464 502 467 498 502 469 502 471 512 502 513 513 514 512 514 512 473 522 475 522 512 525 477 525 522 527 477 480 527 484 532 533 485 532 533 485 527 493 540 541 490 513 541 513 540 540 499 553 541 514 553 514 559 559 525 527 559 533 553</p>
+                </lines>
+                <lines count="1" material="Material4">
+                    <input offset="0" semantic="VERTEX" source="#ID106"/>
+                    <p>303 304</p>
+                </lines>
+            </mesh>
+        </geometry>
+        <geometry id="ID114">
+            <mesh>
+                <source id="ID115">
+                    <float_array id="ID117" count="9">7503.382 -2051.912 -35.63286 7503.382 -2051.912 43.8947 3696.295 -2051.912 -35.63286</float_array>
+                    <technique_common>
+                        <accessor count="3" source="#ID117" stride="3">
+                            <param name="X" type="float"/>
+                            <param name="Y" type="float"/>
+                            <param name="Z" type="float"/>
+                        </accessor>
+                    </technique_common>
+                </source>
+                <vertices id="ID116">
+                    <input semantic="POSITION" source="#ID115"/>
+                </vertices>
+                <lines count="2" material="Material2">
+                    <input offset="0" semantic="VERTEX" source="#ID116"/>
+                    <p>1 0 2 0</p>
+                </lines>
+            </mesh>
+        </geometry>
+    </library_geometries>
+    <library_materials>
+        <material id="ID7" name="material">
+            <instance_effect url="#ID6"/>
+        </material>
+        <material id="ID12" name="edge_color000255">
+            <instance_effect url="#ID13"/>
+        </material>
+        <material id="ID18" name="dc_pavement_plainsmall01">
+            <instance_effect url="#ID19"/>
+        </material>
+        <material id="ID33" name="dc_curb_metalsmall02">
+            <instance_effect url="#ID34"/>
+        </material>
+        <material id="ID43" name="dc_curb_metalsmall02_0">
+            <instance_effect url="#ID44"/>
+        </material>
+        <material id="ID63" name="dc_curb_metalsmall02_1">
+            <instance_effect url="#ID64"/>
+        </material>
+        <material id="ID78" name="dc_roadsmooth02nowwhite">
+            <instance_effect url="#ID79"/>
+        </material>
+        <material id="ID98" name="concrete-29_d100">
+            <instance_effect url="#ID99"/>
+        </material>
+        <material id="ID108" name="edge_color145145145255">
+            <instance_effect url="#ID109"/>
+        </material>
+    </library_materials>
+    <library_effects>
+        <effect id="ID6">
+            <profile_COMMON>
+                <technique sid="COMMON">
+                    <lambert>
+                        <diffuse>
+                            <color>1 1 1 1</color>
+                        </diffuse>
+                    </lambert>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID13">
+            <profile_COMMON>
+                <technique sid="COMMON">
+                    <constant>
+                        <transparent opaque="A_ONE">
+                            <color>0 0 0 1</color>
+                        </transparent>
+                        <transparency>
+                            <float>1</float>
+                        </transparency>
+                    </constant>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID19">
+            <profile_COMMON>
+                <newparam sid="ID21">
+                    <surface type="2D">
+                        <init_from>ID20</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="ID22">
+                    <sampler2D>
+                        <source>ID21</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <lambert>
+                        <diffuse>
+                            <texture texture="ID22" texcoord="UVSET0"/>
+                        </diffuse>
+                    </lambert>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID34">
+            <profile_COMMON>
+                <newparam sid="ID36">
+                    <surface type="2D">
+                        <init_from>ID35</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="ID37">
+                    <sampler2D>
+                        <source>ID36</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <lambert>
+                        <diffuse>
+                            <texture texture="ID37" texcoord="UVSET0"/>
+                        </diffuse>
+                    </lambert>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID44">
+            <profile_COMMON>
+                <newparam sid="ID46">
+                    <surface type="2D">
+                        <init_from>ID45</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="ID47">
+                    <sampler2D>
+                        <source>ID46</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <lambert>
+                        <diffuse>
+                            <texture texture="ID47" texcoord="UVSET0"/>
+                        </diffuse>
+                    </lambert>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID64">
+            <profile_COMMON>
+                <newparam sid="ID66">
+                    <surface type="2D">
+                        <init_from>ID65</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="ID67">
+                    <sampler2D>
+                        <source>ID66</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <lambert>
+                        <diffuse>
+                            <texture texture="ID67" texcoord="UVSET0"/>
+                        </diffuse>
+                    </lambert>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID79">
+            <profile_COMMON>
+                <newparam sid="ID81">
+                    <surface type="2D">
+                        <init_from>ID80</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="ID82">
+                    <sampler2D>
+                        <source>ID81</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <lambert>
+                        <diffuse>
+                            <texture texture="ID82" texcoord="UVSET0"/>
+                        </diffuse>
+                    </lambert>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID99">
+            <profile_COMMON>
+                <newparam sid="ID101">
+                    <surface type="2D">
+                        <init_from>ID100</init_from>
+                    </surface>
+                </newparam>
+                <newparam sid="ID102">
+                    <sampler2D>
+                        <source>ID101</source>
+                    </sampler2D>
+                </newparam>
+                <technique sid="COMMON">
+                    <lambert>
+                        <diffuse>
+                            <texture texture="ID102" texcoord="UVSET0"/>
+                        </diffuse>
+                    </lambert>
+                </technique>
+            </profile_COMMON>
+        </effect>
+        <effect id="ID109">
+            <profile_COMMON>
+                <technique sid="COMMON">
+                    <constant>
+                        <transparent opaque="A_ONE">
+                            <color>0.5686275 0.5686275 0.5686275 1</color>
+                        </transparent>
+                        <transparency>
+                            <float>1</float>
+                        </transparency>
+                    </constant>
+                </technique>
+            </profile_COMMON>
+        </effect>
+    </library_effects>
+    <library_images>
+        <image id="ID20">
+            <init_from>model/dc_pavement_plainsmall01.png</init_from>
+        </image>
+        <image id="ID35">
+            <init_from>model/dc_curb_metalsmall02.png</init_from>
+        </image>
+        <image id="ID45">
+            <init_from>model/dc_curb_metalsmall02_0.png</init_from>
+        </image>
+        <image id="ID65">
+            <init_from>model/dc_curb_metalsmall02_1.png</init_from>
+        </image>
+        <image id="ID80">
+            <init_from>model/dc_roadsmooth02nowwhite.png</init_from>
+        </image>
+        <image id="ID100">
+            <init_from>model/concrete-29_d100.png</init_from>
+        </image>
+    </library_images>
+    <scene>
+        <instance_visual_scene url="#ID2"/>
+    </scene>
+</COLLADA>

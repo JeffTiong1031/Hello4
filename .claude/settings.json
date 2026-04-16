@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/generate_curved_roads.py --json-out /tmp/r2.json --sdf-out /tmp/r2.sdf)",
+      "Bash(awk '/    <model name=\"road_curve_0001\">/{start=NR} start && /<\\\\/model>/{last=NR} END{print last}' /home/user/godeye-drone/world/disaster_zone_newest.sdf)",
+      "Bash(python3 -c ':*)",
+      "Bash(python3 -c \"import json; f=json.load\\(open\\('/home/user/godeye-drone/dashboard/public/static-map.json'\\)\\); print\\('Keys:', list\\(f.keys\\(\\)\\)\\); print\\('Num roads:', len\\(f.get\\('roads', []\\)\\)\\); print\\('Num buildings:', len\\(f.get\\('building_models', []\\)\\)\\); print\\('Num survivors:', len\\(f.get\\('survivor_models', []\\)\\)\\); print\\('Num targets:', len\\(f.get\\('target_buildings', []\\)\\)\\)\")",
+      "Bash(python3)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

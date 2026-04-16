@@ -1,0 +1,7862 @@
+{
+  "world_file": "world/disaster_zone_new.sdf",
+  "near_threshold_m": 35.0,
+  "roads": [
+    {
+      "name": "road_curve_0001",
+      "cx": -17.4088,
+      "cy": 70.741,
+      "length": 3.0187,
+      "width": 6.0,
+      "yaw": 0.897353
+    },
+    {
+      "name": "road_curve_0002",
+      "cx": -16.0138,
+      "cy": 72.0572,
+      "length": 2.7142,
+      "width": 6.0,
+      "yaw": 0.591115
+    },
+    {
+      "name": "road_curve_0003",
+      "cx": -14.26,
+      "cy": 73.0506,
+      "length": 2.3361,
+      "width": 6.0,
+      "yaw": 0.42399
+    },
+    {
+      "name": "road_curve_0004",
+      "cx": -12.3202,
+      "cy": 73.8661,
+      "length": 2.1968,
+      "width": 6.0,
+      "yaw": 0.370202
+    },
+    {
+      "name": "road_curve_0005",
+      "cx": -10.4429,
+      "cy": 74.5153,
+      "length": 2.2235,
+      "width": 6.0,
+      "yaw": 0.296114
+    },
+    {
+      "name": "road_curve_0006",
+      "cx": -8.517,
+      "cy": 75.0284,
+      "length": 2.1971,
+      "width": 6.0,
+      "yaw": 0.224188
+    },
+    {
+      "name": "road_curve_0007",
+      "cx": -6.545,
+      "cy": 75.4205,
+      "length": 2.1636,
+      "width": 6.0,
+      "yaw": 0.167891
+    },
+    {
+      "name": "road_curve_0008",
+      "cx": -4.5568,
+      "cy": 75.7071,
+      "length": 2.1525,
+      "width": 6.0,
+      "yaw": 0.118337
+    },
+    {
+      "name": "road_curve_0009",
+      "cx": -2.5575,
+      "cy": 75.8953,
+      "length": 2.1584,
+      "width": 6.0,
+      "yaw": 0.06946
+    },
+    {
+      "name": "road_curve_0010",
+      "cx": -0.5564,
+      "cy": 75.9807,
+      "length": 2.17,
+      "width": 6.0,
+      "yaw": 0.015961
+    },
+    {
+      "name": "road_curve_0011",
+      "cx": 1.4404,
+      "cy": 75.9561,
+      "length": 2.1656,
+      "width": 6.0,
+      "yaw": -0.040702
+    },
+    {
+      "name": "road_curve_0012",
+      "cx": 3.4432,
+      "cy": 75.8239,
+      "length": 2.1532,
+      "width": 6.0,
+      "yaw": -0.091228
+    },
+    {
+      "name": "road_curve_0013",
+      "cx": 5.4381,
+      "cy": 75.5926,
+      "length": 2.155,
+      "width": 6.0,
+      "yaw": -0.139631
+    },
+    {
+      "name": "road_curve_0014",
+      "cx": 7.4199,
+      "cy": 75.2613,
+      "length": 2.1754,
+      "width": 6.0,
+      "yaw": -0.191388
+    },
+    {
+      "name": "road_curve_0015",
+      "cx": 9.3841,
+      "cy": 74.8164,
+      "length": 2.2263,
+      "width": 6.0,
+      "yaw": -0.253347
+    },
+    {
+      "name": "road_curve_0016",
+      "cx": 11.3961,
+      "cy": 74.196,
+      "length": 2.5037,
+      "width": 6.0,
+      "yaw": -0.339153
+    },
+    {
+      "name": "road_curve_0017",
+      "cx": 13.0046,
+      "cy": 73.3875,
+      "length": 2.6084,
+      "width": 6.0,
+      "yaw": -0.585283
+    },
+    {
+      "name": "road_curve_0018",
+      "cx": 14.6354,
+      "cy": 72.1128,
+      "length": 2.5079,
+      "width": 6.0,
+      "yaw": -0.74549
+    },
+    {
+      "name": "road_curve_0019",
+      "cx": 16.2607,
+      "cy": 70.864,
+      "length": 2.6565,
+      "width": 6.0,
+      "yaw": -0.571048
+    },
+    {
+      "name": "road_curve_0020",
+      "cx": 17.9078,
+      "cy": 70.085,
+      "length": 2.6027,
+      "width": 6.0,
+      "yaw": -0.308635
+    },
+    {
+      "name": "road_curve_0021",
+      "cx": 19.8863,
+      "cy": 69.5899,
+      "length": 2.3074,
+      "width": 6.0,
+      "yaw": -0.171909
+    },
+    {
+      "name": "road_curve_0022",
+      "cx": 21.9093,
+      "cy": 69.304,
+      "length": 2.172,
+      "width": 6.0,
+      "yaw": -0.106729
+    },
+    {
+      "name": "road_curve_0023",
+      "cx": 23.9069,
+      "cy": 69.1361,
+      "length": 2.1169,
+      "width": 6.0,
+      "yaw": -0.06031
+    },
+    {
+      "name": "road_curve_0024",
+      "cx": 25.9179,
+      "cy": 69.0429,
+      "length": 2.0795,
+      "width": 6.0,
+      "yaw": -0.032045
+    },
+    {
+      "name": "road_curve_0025",
+      "cx": 27.9243,
+      "cy": 69.0001,
+      "length": 2.0632,
+      "width": 6.0,
+      "yaw": -0.010574
+    },
+    {
+      "name": "road_curve_0026",
+      "cx": 29.9286,
+      "cy": 68.9962,
+      "length": 2.0495,
+      "width": 6.0,
+      "yaw": 0.006748
+    },
+    {
+      "name": "road_curve_0027",
+      "cx": 31.9346,
+      "cy": 69.0221,
+      "length": 2.0373,
+      "width": 6.0,
+      "yaw": 0.01913
+    },
+    {
+      "name": "road_curve_0028",
+      "cx": 33.9398,
+      "cy": 69.0696,
+      "length": 2.0291,
+      "width": 6.0,
+      "yaw": 0.028259
+    },
+    {
+      "name": "road_curve_0029",
+      "cx": 35.9441,
+      "cy": 69.1332,
+      "length": 2.0231,
+      "width": 6.0,
+      "yaw": 0.035201
+    },
+    {
+      "name": "road_curve_0030",
+      "cx": 37.9478,
+      "cy": 69.2089,
+      "length": 2.0179,
+      "width": 6.0,
+      "yaw": 0.040306
+    },
+    {
+      "name": "road_curve_0031",
+      "cx": 39.9512,
+      "cy": 69.2932,
+      "length": 2.0134,
+      "width": 6.0,
+      "yaw": 0.043823
+    },
+    {
+      "name": "road_curve_0032",
+      "cx": 41.9543,
+      "cy": 69.3831,
+      "length": 2.0093,
+      "width": 6.0,
+      "yaw": 0.045918
+    },
+    {
+      "name": "road_curve_0033",
+      "cx": 43.9579,
+      "cy": 69.476,
+      "length": 2.0069,
+      "width": 6.0,
+      "yaw": 0.046697
+    },
+    {
+      "name": "road_curve_0034",
+      "cx": 45.9619,
+      "cy": 69.5692,
+      "length": 2.0084,
+      "width": 6.0,
+      "yaw": 0.046208
+    },
+    {
+      "name": "road_curve_0035",
+      "cx": 47.9649,
+      "cy": 69.66,
+      "length": 2.0123,
+      "width": 6.0,
+      "yaw": 0.044448
+    },
+    {
+      "name": "road_curve_0036",
+      "cx": 49.9681,
+      "cy": 69.746,
+      "length": 2.0164,
+      "width": 6.0,
+      "yaw": 0.041364
+    },
+    {
+      "name": "road_curve_0037",
+      "cx": 51.9717,
+      "cy": 69.8244,
+      "length": 2.021,
+      "width": 6.0,
+      "yaw": 0.036849
+    },
+    {
+      "name": "road_curve_0038",
+      "cx": 53.9757,
+      "cy": 69.8921,
+      "length": 2.0261,
+      "width": 6.0,
+      "yaw": 0.03073
+    },
+    {
+      "name": "road_curve_0039",
+      "cx": 55.9803,
+      "cy": 69.9457,
+      "length": 2.0322,
+      "width": 6.0,
+      "yaw": 0.022757
+    },
+    {
+      "name": "road_curve_0040",
+      "cx": 57.9827,
+      "cy": 69.9811,
+      "length": 2.0344,
+      "width": 6.0,
+      "yaw": 0.012576
+    },
+    {
+      "name": "road_curve_0041",
+      "cx": 59.9834,
+      "cy": 69.9968,
+      "length": 2.0239,
+      "width": 6.0,
+      "yaw": 0.003129
+    },
+    {
+      "name": "road_curve_0042",
+      "cx": 61.9908,
+      "cy": 70.0,
+      "length": 2.0097,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0043",
+      "cx": 63.9981,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0044",
+      "cx": 66.0032,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0045",
+      "cx": 68.0082,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0046",
+      "cx": 70.0132,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0047",
+      "cx": 72.0182,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0048",
+      "cx": 74.0232,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0049",
+      "cx": 76.0282,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0050",
+      "cx": 78.0332,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0051",
+      "cx": 80.0382,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0052",
+      "cx": 82.0432,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0053",
+      "cx": 84.0482,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0054",
+      "cx": 86.0532,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0055",
+      "cx": 88.0582,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0056",
+      "cx": 90.0632,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0057",
+      "cx": 92.0682,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0058",
+      "cx": 94.0732,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0059",
+      "cx": 96.0782,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0060",
+      "cx": 98.0832,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0061",
+      "cx": 100.0882,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0062",
+      "cx": 102.0932,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0063",
+      "cx": 104.0983,
+      "cy": 70.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0064",
+      "cx": 106.1107,
+      "cy": 70.0,
+      "length": 2.02,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0065",
+      "cx": 108.1299,
+      "cy": 70.0102,
+      "length": 2.0783,
+      "width": 6.0,
+      "yaw": 0.009971
+    },
+    {
+      "name": "road_curve_0066",
+      "cx": 110.1102,
+      "cy": 70.0689,
+      "length": 2.1185,
+      "width": 6.0,
+      "yaw": 0.048931
+    },
+    {
+      "name": "road_curve_0067",
+      "cx": 112.1026,
+      "cy": 70.2031,
+      "length": 2.0971,
+      "width": 6.0,
+      "yaw": 0.085765
+    },
+    {
+      "name": "road_curve_0068",
+      "cx": 114.1032,
+      "cy": 70.3998,
+      "length": 2.0715,
+      "width": 6.0,
+      "yaw": 0.110396
+    },
+    {
+      "name": "road_curve_0069",
+      "cx": 116.0902,
+      "cy": 70.6399,
+      "length": 2.0501,
+      "width": 6.0,
+      "yaw": 0.130156
+    },
+    {
+      "name": "road_curve_0070",
+      "cx": 118.0788,
+      "cy": 70.9106,
+      "length": 2.0259,
+      "width": 6.0,
+      "yaw": 0.140491
+    },
+    {
+      "name": "road_curve_0071",
+      "cx": 120.0692,
+      "cy": 71.1957,
+      "length": 2.0171,
+      "width": 6.0,
+      "yaw": 0.144096
+    },
+    {
+      "name": "road_curve_0072",
+      "cx": 122.0588,
+      "cy": 71.4798,
+      "length": 2.0292,
+      "width": 6.0,
+      "yaw": 0.139626
+    },
+    {
+      "name": "road_curve_0073",
+      "cx": 124.0494,
+      "cy": 71.7477,
+      "length": 2.058,
+      "width": 6.0,
+      "yaw": 0.127981
+    },
+    {
+      "name": "road_curve_0074",
+      "cx": 126.0401,
+      "cy": 71.9797,
+      "length": 2.0929,
+      "width": 6.0,
+      "yaw": 0.104257
+    },
+    {
+      "name": "road_curve_0075",
+      "cx": 128.0461,
+      "cy": 72.1537,
+      "length": 2.1445,
+      "width": 6.0,
+      "yaw": 0.069277
+    },
+    {
+      "name": "road_curve_0076",
+      "cx": 130.0493,
+      "cy": 72.2333,
+      "length": 2.2157,
+      "width": 6.0,
+      "yaw": 0.011165
+    },
+    {
+      "name": "road_curve_0077",
+      "cx": 132.0691,
+      "cy": 72.1701,
+      "length": 2.3257,
+      "width": 6.0,
+      "yaw": -0.071512
+    },
+    {
+      "name": "road_curve_0078",
+      "cx": 134.0682,
+      "cy": 71.8874,
+      "length": 2.5132,
+      "width": 6.0,
+      "yaw": -0.203343
+    },
+    {
+      "name": "road_curve_0079",
+      "cx": 135.9692,
+      "cy": 71.2706,
+      "length": 2.7583,
+      "width": 6.0,
+      "yaw": -0.411395
+    },
+    {
+      "name": "road_curve_0080",
+      "cx": 137.5763,
+      "cy": 70.2542,
+      "length": 2.8755,
+      "width": 6.0,
+      "yaw": -0.707328
+    },
+    {
+      "name": "road_curve_0081",
+      "cx": 138.8319,
+      "cy": 68.8406,
+      "length": 2.6891,
+      "width": 6.0,
+      "yaw": -0.995903
+    },
+    {
+      "name": "road_curve_0082",
+      "cx": 139.8034,
+      "cy": 67.0429,
+      "length": 2.4323,
+      "width": 6.0,
+      "yaw": -1.165469
+    },
+    {
+      "name": "road_curve_0083",
+      "cx": 140.4901,
+      "cy": 65.1585,
+      "length": 2.2828,
+      "width": 6.0,
+      "yaw": -1.281518
+    },
+    {
+      "name": "road_curve_0084",
+      "cx": 141.0034,
+      "cy": 63.191,
+      "length": 2.2036,
+      "width": 6.0,
+      "yaw": -1.351024
+    },
+    {
+      "name": "road_curve_0085",
+      "cx": 141.3776,
+      "cy": 61.2284,
+      "length": 2.1737,
+      "width": 6.0,
+      "yaw": -1.414212
+    },
+    {
+      "name": "road_curve_0086",
+      "cx": 141.642,
+      "cy": 59.2372,
+      "length": 2.142,
+      "width": 6.0,
+      "yaw": -1.463734
+    },
+    {
+      "name": "road_curve_0087",
+      "cx": 141.8148,
+      "cy": 57.2366,
+      "length": 2.1268,
+      "width": 6.0,
+      "yaw": -1.505702
+    },
+    {
+      "name": "road_curve_0088",
+      "cx": 141.9059,
+      "cy": 55.2319,
+      "length": 2.1239,
+      "width": 6.0,
+      "yaw": -1.54509
+    },
+    {
+      "name": "road_curve_0089",
+      "cx": 141.9173,
+      "cy": 53.2259,
+      "length": 2.1292,
+      "width": 6.0,
+      "yaw": -1.585131
+    },
+    {
+      "name": "road_curve_0090",
+      "cx": 141.8457,
+      "cy": 51.226,
+      "length": 2.1314,
+      "width": 6.0,
+      "yaw": -1.62801
+    },
+    {
+      "name": "road_curve_0091",
+      "cx": 141.6892,
+      "cy": 49.2237,
+      "length": 2.1354,
+      "width": 6.0,
+      "yaw": -1.669506
+    },
+    {
+      "name": "road_curve_0092",
+      "cx": 141.4453,
+      "cy": 47.2289,
+      "length": 2.1588,
+      "width": 6.0,
+      "yaw": -1.715151
+    },
+    {
+      "name": "road_curve_0093",
+      "cx": 141.0993,
+      "cy": 45.2507,
+      "length": 2.2019,
+      "width": 6.0,
+      "yaw": -1.772225
+    },
+    {
+      "name": "road_curve_0094",
+      "cx": 140.6243,
+      "cy": 43.3033,
+      "length": 2.2571,
+      "width": 6.0,
+      "yaw": -1.846733
+    },
+    {
+      "name": "road_curve_0095",
+      "cx": 139.9778,
+      "cy": 41.3797,
+      "length": 2.3705,
+      "width": 6.0,
+      "yaw": -1.940738
+    },
+    {
+      "name": "road_curve_0096",
+      "cx": 139.0871,
+      "cy": 39.5367,
+      "length": 2.6403,
+      "width": 6.0,
+      "yaw": -2.091351
+    },
+    {
+      "name": "road_curve_0097",
+      "cx": 137.9037,
+      "cy": 38.0286,
+      "length": 2.8763,
+      "width": 6.0,
+      "yaw": -2.364121
+    },
+    {
+      "name": "road_curve_0098",
+      "cx": 136.3799,
+      "cy": 36.928,
+      "length": 2.8032,
+      "width": 6.0,
+      "yaw": -2.674044
+    },
+    {
+      "name": "road_curve_0099",
+      "cx": 134.5165,
+      "cy": 36.221,
+      "length": 2.5556,
+      "width": 6.0,
+      "yaw": -2.897717
+    },
+    {
+      "name": "road_curve_0100",
+      "cx": 132.5264,
+      "cy": 35.8693,
+      "length": 2.3664,
+      "width": 6.0,
+      "yaw": -3.042398
+    },
+    {
+      "name": "road_curve_0101",
+      "cx": 130.5188,
+      "cy": 35.7642,
+      "length": 2.2405,
+      "width": 6.0,
+      "yaw": -3.139209
+    },
+    {
+      "name": "road_curve_0102",
+      "cx": 128.5044,
+      "cy": 35.8189,
+      "length": 2.154,
+      "width": 6.0,
+      "yaw": 3.08359
+    },
+    {
+      "name": "road_curve_0103",
+      "cx": 126.4996,
+      "cy": 35.9742,
+      "length": 2.1033,
+      "width": 6.0,
+      "yaw": 3.044448
+    },
+    {
+      "name": "road_curve_0104",
+      "cx": 124.5066,
+      "cy": 36.1949,
+      "length": 2.0663,
+      "width": 6.0,
+      "yaw": 3.01799
+    },
+    {
+      "name": "road_curve_0105",
+      "cx": 122.5163,
+      "cy": 36.4566,
+      "length": 2.0352,
+      "width": 6.0,
+      "yaw": 3.003583
+    },
+    {
+      "name": "road_curve_0106",
+      "cx": 120.5274,
+      "cy": 36.7386,
+      "length": 2.0166,
+      "width": 6.0,
+      "yaw": 2.997873
+    },
+    {
+      "name": "road_curve_0107",
+      "cx": 118.5351,
+      "cy": 37.0248,
+      "length": 2.0211,
+      "width": 6.0,
+      "yaw": 2.999925
+    },
+    {
+      "name": "road_curve_0108",
+      "cx": 116.5483,
+      "cy": 37.2993,
+      "length": 2.0425,
+      "width": 6.0,
+      "yaw": 3.008615
+    },
+    {
+      "name": "road_curve_0109",
+      "cx": 114.5576,
+      "cy": 37.549,
+      "length": 2.0682,
+      "width": 6.0,
+      "yaw": 3.024937
+    },
+    {
+      "name": "road_curve_0110",
+      "cx": 112.5669,
+      "cy": 37.7561,
+      "length": 2.0901,
+      "width": 6.0,
+      "yaw": 3.050808
+    },
+    {
+      "name": "road_curve_0111",
+      "cx": 110.5626,
+      "cy": 37.9071,
+      "length": 2.116,
+      "width": 6.0,
+      "yaw": 3.081756
+    },
+    {
+      "name": "road_curve_0112",
+      "cx": 108.5887,
+      "cy": 37.9829,
+      "length": 2.0946,
+      "width": 6.0,
+      "yaw": 3.124888
+    },
+    {
+      "name": "road_curve_0113",
+      "cx": 106.5766,
+      "cy": 38.0,
+      "length": 2.0301,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0114",
+      "cx": 104.559,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0115",
+      "cx": 102.554,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0116",
+      "cx": 100.549,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0117",
+      "cx": 98.544,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0118",
+      "cx": 96.539,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0119",
+      "cx": 94.534,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0120",
+      "cx": 92.529,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0121",
+      "cx": 90.524,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0122",
+      "cx": 88.519,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0123",
+      "cx": 86.514,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0124",
+      "cx": 84.509,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0125",
+      "cx": 82.504,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0126",
+      "cx": 80.499,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0127",
+      "cx": 78.494,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0128",
+      "cx": 76.489,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0129",
+      "cx": 74.484,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0130",
+      "cx": 72.479,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0131",
+      "cx": 70.4739,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0132",
+      "cx": 68.4689,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0133",
+      "cx": 66.4639,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0134",
+      "cx": 64.4589,
+      "cy": 38.0,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0135",
+      "cx": 62.4536,
+      "cy": 38.0,
+      "length": 2.0056,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0136",
+      "cx": 60.4477,
+      "cy": 37.9996,
+      "length": 2.0086,
+      "width": 6.0,
+      "yaw": -3.1412
+    },
+    {
+      "name": "road_curve_0137",
+      "cx": 58.4434,
+      "cy": 37.9968,
+      "length": 2.0119,
+      "width": 6.0,
+      "yaw": -3.139217
+    },
+    {
+      "name": "road_curve_0138",
+      "cx": 56.4393,
+      "cy": 37.9894,
+      "length": 2.0122,
+      "width": 6.0,
+      "yaw": -3.136592
+    },
+    {
+      "name": "road_curve_0139",
+      "cx": 54.4343,
+      "cy": 37.9772,
+      "length": 2.0109,
+      "width": 6.0,
+      "yaw": -3.134424
+    },
+    {
+      "name": "road_curve_0140",
+      "cx": 52.4293,
+      "cy": 37.9611,
+      "length": 2.0096,
+      "width": 6.0,
+      "yaw": -3.132694
+    },
+    {
+      "name": "road_curve_0141",
+      "cx": 50.4244,
+      "cy": 37.942,
+      "length": 2.0083,
+      "width": 6.0,
+      "yaw": -3.131387
+    },
+    {
+      "name": "road_curve_0142",
+      "cx": 48.4195,
+      "cy": 37.9206,
+      "length": 2.0071,
+      "width": 6.0,
+      "yaw": -3.130493
+    },
+    {
+      "name": "road_curve_0143",
+      "cx": 46.4147,
+      "cy": 37.8979,
+      "length": 2.0058,
+      "width": 6.0,
+      "yaw": -3.130007
+    },
+    {
+      "name": "road_curve_0144",
+      "cx": 44.4092,
+      "cy": 37.8746,
+      "length": 2.0057,
+      "width": 6.0,
+      "yaw": -3.129943
+    },
+    {
+      "name": "road_curve_0145",
+      "cx": 42.4043,
+      "cy": 37.8516,
+      "length": 2.0068,
+      "width": 6.0,
+      "yaw": -3.13034
+    },
+    {
+      "name": "road_curve_0146",
+      "cx": 40.3994,
+      "cy": 37.8299,
+      "length": 2.0082,
+      "width": 6.0,
+      "yaw": -3.131168
+    },
+    {
+      "name": "road_curve_0147",
+      "cx": 38.3945,
+      "cy": 37.8103,
+      "length": 2.0095,
+      "width": 6.0,
+      "yaw": -3.132442
+    },
+    {
+      "name": "road_curve_0148",
+      "cx": 36.3895,
+      "cy": 37.7937,
+      "length": 2.011,
+      "width": 6.0,
+      "yaw": -3.134186
+    },
+    {
+      "name": "road_curve_0149",
+      "cx": 34.3845,
+      "cy": 37.7811,
+      "length": 2.0125,
+      "width": 6.0,
+      "yaw": -3.136431
+    },
+    {
+      "name": "road_curve_0150",
+      "cx": 32.3795,
+      "cy": 37.7735,
+      "length": 2.0142,
+      "width": 6.0,
+      "yaw": -3.139213
+    },
+    {
+      "name": "road_curve_0151",
+      "cx": 30.3742,
+      "cy": 37.7721,
+      "length": 2.0166,
+      "width": 6.0,
+      "yaw": 3.140607
+    },
+    {
+      "name": "road_curve_0152",
+      "cx": 28.3693,
+      "cy": 37.7785,
+      "length": 2.0193,
+      "width": 6.0,
+      "yaw": 3.136233
+    },
+    {
+      "name": "road_curve_0153",
+      "cx": 26.3645,
+      "cy": 37.7944,
+      "length": 2.0214,
+      "width": 6.0,
+      "yaw": 3.131059
+    },
+    {
+      "name": "road_curve_0154",
+      "cx": 24.3595,
+      "cy": 37.8213,
+      "length": 2.0238,
+      "width": 6.0,
+      "yaw": 3.125278
+    },
+    {
+      "name": "road_curve_0155",
+      "cx": 22.3543,
+      "cy": 37.8608,
+      "length": 2.0277,
+      "width": 6.0,
+      "yaw": 3.118548
+    },
+    {
+      "name": "road_curve_0156",
+      "cx": 20.3496,
+      "cy": 37.9154,
+      "length": 2.0337,
+      "width": 6.0,
+      "yaw": 3.110151
+    },
+    {
+      "name": "road_curve_0157",
+      "cx": 18.3448,
+      "cy": 37.9893,
+      "length": 2.0431,
+      "width": 6.0,
+      "yaw": 3.099436
+    },
+    {
+      "name": "road_curve_0158",
+      "cx": 16.3452,
+      "cy": 38.0884,
+      "length": 2.0492,
+      "width": 6.0,
+      "yaw": 3.084744
+    },
+    {
+      "name": "road_curve_0159",
+      "cx": 14.346,
+      "cy": 38.217,
+      "length": 2.0464,
+      "width": 6.0,
+      "yaw": 3.069945
+    },
+    {
+      "name": "road_curve_0160",
+      "cx": 12.3474,
+      "cy": 38.3733,
+      "length": 2.04,
+      "width": 6.0,
+      "yaw": 3.057106
+    },
+    {
+      "name": "road_curve_0161",
+      "cx": 10.3508,
+      "cy": 38.5529,
+      "length": 2.0325,
+      "width": 6.0,
+      "yaw": 3.04659
+    },
+    {
+      "name": "road_curve_0162",
+      "cx": 8.3559,
+      "cy": 38.7509,
+      "length": 2.0236,
+      "width": 6.0,
+      "yaw": 3.038795
+    },
+    {
+      "name": "road_curve_0163",
+      "cx": 6.3624,
+      "cy": 38.9612,
+      "length": 2.0134,
+      "width": 6.0,
+      "yaw": 3.034158
+    },
+    {
+      "name": "road_curve_0164",
+      "cx": 4.3646,
+      "cy": 39.1776,
+      "length": 2.0113,
+      "width": 6.0,
+      "yaw": 3.033171
+    },
+    {
+      "name": "road_curve_0165",
+      "cx": 2.3691,
+      "cy": 39.3916,
+      "length": 2.0219,
+      "width": 6.0,
+      "yaw": 3.036384
+    },
+    {
+      "name": "road_curve_0166",
+      "cx": 0.3734,
+      "cy": 39.5942,
+      "length": 2.0383,
+      "width": 6.0,
+      "yaw": 3.04442
+    },
+    {
+      "name": "road_curve_0167",
+      "cx": -1.6241,
+      "cy": 39.7746,
+      "length": 2.058,
+      "width": 6.0,
+      "yaw": 3.058569
+    },
+    {
+      "name": "road_curve_0168",
+      "cx": -3.6481,
+      "cy": 39.921,
+      "length": 2.1281,
+      "width": 6.0,
+      "yaw": 3.079783
+    },
+    {
+      "name": "road_curve_0169",
+      "cx": -5.6457,
+      "cy": 39.9821,
+      "length": 2.236,
+      "width": 6.0,
+      "yaw": 3.140631
+    },
+    {
+      "name": "road_curve_0170",
+      "cx": -7.5862,
+      "cy": 39.8933,
+      "length": 2.217,
+      "width": 6.0,
+      "yaw": -3.04867
+    },
+    {
+      "name": "road_curve_0171",
+      "cx": -9.5778,
+      "cy": 39.6613,
+      "length": 2.0806,
+      "width": 6.0,
+      "yaw": -3.00095
+    },
+    {
+      "name": "road_curve_0172",
+      "cx": -11.6359,
+      "cy": 39.367,
+      "length": 2.094,
+      "width": 6.0,
+      "yaw": -2.998211
+    },
+    {
+      "name": "road_curve_0173",
+      "cx": -13.6746,
+      "cy": 39.135,
+      "length": 2.3509,
+      "width": 6.0,
+      "yaw": -3.054812
+    },
+    {
+      "name": "road_curve_0174",
+      "cx": -15.8125,
+      "cy": 39.1633,
+      "length": 2.9887,
+      "width": 6.0,
+      "yaw": 3.054242
+    },
+    {
+      "name": "road_curve_0175",
+      "cx": -17.5192,
+      "cy": 39.8267,
+      "length": 3.6897,
+      "width": 6.0,
+      "yaw": 2.577844
+    },
+    {
+      "name": "road_curve_0176",
+      "cx": -18.4969,
+      "cy": 40.959,
+      "length": 3.4453,
+      "width": 6.0,
+      "yaw": 1.936813
+    },
+    {
+      "name": "road_curve_0177",
+      "cx": -18.9984,
+      "cy": 42.993,
+      "length": 2.6475,
+      "width": 6.0,
+      "yaw": 1.630062
+    },
+    {
+      "name": "road_curve_0178",
+      "cx": -19.0074,
+      "cy": 45.0837,
+      "length": 2.2674,
+      "width": 6.0,
+      "yaw": 1.50925
+    },
+    {
+      "name": "road_curve_0179",
+      "cx": -18.8299,
+      "cy": 47.103,
+      "length": 2.1144,
+      "width": 6.0,
+      "yaw": 1.454892
+    },
+    {
+      "name": "road_curve_0180",
+      "cx": -18.5773,
+      "cy": 49.1121,
+      "length": 2.0477,
+      "width": 6.0,
+      "yaw": 1.436224
+    },
+    {
+      "name": "road_curve_0181",
+      "cx": -18.3141,
+      "cy": 51.1305,
+      "length": 2.0819,
+      "width": 6.0,
+      "yaw": 1.445994
+    },
+    {
+      "name": "road_curve_0182",
+      "cx": -18.1063,
+      "cy": 53.1317,
+      "length": 2.1921,
+      "width": 6.0,
+      "yaw": 1.487513
+    },
+    {
+      "name": "road_curve_0183",
+      "cx": -18.0257,
+      "cy": 55.0881,
+      "length": 2.2283,
+      "width": 6.0,
+      "yaw": 1.57094
+    },
+    {
+      "name": "road_curve_0184",
+      "cx": -18.0902,
+      "cy": 57.0757,
+      "length": 2.1468,
+      "width": 6.0,
+      "yaw": 1.636858
+    },
+    {
+      "name": "road_curve_0185",
+      "cx": -18.2512,
+      "cy": 59.083,
+      "length": 2.0533,
+      "width": 6.0,
+      "yaw": 1.665558
+    },
+    {
+      "name": "road_curve_0186",
+      "cx": -18.4475,
+      "cy": 61.1101,
+      "length": 2.0409,
+      "width": 6.0,
+      "yaw": 1.66905
+    },
+    {
+      "name": "road_curve_0187",
+      "cx": -18.6243,
+      "cy": 63.1179,
+      "length": 2.1132,
+      "width": 6.0,
+      "yaw": 1.64863
+    },
+    {
+      "name": "road_curve_0188",
+      "cx": -18.7276,
+      "cy": 65.1351,
+      "length": 2.2385,
+      "width": 6.0,
+      "yaw": 1.596873
+    },
+    {
+      "name": "road_curve_0189",
+      "cx": -18.6675,
+      "cy": 67.1875,
+      "length": 2.499,
+      "width": 6.0,
+      "yaw": 1.492733
+    },
+    {
+      "name": "road_curve_0190",
+      "cx": -18.2651,
+      "cy": 69.1533,
+      "length": 2.8974,
+      "width": 6.0,
+      "yaw": 1.267376
+    },
+    {
+      "name": "road_curve_0191",
+      "cx": -19.2269,
+      "cy": 5.569,
+      "length": 2.7831,
+      "width": 6.0,
+      "yaw": 0.634506
+    },
+    {
+      "name": "road_curve_0192",
+      "cx": -17.5257,
+      "cy": 6.5487,
+      "length": 2.5904,
+      "width": 6.0,
+      "yaw": 0.398955
+    },
+    {
+      "name": "road_curve_0193",
+      "cx": -15.605,
+      "cy": 7.1912,
+      "length": 2.4272,
+      "width": 6.0,
+      "yaw": 0.240221
+    },
+    {
+      "name": "road_curve_0194",
+      "cx": -13.6548,
+      "cy": 7.5451,
+      "length": 2.2983,
+      "width": 6.0,
+      "yaw": 0.114796
+    },
+    {
+      "name": "road_curve_0195",
+      "cx": -11.6335,
+      "cy": 7.7063,
+      "length": 2.1937,
+      "width": 6.0,
+      "yaw": 0.042509
+    },
+    {
+      "name": "road_curve_0196",
+      "cx": -9.6284,
+      "cy": 7.7364,
+      "length": 2.1526,
+      "width": 6.0,
+      "yaw": -0.013132
+    },
+    {
+      "name": "road_curve_0197",
+      "cx": -7.632,
+      "cy": 7.666,
+      "length": 2.1119,
+      "width": 6.0,
+      "yaw": -0.057826
+    },
+    {
+      "name": "road_curve_0198",
+      "cx": -5.6285,
+      "cy": 7.5216,
+      "length": 2.0764,
+      "width": 6.0,
+      "yaw": -0.086254
+    },
+    {
+      "name": "road_curve_0199",
+      "cx": -3.6347,
+      "cy": 7.3282,
+      "length": 2.0563,
+      "width": 6.0,
+      "yaw": -0.107308
+    },
+    {
+      "name": "road_curve_0200",
+      "cx": -1.645,
+      "cy": 7.0988,
+      "length": 2.0393,
+      "width": 6.0,
+      "yaw": -0.122267
+    },
+    {
+      "name": "road_curve_0201",
+      "cx": 0.3415,
+      "cy": 6.8449,
+      "length": 2.0246,
+      "width": 6.0,
+      "yaw": -0.132014
+    },
+    {
+      "name": "road_curve_0202",
+      "cx": 2.3259,
+      "cy": 6.5763,
+      "length": 2.0112,
+      "width": 6.0,
+      "yaw": -0.137127
+    },
+    {
+      "name": "road_curve_0203",
+      "cx": 4.3145,
+      "cy": 6.3011,
+      "length": 2.0086,
+      "width": 6.0,
+      "yaw": -0.137933
+    },
+    {
+      "name": "road_curve_0204",
+      "cx": 6.2995,
+      "cy": 6.0289,
+      "length": 2.0189,
+      "width": 6.0,
+      "yaw": -0.134543
+    },
+    {
+      "name": "road_curve_0205",
+      "cx": 8.2859,
+      "cy": 5.7679,
+      "length": 2.0342,
+      "width": 6.0,
+      "yaw": -0.12686
+    },
+    {
+      "name": "road_curve_0206",
+      "cx": 10.2732,
+      "cy": 5.5281,
+      "length": 2.0507,
+      "width": 6.0,
+      "yaw": -0.113318
+    },
+    {
+      "name": "road_curve_0207",
+      "cx": 12.2655,
+      "cy": 5.3203,
+      "length": 2.0679,
+      "width": 6.0,
+      "yaw": -0.094617
+    },
+    {
+      "name": "road_curve_0208",
+      "cx": 14.262,
+      "cy": 5.1562,
+      "length": 2.0893,
+      "width": 6.0,
+      "yaw": -0.069529
+    },
+    {
+      "name": "road_curve_0209",
+      "cx": 16.2525,
+      "cy": 5.0506,
+      "length": 2.0959,
+      "width": 6.0,
+      "yaw": -0.036533
+    },
+    {
+      "name": "road_curve_0210",
+      "cx": 18.2396,
+      "cy": 5.0071,
+      "length": 2.057,
+      "width": 6.0,
+      "yaw": -0.00697
+    },
+    {
+      "name": "road_curve_0211",
+      "cx": 20.2536,
+      "cy": 5.0,
+      "length": 2.0128,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0212",
+      "cx": 22.2611,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0213",
+      "cx": 24.2634,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0214",
+      "cx": 26.2658,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0215",
+      "cx": 28.2681,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0216",
+      "cx": 30.2704,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0217",
+      "cx": 32.2727,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0218",
+      "cx": 34.275,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0219",
+      "cx": 36.2773,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0220",
+      "cx": 38.2797,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0221",
+      "cx": 40.282,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0222",
+      "cx": 42.2843,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0223",
+      "cx": 44.2866,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0224",
+      "cx": 46.2889,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0225",
+      "cx": 48.2912,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0226",
+      "cx": 50.2936,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0227",
+      "cx": 52.2959,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0228",
+      "cx": 54.2982,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0229",
+      "cx": 56.3005,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0230",
+      "cx": 58.3028,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0231",
+      "cx": 60.3052,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0232",
+      "cx": 62.3075,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0233",
+      "cx": 64.3098,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0234",
+      "cx": 66.3121,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0235",
+      "cx": 68.3144,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0236",
+      "cx": 70.3167,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0237",
+      "cx": 72.3191,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0238",
+      "cx": 74.3214,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0239",
+      "cx": 76.3237,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0240",
+      "cx": 78.326,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0241",
+      "cx": 80.3283,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0242",
+      "cx": 82.3306,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0243",
+      "cx": 84.333,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0244",
+      "cx": 86.3353,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0245",
+      "cx": 88.3376,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0246",
+      "cx": 90.3399,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0247",
+      "cx": 92.3422,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0248",
+      "cx": 94.3446,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0249",
+      "cx": 96.3469,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0250",
+      "cx": 98.3492,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0251",
+      "cx": 100.3515,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0252",
+      "cx": 102.3538,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0253",
+      "cx": 104.3561,
+      "cy": 5.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0254",
+      "cx": 106.3678,
+      "cy": 5.0,
+      "length": 2.0211,
+      "width": 6.0,
+      "yaw": 0.0
+    },
+    {
+      "name": "road_curve_0255",
+      "cx": 108.3851,
+      "cy": 5.0128,
+      "length": 2.0887,
+      "width": 6.0,
+      "yaw": 0.012517
+    },
+    {
+      "name": "road_curve_0256",
+      "cx": 110.3521,
+      "cy": 5.0822,
+      "length": 2.1193,
+      "width": 6.0,
+      "yaw": 0.057612
+    },
+    {
+      "name": "road_curve_0257",
+      "cx": 112.352,
+      "cy": 5.2304,
+      "length": 2.0902,
+      "width": 6.0,
+      "yaw": 0.090623
+    },
+    {
+      "name": "road_curve_0258",
+      "cx": 114.3439,
+      "cy": 5.4371,
+      "length": 2.0693,
+      "width": 6.0,
+      "yaw": 0.116269
+    },
+    {
+      "name": "road_curve_0259",
+      "cx": 116.328,
+      "cy": 5.6879,
+      "length": 2.0449,
+      "width": 6.0,
+      "yaw": 0.135314
+    },
+    {
+      "name": "road_curve_0260",
+      "cx": 118.3131,
+      "cy": 5.9675,
+      "length": 2.0205,
+      "width": 6.0,
+      "yaw": 0.144661
+    },
+    {
+      "name": "road_curve_0261",
+      "cx": 120.3008,
+      "cy": 6.26,
+      "length": 2.0145,
+      "width": 6.0,
+      "yaw": 0.14747
+    },
+    {
+      "name": "road_curve_0262",
+      "cx": 122.2857,
+      "cy": 6.5494,
+      "length": 2.0293,
+      "width": 6.0,
+      "yaw": 0.14215
+    },
+    {
+      "name": "road_curve_0263",
+      "cx": 124.2753,
+      "cy": 6.8211,
+      "length": 2.063,
+      "width": 6.0,
+      "yaw": 0.129441
+    },
+    {
+      "name": "road_curve_0264",
+      "cx": 126.2589,
+      "cy": 7.0511,
+      "length": 2.0979,
+      "width": 6.0,
+      "yaw": 0.101665
+    },
+    {
+      "name": "road_curve_0265",
+      "cx": 128.2683,
+      "cy": 7.2192,
+      "length": 2.1517,
+      "width": 6.0,
+      "yaw": 0.065668
+    },
+    {
+      "name": "road_curve_0266",
+      "cx": 130.2678,
+      "cy": 7.2855,
+      "length": 2.2339,
+      "width": 6.0,
+      "yaw": 0.001953
+    },
+    {
+      "name": "road_curve_0267",
+      "cx": 132.2815,
+      "cy": 7.1953,
+      "length": 2.3475,
+      "width": 6.0,
+      "yaw": -0.088957
+    },
+    {
+      "name": "road_curve_0268",
+      "cx": 134.2692,
+      "cy": 6.87,
+      "length": 2.5323,
+      "width": 6.0,
+      "yaw": -0.229001
+    },
+    {
+      "name": "road_curve_0269",
+      "cx": 136.1438,
+      "cy": 6.2013,
+      "length": 2.7649,
+      "width": 6.0,
+      "yaw": -0.44377
+    },
+    {
+      "name": "road_curve_0270",
+      "cx": 137.71,
+      "cy": 5.1415,
+      "length": 2.8471,
+      "width": 6.0,
+      "yaw": -0.739599
+    },
+    {
+      "name": "road_curve_0271",
+      "cx": 138.9423,
+      "cy": 3.6869,
+      "length": 2.6393,
+      "width": 6.0,
+      "yaw": -1.010983
+    },
+    {
+      "name": "road_curve_0272",
+      "cx": 139.8993,
+      "cy": 1.8785,
+      "length": 2.3991,
+      "width": 6.0,
+      "yaw": -1.166354
+    },
+    {
+      "name": "road_curve_0273",
+      "cx": 140.5881,
+      "cy": -0.0012,
+      "length": 2.2706,
+      "width": 6.0,
+      "yaw": -1.276222
+    },
+    {
+      "name": "road_curve_0274",
+      "cx": 141.1084,
+      "cy": -1.9524,
+      "length": 2.1872,
+      "width": 6.0,
+      "yaw": -1.345609
+    },
+    {
+      "name": "road_curve_0275",
+      "cx": 141.5037,
+      "cy": -3.9194,
+      "length": 2.1523,
+      "width": 6.0,
+      "yaw": -1.39984
+    },
+    {
+      "name": "road_curve_0276",
+      "cx": 141.7993,
+      "cy": -5.9016,
+      "length": 2.133,
+      "width": 6.0,
+      "yaw": -1.445832
+    },
+    {
+      "name": "road_curve_0277",
+      "cx": 142.0081,
+      "cy": -7.8943,
+      "length": 2.1229,
+      "width": 6.0,
+      "yaw": -1.487133
+    },
+    {
+      "name": "road_curve_0278",
+      "cx": 142.1362,
+      "cy": -9.8903,
+      "length": 2.1133,
+      "width": 6.0,
+      "yaw": -1.526315
+    },
+    {
+      "name": "road_curve_0279",
+      "cx": 142.1905,
+      "cy": -11.8946,
+      "length": 2.1064,
+      "width": 6.0,
+      "yaw": -1.561168
+    },
+    {
+      "name": "road_curve_0280",
+      "cx": 142.1751,
+      "cy": -13.8972,
+      "length": 2.1074,
+      "width": 6.0,
+      "yaw": -1.595791
+    },
+    {
+      "name": "road_curve_0281",
+      "cx": 142.0894,
+      "cy": -15.8982,
+      "length": 2.1123,
+      "width": 6.0,
+      "yaw": -1.631379
+    },
+    {
+      "name": "road_curve_0282",
+      "cx": 141.9302,
+      "cy": -17.8947,
+      "length": 2.1214,
+      "width": 6.0,
+      "yaw": -1.66925
+    },
+    {
+      "name": "road_curve_0283",
+      "cx": 141.6916,
+      "cy": -19.8835,
+      "length": 2.1362,
+      "width": 6.0,
+      "yaw": -1.710999
+    },
+    {
+      "name": "road_curve_0284",
+      "cx": 141.3628,
+      "cy": -21.8672,
+      "length": 2.1729,
+      "width": 6.0,
+      "yaw": -1.758727
+    },
+    {
+      "name": "road_curve_0285",
+      "cx": 140.924,
+      "cy": -23.8164,
+      "length": 2.2223,
+      "width": 6.0,
+      "yaw": -1.824892
+    },
+    {
+      "name": "road_curve_0286",
+      "cx": 140.3373,
+      "cy": -25.7451,
+      "length": 2.2983,
+      "width": 6.0,
+      "yaw": -1.905739
+    },
+    {
+      "name": "road_curve_0287",
+      "cx": 139.5545,
+      "cy": -27.6175,
+      "length": 2.4709,
+      "width": 6.0,
+      "yaw": -2.022836
+    },
+    {
+      "name": "road_curve_0288",
+      "cx": 138.4886,
+      "cy": -29.3273,
+      "length": 2.7622,
+      "width": 6.0,
+      "yaw": -2.219513
+    },
+    {
+      "name": "road_curve_0289",
+      "cx": 137.1518,
+      "cy": -30.6041,
+      "length": 2.861,
+      "width": 6.0,
+      "yaw": -2.530485
+    },
+    {
+      "name": "road_curve_0290",
+      "cx": 135.4255,
+      "cy": -31.5161,
+      "length": 2.6666,
+      "width": 6.0,
+      "yaw": -2.793754
+    },
+    {
+      "name": "road_curve_0291",
+      "cx": 133.489,
+      "cy": -32.0357,
+      "length": 2.4499,
+      "width": 6.0,
+      "yaw": -2.974933
+    },
+    {
+      "name": "road_curve_0292",
+      "cx": 131.4842,
+      "cy": -32.2565,
+      "length": 2.301,
+      "width": 6.0,
+      "yaw": -3.093132
+    },
+    {
+      "name": "road_curve_0293",
+      "cx": 129.4821,
+      "cy": -32.2744,
+      "length": 2.1946,
+      "width": 6.0,
+      "yaw": 3.108777
+    },
+    {
+      "name": "road_curve_0294",
+      "cx": 127.4667,
+      "cy": -32.1614,
+      "length": 2.1264,
+      "width": 6.0,
+      "yaw": 3.061633
+    },
+    {
+      "name": "road_curve_0295",
+      "cx": 125.4787,
+      "cy": -31.9667,
+      "length": 2.0837,
+      "width": 6.0,
+      "yaw": 3.02591
+    },
+    {
+      "name": "road_curve_0296",
+      "cx": 123.4846,
+      "cy": -31.7164,
+      "length": 2.0474,
+      "width": 6.0,
+      "yaw": 3.007335
+    },
+    {
+      "name": "road_curve_0297",
+      "cx": 121.504,
+      "cy": -31.4373,
+      "length": 2.022,
+      "width": 6.0,
+      "yaw": 2.995814
+    },
+    {
+      "name": "road_curve_0298",
+      "cx": 119.513,
+      "cy": -31.1434,
+      "length": 2.0128,
+      "width": 6.0,
+      "yaw": 2.994227
+    },
+    {
+      "name": "road_curve_0299",
+      "cx": 117.5279,
+      "cy": -30.8542,
+      "length": 2.0316,
+      "width": 6.0,
+      "yaw": 2.999604
+    },
+    {
+      "name": "road_curve_0300",
+      "cx": 115.5463,
+      "cy": -30.5853,
+      "length": 2.0528,
+      "width": 6.0,
+      "yaw": 3.013743
+    },
+    {
+      "name": "road_curve_0301",
+      "cx": 113.5542,
+      "cy": -30.3491,
+      "length": 2.0768,
+      "width": 6.0,
+      "yaw": 3.033304
+    },
+    {
+      "name": "road_curve_0302",
+      "cx": 111.561,
+      "cy": -30.163,
+      "length": 2.1084,
+      "width": 6.0,
+      "yaw": 3.063475
+    },
+    {
+      "name": "road_curve_0303",
+      "cx": 109.5768,
+      "cy": -30.0482,
+      "length": 2.1114,
+      "width": 6.0,
+      "yaw": 3.10412
+    },
+    {
+      "name": "road_curve_0304",
+      "cx": 107.5893,
+      "cy": -30.0054,
+      "length": 2.0585,
+      "width": 6.0,
+      "yaw": 3.136351
+    },
+    {
+      "name": "road_curve_0305",
+      "cx": 105.5708,
+      "cy": -30.0,
+      "length": 2.0102,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0306",
+      "cx": 103.5645,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0307",
+      "cx": 101.5622,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0308",
+      "cx": 99.5599,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0309",
+      "cx": 97.5576,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0310",
+      "cx": 95.5552,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0311",
+      "cx": 93.5529,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0312",
+      "cx": 91.5506,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0313",
+      "cx": 89.5483,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0314",
+      "cx": 87.546,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0315",
+      "cx": 85.5436,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0316",
+      "cx": 83.5413,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0317",
+      "cx": 81.539,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0318",
+      "cx": 79.5367,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0319",
+      "cx": 77.5344,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0320",
+      "cx": 75.5321,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0321",
+      "cx": 73.5297,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0322",
+      "cx": 71.5274,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0323",
+      "cx": 69.5251,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0324",
+      "cx": 67.5228,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0325",
+      "cx": 65.5205,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0326",
+      "cx": 63.5182,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0327",
+      "cx": 61.5158,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0328",
+      "cx": 59.5135,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0329",
+      "cx": 57.5112,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0330",
+      "cx": 55.5089,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0331",
+      "cx": 53.5066,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0332",
+      "cx": 51.5042,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0333",
+      "cx": 49.5019,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0334",
+      "cx": 47.4996,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0335",
+      "cx": 45.4973,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0336",
+      "cx": 43.495,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0337",
+      "cx": 41.4927,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0338",
+      "cx": 39.4903,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0339",
+      "cx": 37.488,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0340",
+      "cx": 35.4857,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0341",
+      "cx": 33.4834,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0342",
+      "cx": 31.4811,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0343",
+      "cx": 29.4788,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0344",
+      "cx": 27.4764,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0345",
+      "cx": 25.4741,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0346",
+      "cx": 23.4718,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0347",
+      "cx": 21.4695,
+      "cy": -30.0,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0348",
+      "cx": 19.4564,
+      "cy": -30.0,
+      "length": 2.0239,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0349",
+      "cx": 17.4477,
+      "cy": -30.0146,
+      "length": 2.0799,
+      "width": 6.0,
+      "yaw": -3.127214
+    },
+    {
+      "name": "road_curve_0350",
+      "cx": 15.4695,
+      "cy": -30.0803,
+      "length": 2.1037,
+      "width": 6.0,
+      "yaw": -3.089838
+    },
+    {
+      "name": "road_curve_0351",
+      "cx": 13.4732,
+      "cy": -30.2138,
+      "length": 2.0799,
+      "width": 6.0,
+      "yaw": -3.059583
+    },
+    {
+      "name": "road_curve_0352",
+      "cx": 11.4775,
+      "cy": -30.3994,
+      "length": 2.0581,
+      "width": 6.0,
+      "yaw": -3.038091
+    },
+    {
+      "name": "road_curve_0353",
+      "cx": 9.4871,
+      "cy": -30.6219,
+      "length": 2.0419,
+      "width": 6.0,
+      "yaw": -3.022377
+    },
+    {
+      "name": "road_curve_0354",
+      "cx": 7.5,
+      "cy": -30.8707,
+      "length": 2.0276,
+      "width": 6.0,
+      "yaw": -3.011674
+    },
+    {
+      "name": "road_curve_0355",
+      "cx": 5.5151,
+      "cy": -31.1362,
+      "length": 2.0145,
+      "width": 6.0,
+      "yaw": -3.005491
+    },
+    {
+      "name": "road_curve_0356",
+      "cx": 3.5282,
+      "cy": -31.4103,
+      "length": 2.0086,
+      "width": 6.0,
+      "yaw": -3.003563
+    },
+    {
+      "name": "road_curve_0357",
+      "cx": 1.5416,
+      "cy": -31.6839,
+      "length": 2.0157,
+      "width": 6.0,
+      "yaw": -3.005839
+    },
+    {
+      "name": "road_curve_0358",
+      "cx": -0.4434,
+      "cy": -31.9483,
+      "length": 2.0293,
+      "width": 6.0,
+      "yaw": -3.012471
+    },
+    {
+      "name": "road_curve_0359",
+      "cx": -2.4318,
+      "cy": -32.195,
+      "length": 2.0462,
+      "width": 6.0,
+      "yaw": -3.023834
+    },
+    {
+      "name": "road_curve_0360",
+      "cx": -4.4233,
+      "cy": -32.4124,
+      "length": 2.0681,
+      "width": 6.0,
+      "yaw": -3.041753
+    },
+    {
+      "name": "road_curve_0361",
+      "cx": -6.4175,
+      "cy": -32.5859,
+      "length": 2.0914,
+      "width": 6.0,
+      "yaw": -3.067686
+    },
+    {
+      "name": "road_curve_0362",
+      "cx": -8.4186,
+      "cy": -32.7002,
+      "length": 2.1191,
+      "width": 6.0,
+      "yaw": -3.101235
+    },
+    {
+      "name": "road_curve_0363",
+      "cx": -10.4254,
+      "cy": -32.7361,
+      "length": 2.1629,
+      "width": 6.0,
+      "yaw": 3.137508
+    },
+    {
+      "name": "road_curve_0364",
+      "cx": -12.4366,
+      "cy": -32.6634,
+      "length": 2.2413,
+      "width": 6.0,
+      "yaw": 3.074651
+    },
+    {
+      "name": "road_curve_0365",
+      "cx": -14.4181,
+      "cy": -32.4314,
+      "length": 2.3353,
+      "width": 6.0,
+      "yaw": 2.97776
+    },
+    {
+      "name": "road_curve_0366",
+      "cx": -16.3919,
+      "cy": -31.9714,
+      "length": 2.4818,
+      "width": 6.0,
+      "yaw": 2.851967
+    },
+    {
+      "name": "road_curve_0367",
+      "cx": -18.235,
+      "cy": -31.2079,
+      "length": 2.7032,
+      "width": 6.0,
+      "yaw": 2.656568
+    },
+    {
+      "name": "road_curve_0368",
+      "cx": -19.7734,
+      "cy": -30.1012,
+      "length": 2.7678,
+      "width": 6.0,
+      "yaw": 2.384056
+    },
+    {
+      "name": "road_curve_0369",
+      "cx": -21.0191,
+      "cy": -28.6185,
+      "length": 2.583,
+      "width": 6.0,
+      "yaw": 2.143588
+    },
+    {
+      "name": "road_curve_0370",
+      "cx": -21.997,
+      "cy": -26.8371,
+      "length": 2.3866,
+      "width": 6.0,
+      "yaw": 1.99488
+    },
+    {
+      "name": "road_curve_0371",
+      "cx": -22.7242,
+      "cy": -24.9705,
+      "length": 2.2755,
+      "width": 6.0,
+      "yaw": 1.886684
+    },
+    {
+      "name": "road_curve_0372",
+      "cx": -23.2791,
+      "cy": -23.036,
+      "length": 2.1992,
+      "width": 6.0,
+      "yaw": 1.812218
+    },
+    {
+      "name": "road_curve_0373",
+      "cx": -23.7037,
+      "cy": -21.0736,
+      "length": 2.1612,
+      "width": 6.0,
+      "yaw": 1.755048
+    },
+    {
+      "name": "road_curve_0374",
+      "cx": -24.0226,
+      "cy": -19.0958,
+      "length": 2.1411,
+      "width": 6.0,
+      "yaw": 1.706008
+    },
+    {
+      "name": "road_curve_0375",
+      "cx": -24.2496,
+      "cy": -17.1032,
+      "length": 2.1328,
+      "width": 6.0,
+      "yaw": 1.662357
+    },
+    {
+      "name": "road_curve_0376",
+      "cx": -24.3891,
+      "cy": -15.1105,
+      "length": 2.1241,
+      "width": 6.0,
+      "yaw": 1.618913
+    },
+    {
+      "name": "road_curve_0377",
+      "cx": -24.4478,
+      "cy": -13.1054,
+      "length": 2.1151,
+      "width": 6.0,
+      "yaw": 1.581137
+    },
+    {
+      "name": "road_curve_0378",
+      "cx": -24.4309,
+      "cy": -11.1028,
+      "length": 2.1162,
+      "width": 6.0,
+      "yaw": 1.543592
+    },
+    {
+      "name": "road_curve_0379",
+      "cx": -24.3378,
+      "cy": -9.1023,
+      "length": 2.1211,
+      "width": 6.0,
+      "yaw": 1.505057
+    },
+    {
+      "name": "road_curve_0380",
+      "cx": -24.1654,
+      "cy": -7.107,
+      "length": 2.1304,
+      "width": 6.0,
+      "yaw": 1.464198
+    },
+    {
+      "name": "road_curve_0381",
+      "cx": -23.9076,
+      "cy": -5.1207,
+      "length": 2.1452,
+      "width": 6.0,
+      "yaw": 1.41942
+    },
+    {
+      "name": "road_curve_0382",
+      "cx": -23.5532,
+      "cy": -3.1395,
+      "length": 2.1859,
+      "width": 6.0,
+      "yaw": 1.368673
+    },
+    {
+      "name": "road_curve_0383",
+      "cx": -23.0829,
+      "cy": -1.2044,
+      "length": 2.2305,
+      "width": 6.0,
+      "yaw": 1.29688
+    },
+    {
+      "name": "road_curve_0384",
+      "cx": -22.457,
+      "cy": 0.717,
+      "length": 2.2986,
+      "width": 6.0,
+      "yaw": 1.216225
+    },
+    {
+      "name": "road_curve_0385",
+      "cx": -21.6437,
+      "cy": 2.5606,
+      "length": 2.4441,
+      "width": 6.0,
+      "yaw": 1.098753
+    },
+    {
+      "name": "road_curve_0386",
+      "cx": -20.5557,
+      "cy": 4.2699,
+      "length": 2.6982,
+      "width": 6.0,
+      "yaw": 0.920262
+    },
+    {
+      "name": "road_curve_0387",
+      "cx": -19.2678,
+      "cy": -37.5135,
+      "length": 3.04,
+      "width": 6.0,
+      "yaw": 0.586431
+    },
+    {
+      "name": "road_curve_0465",
+      "cx": 136.5371,
+      "cy": -37.0168,
+      "length": 2.8446,
+      "width": 6.0,
+      "yaw": -0.484954
+    },
+    {
+      "name": "road_curve_0466",
+      "cx": 138.0014,
+      "cy": -38.131,
+      "length": 2.8739,
+      "width": 6.0,
+      "yaw": -0.813349
+    },
+    {
+      "name": "road_curve_0467",
+      "cx": 139.1732,
+      "cy": -39.7071,
+      "length": 2.6124,
+      "width": 6.0,
+      "yaw": -1.06648
+    },
+    {
+      "name": "road_curve_0468",
+      "cx": 140.0239,
+      "cy": -41.5502,
+      "length": 2.3766,
+      "width": 6.0,
+      "yaw": -1.219067
+    },
+    {
+      "name": "road_curve_0469",
+      "cx": 140.6329,
+      "cy": -43.4825,
+      "length": 2.2544,
+      "width": 6.0,
+      "yaw": -1.314735
+    },
+    {
+      "name": "road_curve_0470",
+      "cx": 141.0732,
+      "cy": -45.4422,
+      "length": 2.1929,
+      "width": 6.0,
+      "yaw": -1.385963
+    },
+    {
+      "name": "road_curve_0471",
+      "cx": 141.3901,
+      "cy": -47.4335,
+      "length": 2.1677,
+      "width": 6.0,
+      "yaw": -1.440369
+    },
+    {
+      "name": "road_curve_0472",
+      "cx": 141.5959,
+      "cy": -49.4177,
+      "length": 2.1497,
+      "width": 6.0,
+      "yaw": -1.494725
+    },
+    {
+      "name": "road_curve_0473",
+      "cx": 141.7066,
+      "cy": -51.4269,
+      "length": 2.1295,
+      "width": 6.0,
+      "yaw": -1.53702
+    },
+    {
+      "name": "road_curve_0474",
+      "cx": 141.7332,
+      "cy": -53.4363,
+      "length": 2.1364,
+      "width": 6.0,
+      "yaw": -1.577988
+    },
+    {
+      "name": "road_curve_0475",
+      "cx": 141.6719,
+      "cy": -55.4346,
+      "length": 2.1443,
+      "width": 6.0,
+      "yaw": -1.624861
+    },
+    {
+      "name": "road_curve_0476",
+      "cx": 141.5172,
+      "cy": -57.4348,
+      "length": 2.1466,
+      "width": 6.0,
+      "yaw": -1.671078
+    },
+    {
+      "name": "road_curve_0477",
+      "cx": 141.2664,
+      "cy": -59.4356,
+      "length": 2.1782,
+      "width": 6.0,
+      "yaw": -1.719531
+    },
+    {
+      "name": "road_curve_0478",
+      "cx": 140.904,
+      "cy": -61.3972,
+      "length": 2.2176,
+      "width": 6.0,
+      "yaw": -1.786829
+    },
+    {
+      "name": "road_curve_0479",
+      "cx": 140.393,
+      "cy": -63.3637,
+      "length": 2.2986,
+      "width": 6.0,
+      "yaw": -1.861721
+    },
+    {
+      "name": "road_curve_0480",
+      "cx": 139.6952,
+      "cy": -65.2517,
+      "length": 2.4629,
+      "width": 6.0,
+      "yaw": -1.982996
+    },
+    {
+      "name": "road_curve_0481",
+      "cx": 138.7007,
+      "cy": -67.0263,
+      "length": 2.7349,
+      "width": 6.0,
+      "yaw": -2.167795
+    },
+    {
+      "name": "road_curve_0482",
+      "cx": 137.4136,
+      "cy": -68.3929,
+      "length": 2.8996,
+      "width": 6.0,
+      "yaw": -2.471463
+    },
+    {
+      "name": "road_curve_0483",
+      "cx": 135.7683,
+      "cy": -69.3537,
+      "length": 2.7395,
+      "width": 6.0,
+      "yaw": -2.767044
+    },
+    {
+      "name": "road_curve_0484",
+      "cx": 133.8315,
+      "cy": -69.9177,
+      "length": 2.4849,
+      "width": 6.0,
+      "yaw": -2.961582
+    },
+    {
+      "name": "road_curve_0485",
+      "cx": 131.8318,
+      "cy": -70.1587,
+      "length": 2.307,
+      "width": 6.0,
+      "yaw": -3.087343
+    },
+    {
+      "name": "road_curve_0486",
+      "cx": 129.8113,
+      "cy": -70.1937,
+      "length": 2.1936,
+      "width": 6.0,
+      "yaw": 3.119865
+    },
+    {
+      "name": "road_curve_0487",
+      "cx": 127.8011,
+      "cy": -70.1003,
+      "length": 2.1334,
+      "width": 6.0,
+      "yaw": 3.0697
+    },
+    {
+      "name": "road_curve_0488",
+      "cx": 125.8058,
+      "cy": -69.9212,
+      "length": 2.0878,
+      "width": 6.0,
+      "yaw": 3.034051
+    },
+    {
+      "name": "road_curve_0489",
+      "cx": 123.8093,
+      "cy": -69.6859,
+      "length": 2.0512,
+      "width": 6.0,
+      "yaw": 3.014369
+    },
+    {
+      "name": "road_curve_0490",
+      "cx": 121.8219,
+      "cy": -69.4205,
+      "length": 2.0261,
+      "width": 6.0,
+      "yaw": 3.003185
+    },
+    {
+      "name": "road_curve_0491",
+      "cx": 119.8297,
+      "cy": -69.14,
+      "length": 2.0154,
+      "width": 6.0,
+      "yaw": 3.000226
+    },
+    {
+      "name": "road_curve_0492",
+      "cx": 117.8389,
+      "cy": -68.8607,
+      "length": 2.0292,
+      "width": 6.0,
+      "yaw": 3.004251
+    },
+    {
+      "name": "road_curve_0493",
+      "cx": 115.8526,
+      "cy": -68.5986,
+      "length": 2.0513,
+      "width": 6.0,
+      "yaw": 3.01647
+    },
+    {
+      "name": "road_curve_0494",
+      "cx": 113.8617,
+      "cy": -68.3672,
+      "length": 2.07,
+      "width": 6.0,
+      "yaw": 3.035228
+    },
+    {
+      "name": "road_curve_0495",
+      "cx": 111.8584,
+      "cy": -68.1786,
+      "length": 2.1027,
+      "width": 6.0,
+      "yaw": 3.059925
+    },
+    {
+      "name": "road_curve_0496",
+      "cx": 109.8751,
+      "cy": -68.0568,
+      "length": 2.1157,
+      "width": 6.0,
+      "yaw": 3.100486
+    },
+    {
+      "name": "road_curve_0497",
+      "cx": 107.8852,
+      "cy": -68.0078,
+      "length": 2.0665,
+      "width": 6.0,
+      "yaw": 3.133923
+    },
+    {
+      "name": "road_curve_0498",
+      "cx": 105.8668,
+      "cy": -68.0,
+      "length": 2.0164,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0499",
+      "cx": 103.8562,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0500",
+      "cx": 101.8513,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0501",
+      "cx": 99.8464,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0502",
+      "cx": 97.8415,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0503",
+      "cx": 95.8366,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0504",
+      "cx": 93.8317,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0505",
+      "cx": 91.8269,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0506",
+      "cx": 89.822,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0507",
+      "cx": 87.8171,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0508",
+      "cx": 85.8122,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0509",
+      "cx": 83.8073,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0510",
+      "cx": 81.8024,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0511",
+      "cx": 79.7975,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0512",
+      "cx": 77.7926,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0513",
+      "cx": 75.7878,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0514",
+      "cx": 73.7829,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0515",
+      "cx": 71.778,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0516",
+      "cx": 69.7731,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0517",
+      "cx": 67.7682,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0518",
+      "cx": 65.7633,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0519",
+      "cx": 63.7584,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0520",
+      "cx": 61.7536,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0521",
+      "cx": 59.7487,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0522",
+      "cx": 57.7438,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0523",
+      "cx": 55.7389,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0524",
+      "cx": 53.734,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0525",
+      "cx": 51.7291,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0526",
+      "cx": 49.7242,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0527",
+      "cx": 47.7193,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0528",
+      "cx": 45.7145,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0529",
+      "cx": 43.7096,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0530",
+      "cx": 41.7047,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0531",
+      "cx": 39.6998,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0532",
+      "cx": 37.6949,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0533",
+      "cx": 35.69,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0534",
+      "cx": 33.6851,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0535",
+      "cx": 31.6803,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0536",
+      "cx": 29.6754,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0537",
+      "cx": 27.6705,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0538",
+      "cx": 25.6656,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0539",
+      "cx": 23.6607,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0540",
+      "cx": 21.6558,
+      "cy": -68.0,
+      "length": 2.0049,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0541",
+      "cx": 19.6438,
+      "cy": -68.0,
+      "length": 2.0191,
+      "width": 6.0,
+      "yaw": 3.141593
+    },
+    {
+      "name": "road_curve_0542",
+      "cx": 17.6327,
+      "cy": -68.0097,
+      "length": 2.0602,
+      "width": 6.0,
+      "yaw": -3.132085
+    },
+    {
+      "name": "road_curve_0543",
+      "cx": 15.6441,
+      "cy": -68.056,
+      "length": 2.0829,
+      "width": 6.0,
+      "yaw": -3.104674
+    },
+    {
+      "name": "road_curve_0544",
+      "cx": 13.6459,
+      "cy": -68.1544,
+      "length": 2.0666,
+      "width": 6.0,
+      "yaw": -3.080009
+    },
+    {
+      "name": "road_curve_0545",
+      "cx": 11.6433,
+      "cy": -68.2944,
+      "length": 2.0475,
+      "width": 6.0,
+      "yaw": -3.063527
+    },
+    {
+      "name": "road_curve_0546",
+      "cx": 9.6451,
+      "cy": -68.4627,
+      "length": 2.0349,
+      "width": 6.0,
+      "yaw": -3.051558
+    },
+    {
+      "name": "road_curve_0547",
+      "cx": 7.6488,
+      "cy": -68.651,
+      "length": 2.0237,
+      "width": 6.0,
+      "yaw": -3.043515
+    },
+    {
+      "name": "road_curve_0548",
+      "cx": 5.6539,
+      "cy": -68.8518,
+      "length": 2.0133,
+      "width": 6.0,
+      "yaw": -3.039031
+    },
+    {
+      "name": "road_curve_0549",
+      "cx": 3.6561,
+      "cy": -69.0585,
+      "length": 2.0102,
+      "width": 6.0,
+      "yaw": -3.037923
+    },
+    {
+      "name": "road_curve_0550",
+      "cx": 1.6595,
+      "cy": -69.2637,
+      "length": 2.0187,
+      "width": 6.0,
+      "yaw": -3.040377
+    },
+    {
+      "name": "road_curve_0551",
+      "cx": -0.3355,
+      "cy": -69.4595,
+      "length": 2.031,
+      "width": 6.0,
+      "yaw": -3.047123
+    },
+    {
+      "name": "road_curve_0552",
+      "cx": -2.333,
+      "cy": -69.638,
+      "length": 2.0441,
+      "width": 6.0,
+      "yaw": -3.05779
+    },
+    {
+      "name": "road_curve_0553",
+      "cx": -4.3328,
+      "cy": -69.7904,
+      "length": 2.0601,
+      "width": 6.0,
+      "yaw": -3.07328
+    },
+    {
+      "name": "road_curve_0554",
+      "cx": -6.3378,
+      "cy": -69.9059,
+      "length": 2.085,
+      "width": 6.0,
+      "yaw": -3.094644
+    },
+    {
+      "name": "road_curve_0555",
+      "cx": -8.3443,
+      "cy": -69.9676,
+      "length": 2.1231,
+      "width": 6.0,
+      "yaw": -3.12677
+    },
+    {
+      "name": "road_curve_0556",
+      "cx": -10.3491,
+      "cy": -69.9499,
+      "length": 2.1686,
+      "width": 6.0,
+      "yaw": 3.109626
+    },
+    {
+      "name": "road_curve_0557",
+      "cx": -12.3707,
+      "cy": -69.8204,
+      "length": 2.2603,
+      "width": 6.0,
+      "yaw": 3.047062
+    },
+    {
+      "name": "road_curve_0558",
+      "cx": -14.3686,
+      "cy": -69.5165,
+      "length": 2.4369,
+      "width": 6.0,
+      "yaw": 2.938927
+    },
+    {
+      "name": "road_curve_0559",
+      "cx": -16.3223,
+      "cy": -68.9126,
+      "length": 2.754,
+      "width": 6.0,
+      "yaw": 2.75867
+    },
+    {
+      "name": "road_curve_0560",
+      "cx": -17.9563,
+      "cy": -67.8974,
+      "length": 3.0759,
+      "width": 6.0,
+      "yaw": 2.439223
+    },
+    {
+      "name": "road_curve_0561",
+      "cx": -19.0834,
+      "cy": -66.4852,
+      "length": 3.0173,
+      "width": 6.0,
+      "yaw": 2.04321
+    },
+    {
+      "name": "road_curve_0562",
+      "cx": -19.7518,
+      "cy": -64.6324,
+      "length": 2.6438,
+      "width": 6.0,
+      "yaw": 1.764452
+    },
+    {
+      "name": "road_curve_0563",
+      "cx": -20.0069,
+      "cy": -62.6123,
+      "length": 2.3265,
+      "width": 6.0,
+      "yaw": 1.616889
+    },
+    {
+      "name": "road_curve_0564",
+      "cx": -20.0356,
+      "cy": -60.5916,
+      "length": 2.1208,
+      "width": 6.0,
+      "yaw": 1.549697
+    },
+    {
+      "name": "road_curve_0565",
+      "cx": -19.9815,
+      "cy": -58.5226,
+      "length": 2.0795,
+      "width": 6.0,
+      "yaw": 1.539562
+    },
+    {
+      "name": "road_curve_0566",
+      "cx": -19.9596,
+      "cy": -56.504,
+      "length": 2.1964,
+      "width": 6.0,
+      "yaw": 1.579147
+    },
+    {
+      "name": "road_curve_0567",
+      "cx": -20.0624,
+      "cy": -54.5612,
+      "length": 2.2285,
+      "width": 6.0,
+      "yaw": 1.667431
+    },
+    {
+      "name": "road_curve_0568",
+      "cx": -20.3136,
+      "cy": -52.5847,
+      "length": 2.1253,
+      "width": 6.0,
+      "yaw": 1.728597
+    },
+    {
+      "name": "road_curve_0569",
+      "cx": -20.651,
+      "cy": -50.5856,
+      "length": 2.0447,
+      "width": 6.0,
+      "yaw": 1.747778
+    },
+    {
+      "name": "road_curve_0570",
+      "cx": -21.0014,
+      "cy": -48.5837,
+      "length": 2.0641,
+      "width": 6.0,
+      "yaw": 1.74041
+    },
+    {
+      "name": "road_curve_0571",
+      "cx": -21.308,
+      "cy": -46.5985,
+      "length": 2.1467,
+      "width": 6.0,
+      "yaw": 1.708294
+    },
+    {
+      "name": "road_curve_0572",
+      "cx": -21.52,
+      "cy": -44.5925,
+      "length": 2.2651,
+      "width": 6.0,
+      "yaw": 1.645714
+    },
+    {
+      "name": "road_curve_0573",
+      "cx": -21.5537,
+      "cy": -42.5661,
+      "length": 2.4622,
+      "width": 6.0,
+      "yaw": 1.534553
+    },
+    {
+      "name": "road_curve_0574",
+      "cx": -21.2672,
+      "cy": -40.5523,
+      "length": 2.7948,
+      "width": 6.0,
+      "yaw": 1.340213
+    },
+    {
+      "name": "road_curve_0575",
+      "cx": -20.4949,
+      "cy": -38.7834,
+      "length": 3.135,
+      "width": 6.0,
+      "yaw": 1.00735
+    },
+    {
+      "name": "road_curve_0576",
+      "cx": -18.0,
+      "cy": 68.9994,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0577",
+      "cx": -18.0,
+      "cy": 66.9983,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0578",
+      "cx": -18.0,
+      "cy": 64.9971,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0579",
+      "cx": -18.0,
+      "cy": 62.996,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0580",
+      "cx": -18.0,
+      "cy": 60.9948,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0581",
+      "cx": -18.0,
+      "cy": 58.9936,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0582",
+      "cx": -18.0,
+      "cy": 56.9916,
+      "length": 2.003,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0583",
+      "cx": -17.9988,
+      "cy": 54.9874,
+      "length": 2.0126,
+      "width": 6.0,
+      "yaw": -1.569591
+    },
+    {
+      "name": "road_curve_0584",
+      "cx": -17.99,
+      "cy": 52.9919,
+      "length": 2.017,
+      "width": 6.0,
+      "yaw": -1.563155
+    },
+    {
+      "name": "road_curve_0585",
+      "cx": -17.9705,
+      "cy": 50.9918,
+      "length": 2.0083,
+      "width": 6.0,
+      "yaw": -1.559004
+    },
+    {
+      "name": "road_curve_0586",
+      "cx": -17.9475,
+      "cy": 48.9848,
+      "length": 2.0097,
+      "width": 6.0,
+      "yaw": -1.559598
+    },
+    {
+      "name": "road_curve_0587",
+      "cx": -17.9302,
+      "cy": 46.9845,
+      "length": 2.0215,
+      "width": 6.0,
+      "yaw": -1.564697
+    },
+    {
+      "name": "road_curve_0588",
+      "cx": -17.9265,
+      "cy": 44.9846,
+      "length": 2.0292,
+      "width": 6.0,
+      "yaw": -1.573184
+    },
+    {
+      "name": "road_curve_0589",
+      "cx": -17.9415,
+      "cy": 42.9845,
+      "length": 2.0324,
+      "width": 6.0,
+      "yaw": -1.583387
+    },
+    {
+      "name": "road_curve_0590",
+      "cx": -17.9773,
+      "cy": 40.9825,
+      "length": 2.0363,
+      "width": 6.0,
+      "yaw": -1.594023
+    },
+    {
+      "name": "road_curve_0591",
+      "cx": -18.0365,
+      "cy": 38.9856,
+      "length": 2.0361,
+      "width": 6.0,
+      "yaw": -1.606818
+    },
+    {
+      "name": "road_curve_0592",
+      "cx": -18.119,
+      "cy": 36.9863,
+      "length": 2.0289,
+      "width": 6.0,
+      "yaw": -1.617314
+    },
+    {
+      "name": "road_curve_0593",
+      "cx": -18.2201,
+      "cy": 34.9876,
+      "length": 2.0217,
+      "width": 6.0,
+      "yaw": -1.625316
+    },
+    {
+      "name": "road_curve_0594",
+      "cx": -18.3348,
+      "cy": 32.9892,
+      "length": 2.0159,
+      "width": 6.0,
+      "yaw": -1.63099
+    },
+    {
+      "name": "road_curve_0595",
+      "cx": -18.4593,
+      "cy": 30.9919,
+      "length": 2.0111,
+      "width": 6.0,
+      "yaw": -1.635122
+    },
+    {
+      "name": "road_curve_0596",
+      "cx": -18.5905,
+      "cy": 28.9944,
+      "length": 2.0076,
+      "width": 6.0,
+      "yaw": -1.637647
+    },
+    {
+      "name": "road_curve_0597",
+      "cx": -18.726,
+      "cy": 26.9982,
+      "length": 2.0047,
+      "width": 6.0,
+      "yaw": -1.639422
+    },
+    {
+      "name": "road_curve_0598",
+      "cx": -18.8638,
+      "cy": 25.0012,
+      "length": 2.0023,
+      "width": 6.0,
+      "yaw": -1.640016
+    },
+    {
+      "name": "road_curve_0599",
+      "cx": -19.0021,
+      "cy": 23.0039,
+      "length": 2.003,
+      "width": 6.0,
+      "yaw": -1.639857
+    },
+    {
+      "name": "road_curve_0600",
+      "cx": -19.1392,
+      "cy": 21.0075,
+      "length": 2.0054,
+      "width": 6.0,
+      "yaw": -1.638805
+    },
+    {
+      "name": "road_curve_0601",
+      "cx": -19.2734,
+      "cy": 19.011,
+      "length": 2.0074,
+      "width": 6.0,
+      "yaw": -1.637019
+    },
+    {
+      "name": "road_curve_0602",
+      "cx": -19.4034,
+      "cy": 17.0139,
+      "length": 2.0096,
+      "width": 6.0,
+      "yaw": -1.634609
+    },
+    {
+      "name": "road_curve_0603",
+      "cx": -19.5278,
+      "cy": 15.0162,
+      "length": 2.0129,
+      "width": 6.0,
+      "yaw": -1.631377
+    },
+    {
+      "name": "road_curve_0604",
+      "cx": -19.6443,
+      "cy": 13.0192,
+      "length": 2.0154,
+      "width": 6.0,
+      "yaw": -1.626792
+    },
+    {
+      "name": "road_curve_0605",
+      "cx": -19.7514,
+      "cy": 11.0205,
+      "length": 2.0172,
+      "width": 6.0,
+      "yaw": -1.621887
+    },
+    {
+      "name": "road_curve_0606",
+      "cx": -19.8479,
+      "cy": 9.0206,
+      "length": 2.0222,
+      "width": 6.0,
+      "yaw": -1.616085
+    },
+    {
+      "name": "road_curve_0607",
+      "cx": -19.9302,
+      "cy": 7.023,
+      "length": 2.0256,
+      "width": 6.0,
+      "yaw": -1.607865
+    },
+    {
+      "name": "road_curve_0608",
+      "cx": -19.9962,
+      "cy": 5.0238,
+      "length": 2.0235,
+      "width": 6.0,
+      "yaw": -1.599782
+    },
+    {
+      "name": "road_curve_0609",
+      "cx": -20.0474,
+      "cy": 3.0227,
+      "length": 2.021,
+      "width": 6.0,
+      "yaw": -1.59295
+    },
+    {
+      "name": "road_curve_0610",
+      "cx": -20.0853,
+      "cy": 1.023,
+      "length": 2.0175,
+      "width": 6.0,
+      "yaw": -1.586555
+    },
+    {
+      "name": "road_curve_0611",
+      "cx": -20.1124,
+      "cy": -0.9788,
+      "length": 2.0138,
+      "width": 6.0,
+      "yaw": -1.582024
+    },
+    {
+      "name": "road_curve_0612",
+      "cx": -20.1309,
+      "cy": -2.98,
+      "length": 2.0121,
+      "width": 6.0,
+      "yaw": -1.578142
+    },
+    {
+      "name": "road_curve_0613",
+      "cx": -20.1422,
+      "cy": -4.9814,
+      "length": 2.0112,
+      "width": 6.0,
+      "yaw": -1.574743
+    },
+    {
+      "name": "road_curve_0614",
+      "cx": -20.1469,
+      "cy": -6.982,
+      "length": 2.0097,
+      "width": 6.0,
+      "yaw": -1.571476
+    },
+    {
+      "name": "road_curve_0615",
+      "cx": -20.1458,
+      "cy": -8.9836,
+      "length": 2.0079,
+      "width": 6.0,
+      "yaw": -1.569051
+    },
+    {
+      "name": "road_curve_0616",
+      "cx": -20.1402,
+      "cy": -10.9847,
+      "length": 2.0069,
+      "width": 6.0,
+      "yaw": -1.566964
+    },
+    {
+      "name": "road_curve_0617",
+      "cx": -20.1308,
+      "cy": -12.986,
+      "length": 2.0063,
+      "width": 6.0,
+      "yaw": -1.565193
+    },
+    {
+      "name": "road_curve_0618",
+      "cx": -20.1179,
+      "cy": -14.9868,
+      "length": 2.0053,
+      "width": 6.0,
+      "yaw": -1.563545
+    },
+    {
+      "name": "road_curve_0619",
+      "cx": -20.1023,
+      "cy": -16.988,
+      "length": 2.004,
+      "width": 6.0,
+      "yaw": -1.562421
+    },
+    {
+      "name": "road_curve_0620",
+      "cx": -20.0848,
+      "cy": -18.9891,
+      "length": 2.003,
+      "width": 6.0,
+      "yaw": -1.561646
+    },
+    {
+      "name": "road_curve_0621",
+      "cx": -20.066,
+      "cy": -20.9902,
+      "length": 2.0019,
+      "width": 6.0,
+      "yaw": -1.561208
+    },
+    {
+      "name": "road_curve_0622",
+      "cx": -20.0469,
+      "cy": -22.9921,
+      "length": 2.0025,
+      "width": 6.0,
+      "yaw": -1.561298
+    },
+    {
+      "name": "road_curve_0623",
+      "cx": -20.0287,
+      "cy": -24.9933,
+      "length": 2.005,
+      "width": 6.0,
+      "yaw": -1.562109
+    },
+    {
+      "name": "road_curve_0624",
+      "cx": -20.0131,
+      "cy": -26.9953,
+      "length": 2.0096,
+      "width": 6.0,
+      "yaw": -1.563868
+    },
+    {
+      "name": "road_curve_0625",
+      "cx": -20.0031,
+      "cy": -28.9942,
+      "length": 2.0115,
+      "width": 6.0,
+      "yaw": -1.567724
+    },
+    {
+      "name": "road_curve_0626",
+      "cx": -20.0,
+      "cy": -30.9937,
+      "length": 2.0058,
+      "width": 6.0,
+      "yaw": -1.570792
+    },
+    {
+      "name": "road_curve_0627",
+      "cx": -20.0,
+      "cy": -32.9971,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0628",
+      "cx": -20.0,
+      "cy": -34.9983,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0629",
+      "cx": -20.0,
+      "cy": -36.9994,
+      "length": 2.0012,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0630",
+      "cx": 18.0,
+      "cy": 69.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0631",
+      "cx": 18.0,
+      "cy": 67.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0632",
+      "cx": 18.0,
+      "cy": 65.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0633",
+      "cx": 18.0,
+      "cy": 63.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0634",
+      "cx": 18.0,
+      "cy": 61.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0635",
+      "cx": 18.0,
+      "cy": 59.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0636",
+      "cx": 18.0,
+      "cy": 57.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0637",
+      "cx": 18.0,
+      "cy": 55.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0638",
+      "cx": 18.0,
+      "cy": 53.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0639",
+      "cx": 18.0,
+      "cy": 51.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0640",
+      "cx": 18.0,
+      "cy": 49.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0641",
+      "cx": 18.0,
+      "cy": 47.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0642",
+      "cx": 18.0,
+      "cy": 45.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0643",
+      "cx": 18.0,
+      "cy": 43.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0644",
+      "cx": 18.0,
+      "cy": 41.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0645",
+      "cx": 18.0,
+      "cy": 39.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0646",
+      "cx": 18.0,
+      "cy": 37.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0647",
+      "cx": 18.0,
+      "cy": 35.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0648",
+      "cx": 18.0,
+      "cy": 33.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0649",
+      "cx": 18.0,
+      "cy": 31.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0650",
+      "cx": 18.0,
+      "cy": 29.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0651",
+      "cx": 18.0,
+      "cy": 27.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0652",
+      "cx": 18.0,
+      "cy": 25.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0653",
+      "cx": 18.0,
+      "cy": 23.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0654",
+      "cx": 18.0,
+      "cy": 21.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0655",
+      "cx": 18.0,
+      "cy": 19.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0656",
+      "cx": 18.0,
+      "cy": 17.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0657",
+      "cx": 18.0,
+      "cy": 15.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0658",
+      "cx": 18.0,
+      "cy": 13.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0659",
+      "cx": 18.0,
+      "cy": 11.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0660",
+      "cx": 18.0,
+      "cy": 9.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0661",
+      "cx": 18.0,
+      "cy": 7.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0662",
+      "cx": 18.0,
+      "cy": 5.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0663",
+      "cx": 18.0,
+      "cy": 3.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0664",
+      "cx": 18.0,
+      "cy": 1.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0665",
+      "cx": 18.0,
+      "cy": -1.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0666",
+      "cx": 18.0,
+      "cy": -3.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0667",
+      "cx": 18.0,
+      "cy": -5.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0668",
+      "cx": 18.0,
+      "cy": -7.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0669",
+      "cx": 18.0,
+      "cy": -9.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0670",
+      "cx": 18.0,
+      "cy": -11.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0671",
+      "cx": 18.0,
+      "cy": -13.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0672",
+      "cx": 18.0,
+      "cy": -15.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0673",
+      "cx": 18.0,
+      "cy": -17.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0674",
+      "cx": 18.0,
+      "cy": -19.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0675",
+      "cx": 18.0,
+      "cy": -21.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0676",
+      "cx": 18.0,
+      "cy": -23.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0677",
+      "cx": 18.0,
+      "cy": -25.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0678",
+      "cx": 18.0,
+      "cy": -27.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0679",
+      "cx": 18.0,
+      "cy": -29.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0680",
+      "cx": 18.0,
+      "cy": -31.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0681",
+      "cx": 18.0,
+      "cy": -33.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0682",
+      "cx": 18.0,
+      "cy": -35.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0683",
+      "cx": 18.0,
+      "cy": -37.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0684",
+      "cx": 18.0,
+      "cy": -39.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0685",
+      "cx": 18.0,
+      "cy": -41.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0686",
+      "cx": 18.0,
+      "cy": -43.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0687",
+      "cx": 18.0,
+      "cy": -45.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0688",
+      "cx": 18.0,
+      "cy": -47.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0689",
+      "cx": 18.0,
+      "cy": -49.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0690",
+      "cx": 18.0,
+      "cy": -51.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0691",
+      "cx": 18.0,
+      "cy": -53.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0692",
+      "cx": 18.0,
+      "cy": -55.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0693",
+      "cx": 18.0,
+      "cy": -57.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0694",
+      "cx": 18.0,
+      "cy": -59.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0695",
+      "cx": 18.0,
+      "cy": -61.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0696",
+      "cx": 18.0,
+      "cy": -63.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0697",
+      "cx": 18.0,
+      "cy": -65.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0698",
+      "cx": 18.0,
+      "cy": -67.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0699",
+      "cx": 59.5123,
+      "cy": 69.1019,
+      "length": 2.044,
+      "width": 6.0,
+      "yaw": -2.068327
+    },
+    {
+      "name": "road_curve_0700",
+      "cx": 58.5982,
+      "cy": 67.3534,
+      "length": 2.0905,
+      "width": 6.0,
+      "yaw": -2.037008
+    },
+    {
+      "name": "road_curve_0701",
+      "cx": 57.726,
+      "cy": 65.5508,
+      "length": 2.1012,
+      "width": 6.0,
+      "yaw": -2.005991
+    },
+    {
+      "name": "road_curve_0702",
+      "cx": 56.9186,
+      "cy": 63.7226,
+      "length": 2.1272,
+      "width": 6.0,
+      "yaw": -1.967548
+    },
+    {
+      "name": "road_curve_0703",
+      "cx": 56.1888,
+      "cy": 61.8534,
+      "length": 2.1776,
+      "width": 6.0,
+      "yaw": -1.919167
+    },
+    {
+      "name": "road_curve_0704",
+      "cx": 55.5715,
+      "cy": 59.9352,
+      "length": 2.2883,
+      "width": 6.0,
+      "yaw": -1.84704
+    },
+    {
+      "name": "road_curve_0705",
+      "cx": 55.1492,
+      "cy": 57.9782,
+      "length": 2.4578,
+      "width": 6.0,
+      "yaw": -1.724786
+    },
+    {
+      "name": "road_curve_0706",
+      "cx": 55.0342,
+      "cy": 56.0748,
+      "length": 2.4898,
+      "width": 6.0,
+      "yaw": -1.539112
+    },
+    {
+      "name": "road_curve_0707",
+      "cx": 55.2346,
+      "cy": 54.0994,
+      "length": 2.3551,
+      "width": 6.0,
+      "yaw": -1.395422
+    },
+    {
+      "name": "road_curve_0708",
+      "cx": 55.6749,
+      "cy": 52.1458,
+      "length": 2.2291,
+      "width": 6.0,
+      "yaw": -1.299766
+    },
+    {
+      "name": "road_curve_0709",
+      "cx": 56.265,
+      "cy": 50.2376,
+      "length": 2.1233,
+      "width": 6.0,
+      "yaw": -1.240453
+    },
+    {
+      "name": "road_curve_0710",
+      "cx": 56.9383,
+      "cy": 48.3494,
+      "length": 2.0357,
+      "width": 6.0,
+      "yaw": -1.21556
+    },
+    {
+      "name": "road_curve_0711",
+      "cx": 57.6452,
+      "cy": 46.4463,
+      "length": 2.0297,
+      "width": 6.0,
+      "yaw": -1.214688
+    },
+    {
+      "name": "road_curve_0712",
+      "cx": 58.3211,
+      "cy": 44.5684,
+      "length": 2.0876,
+      "width": 6.0,
+      "yaw": -1.235594
+    },
+    {
+      "name": "road_curve_0713",
+      "cx": 58.9398,
+      "cy": 42.6709,
+      "length": 2.1418,
+      "width": 6.0,
+      "yaw": -1.275066
+    },
+    {
+      "name": "road_curve_0714",
+      "cx": 59.4663,
+      "cy": 40.7444,
+      "length": 2.197,
+      "width": 6.0,
+      "yaw": -1.332212
+    },
+    {
+      "name": "road_curve_0715",
+      "cx": 59.8577,
+      "cy": 38.8181,
+      "length": 2.1956,
+      "width": 6.0,
+      "yaw": -1.408555
+    },
+    {
+      "name": "road_curve_0716",
+      "cx": 60.1251,
+      "cy": 36.8426,
+      "length": 2.1307,
+      "width": 6.0,
+      "yaw": -1.464833
+    },
+    {
+      "name": "road_curve_0717",
+      "cx": 60.3051,
+      "cy": 34.8421,
+      "length": 2.0841,
+      "width": 6.0,
+      "yaw": -1.497692
+    },
+    {
+      "name": "road_curve_0718",
+      "cx": 60.4261,
+      "cy": 32.8449,
+      "length": 2.0695,
+      "width": 6.0,
+      "yaw": -1.522929
+    },
+    {
+      "name": "road_curve_0719",
+      "cx": 60.4986,
+      "cy": 30.853,
+      "length": 2.0555,
+      "width": 6.0,
+      "yaw": -1.545972
+    },
+    {
+      "name": "road_curve_0720",
+      "cx": 60.5324,
+      "cy": 28.8518,
+      "length": 2.0431,
+      "width": 6.0,
+      "yaw": -1.561889
+    },
+    {
+      "name": "road_curve_0721",
+      "cx": 60.5355,
+      "cy": 26.8574,
+      "length": 2.0345,
+      "width": 6.0,
+      "yaw": -1.576686
+    },
+    {
+      "name": "road_curve_0722",
+      "cx": 60.5135,
+      "cy": 24.8585,
+      "length": 2.0247,
+      "width": 6.0,
+      "yaw": -1.586875
+    },
+    {
+      "name": "road_curve_0723",
+      "cx": 60.4732,
+      "cy": 22.8622,
+      "length": 2.0182,
+      "width": 6.0,
+      "yaw": -1.595122
+    },
+    {
+      "name": "road_curve_0724",
+      "cx": 60.4188,
+      "cy": 20.866,
+      "length": 2.0108,
+      "width": 6.0,
+      "yaw": -1.600975
+    },
+    {
+      "name": "road_curve_0725",
+      "cx": 60.3552,
+      "cy": 18.8693,
+      "length": 2.0044,
+      "width": 6.0,
+      "yaw": -1.604276
+    },
+    {
+      "name": "road_curve_0726",
+      "cx": 60.2868,
+      "cy": 16.8728,
+      "length": 2.0004,
+      "width": 6.0,
+      "yaw": -1.605874
+    },
+    {
+      "name": "road_curve_0727",
+      "cx": 60.2173,
+      "cy": 14.8747,
+      "length": 2.002,
+      "width": 6.0,
+      "yaw": -1.605243
+    },
+    {
+      "name": "road_curve_0728",
+      "cx": 60.1511,
+      "cy": 12.8785,
+      "length": 2.0084,
+      "width": 6.0,
+      "yaw": -1.602607
+    },
+    {
+      "name": "road_curve_0729",
+      "cx": 60.0926,
+      "cy": 10.883,
+      "length": 2.0139,
+      "width": 6.0,
+      "yaw": -1.597675
+    },
+    {
+      "name": "road_curve_0730",
+      "cx": 60.0452,
+      "cy": 8.8846,
+      "length": 2.0218,
+      "width": 6.0,
+      "yaw": -1.591361
+    },
+    {
+      "name": "road_curve_0731",
+      "cx": 60.0143,
+      "cy": 6.8919,
+      "length": 2.025,
+      "width": 6.0,
+      "yaw": -1.581222
+    },
+    {
+      "name": "road_curve_0732",
+      "cx": 60.0019,
+      "cy": 4.8986,
+      "length": 2.0127,
+      "width": 6.0,
+      "yaw": -1.572736
+    },
+    {
+      "name": "road_curve_0733",
+      "cx": 60.0,
+      "cy": 2.898,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0734",
+      "cx": 60.0,
+      "cy": 0.8995,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0735",
+      "cx": 60.0,
+      "cy": -1.0976,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0736",
+      "cx": 60.0,
+      "cy": -3.0947,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0737",
+      "cx": 60.0,
+      "cy": -5.0918,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0738",
+      "cx": 60.0,
+      "cy": -7.0889,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0739",
+      "cx": 60.0,
+      "cy": -9.086,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0740",
+      "cx": 60.0,
+      "cy": -11.083,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0741",
+      "cx": 60.0,
+      "cy": -13.0801,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0742",
+      "cx": 60.0,
+      "cy": -15.0772,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0743",
+      "cx": 60.0,
+      "cy": -17.0743,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0744",
+      "cx": 60.0,
+      "cy": -19.0714,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0745",
+      "cx": 60.0,
+      "cy": -21.0685,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0746",
+      "cx": 60.0,
+      "cy": -23.0656,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0747",
+      "cx": 60.0,
+      "cy": -25.0626,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0748",
+      "cx": 60.0,
+      "cy": -27.0597,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0749",
+      "cx": 60.0,
+      "cy": -29.0568,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0750",
+      "cx": 60.0,
+      "cy": -31.0539,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0751",
+      "cx": 60.0,
+      "cy": -33.051,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0752",
+      "cx": 60.0,
+      "cy": -35.0481,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0753",
+      "cx": 60.0,
+      "cy": -37.0452,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0754",
+      "cx": 60.0,
+      "cy": -39.0422,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0755",
+      "cx": 60.0,
+      "cy": -41.0393,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0756",
+      "cx": 60.0,
+      "cy": -43.0364,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0757",
+      "cx": 60.0,
+      "cy": -45.0335,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0758",
+      "cx": 60.0,
+      "cy": -47.0306,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0759",
+      "cx": 60.0,
+      "cy": -49.0277,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0760",
+      "cx": 60.0,
+      "cy": -51.0248,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0761",
+      "cx": 60.0,
+      "cy": -53.0219,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0762",
+      "cx": 60.0,
+      "cy": -55.0189,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0763",
+      "cx": 60.0,
+      "cy": -57.016,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0764",
+      "cx": 60.0,
+      "cy": -59.0131,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0765",
+      "cx": 60.0,
+      "cy": -61.0102,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0766",
+      "cx": 60.0,
+      "cy": -63.0073,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0767",
+      "cx": 60.0,
+      "cy": -65.0044,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0768",
+      "cx": 60.0,
+      "cy": -67.0015,
+      "length": 1.9971,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0769",
+      "cx": 108.0,
+      "cy": 69.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0770",
+      "cx": 108.0,
+      "cy": 67.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0771",
+      "cx": 108.0,
+      "cy": 65.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0772",
+      "cx": 108.0,
+      "cy": 63.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0773",
+      "cx": 108.0,
+      "cy": 61.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0774",
+      "cx": 108.0,
+      "cy": 59.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0775",
+      "cx": 108.0,
+      "cy": 57.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0776",
+      "cx": 108.0,
+      "cy": 55.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0777",
+      "cx": 108.0,
+      "cy": 53.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0778",
+      "cx": 108.0,
+      "cy": 51.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0779",
+      "cx": 108.0,
+      "cy": 49.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0780",
+      "cx": 108.0,
+      "cy": 47.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0781",
+      "cx": 108.0,
+      "cy": 45.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0782",
+      "cx": 108.0,
+      "cy": 43.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0783",
+      "cx": 108.0,
+      "cy": 41.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0784",
+      "cx": 108.0,
+      "cy": 39.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0785",
+      "cx": 108.0,
+      "cy": 37.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0786",
+      "cx": 108.0,
+      "cy": 35.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0787",
+      "cx": 108.0,
+      "cy": 33.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0788",
+      "cx": 108.0,
+      "cy": 31.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0789",
+      "cx": 108.0,
+      "cy": 29.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0790",
+      "cx": 108.0,
+      "cy": 27.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0791",
+      "cx": 108.0,
+      "cy": 25.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0792",
+      "cx": 108.0,
+      "cy": 23.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0793",
+      "cx": 108.0,
+      "cy": 21.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0794",
+      "cx": 108.0,
+      "cy": 19.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0795",
+      "cx": 108.0,
+      "cy": 17.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0796",
+      "cx": 108.0,
+      "cy": 15.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0797",
+      "cx": 108.0,
+      "cy": 13.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0798",
+      "cx": 108.0,
+      "cy": 11.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0799",
+      "cx": 108.0,
+      "cy": 9.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0800",
+      "cx": 108.0,
+      "cy": 7.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0801",
+      "cx": 108.0,
+      "cy": 5.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0802",
+      "cx": 108.0,
+      "cy": 3.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0803",
+      "cx": 108.0,
+      "cy": 1.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0804",
+      "cx": 108.0,
+      "cy": -1.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0805",
+      "cx": 108.0,
+      "cy": -3.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0806",
+      "cx": 108.0,
+      "cy": -5.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0807",
+      "cx": 108.0,
+      "cy": -7.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0808",
+      "cx": 108.0,
+      "cy": -9.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0809",
+      "cx": 108.0,
+      "cy": -11.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0810",
+      "cx": 108.0,
+      "cy": -13.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0811",
+      "cx": 108.0,
+      "cy": -15.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0812",
+      "cx": 108.0,
+      "cy": -17.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0813",
+      "cx": 108.0,
+      "cy": -19.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0814",
+      "cx": 108.0,
+      "cy": -21.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0815",
+      "cx": 108.0,
+      "cy": -23.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0816",
+      "cx": 108.0,
+      "cy": -25.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0817",
+      "cx": 108.0,
+      "cy": -27.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0818",
+      "cx": 108.0,
+      "cy": -29.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0819",
+      "cx": 108.0,
+      "cy": -31.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0820",
+      "cx": 108.0,
+      "cy": -33.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0821",
+      "cx": 108.0,
+      "cy": -35.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0822",
+      "cx": 108.0,
+      "cy": -37.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0823",
+      "cx": 108.0,
+      "cy": -39.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0824",
+      "cx": 108.0,
+      "cy": -41.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0825",
+      "cx": 108.0,
+      "cy": -43.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0826",
+      "cx": 108.0,
+      "cy": -45.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0827",
+      "cx": 108.0,
+      "cy": -47.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0828",
+      "cx": 108.0,
+      "cy": -49.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0829",
+      "cx": 108.0,
+      "cy": -51.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0830",
+      "cx": 108.0,
+      "cy": -53.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0831",
+      "cx": 108.0,
+      "cy": -55.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0832",
+      "cx": 108.0,
+      "cy": -57.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0833",
+      "cx": 108.0,
+      "cy": -59.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0834",
+      "cx": 108.0,
+      "cy": -61.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0835",
+      "cx": 108.0,
+      "cy": -63.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0836",
+      "cx": 108.0,
+      "cy": -65.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0837",
+      "cx": 108.0,
+      "cy": -67.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0838",
+      "cx": 138.0,
+      "cy": 69.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0839",
+      "cx": 138.0,
+      "cy": 67.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0840",
+      "cx": 138.0,
+      "cy": 65.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0841",
+      "cx": 138.0,
+      "cy": 63.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0842",
+      "cx": 138.0,
+      "cy": 61.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0843",
+      "cx": 138.0,
+      "cy": 59.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0844",
+      "cx": 138.0,
+      "cy": 57.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0845",
+      "cx": 138.0,
+      "cy": 55.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0846",
+      "cx": 138.0,
+      "cy": 53.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0847",
+      "cx": 138.0,
+      "cy": 51.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0848",
+      "cx": 138.0,
+      "cy": 49.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0849",
+      "cx": 138.0,
+      "cy": 47.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0850",
+      "cx": 138.0,
+      "cy": 45.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0851",
+      "cx": 138.0,
+      "cy": 43.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0852",
+      "cx": 138.0,
+      "cy": 41.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0853",
+      "cx": 138.0,
+      "cy": 39.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0854",
+      "cx": 138.0,
+      "cy": 37.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0855",
+      "cx": 138.0,
+      "cy": 35.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0856",
+      "cx": 138.0,
+      "cy": 33.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0857",
+      "cx": 138.0,
+      "cy": 31.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0858",
+      "cx": 138.0,
+      "cy": 29.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0859",
+      "cx": 138.0,
+      "cy": 27.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0860",
+      "cx": 138.0,
+      "cy": 25.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0861",
+      "cx": 138.0,
+      "cy": 23.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0862",
+      "cx": 138.0,
+      "cy": 21.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0863",
+      "cx": 138.0,
+      "cy": 19.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0864",
+      "cx": 138.0,
+      "cy": 17.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0865",
+      "cx": 138.0,
+      "cy": 15.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0866",
+      "cx": 138.0,
+      "cy": 13.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0867",
+      "cx": 138.0,
+      "cy": 11.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0868",
+      "cx": 138.0,
+      "cy": 9.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0869",
+      "cx": 138.0,
+      "cy": 7.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0870",
+      "cx": 138.0,
+      "cy": 5.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0871",
+      "cx": 138.0,
+      "cy": 3.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0872",
+      "cx": 138.0,
+      "cy": 1.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0873",
+      "cx": 138.0,
+      "cy": -1.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0874",
+      "cx": 138.0,
+      "cy": -3.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0875",
+      "cx": 138.0,
+      "cy": -5.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0876",
+      "cx": 138.0,
+      "cy": -7.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0877",
+      "cx": 138.0,
+      "cy": -9.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0878",
+      "cx": 138.0,
+      "cy": -11.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0879",
+      "cx": 138.0,
+      "cy": -13.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0880",
+      "cx": 138.0,
+      "cy": -15.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0881",
+      "cx": 138.0,
+      "cy": -17.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0882",
+      "cx": 138.0,
+      "cy": -19.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0883",
+      "cx": 138.0,
+      "cy": -21.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0884",
+      "cx": 138.0,
+      "cy": -23.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0885",
+      "cx": 138.0,
+      "cy": -25.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0886",
+      "cx": 138.0,
+      "cy": -27.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0887",
+      "cx": 138.0,
+      "cy": -29.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0888",
+      "cx": 138.0,
+      "cy": -31.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0889",
+      "cx": 138.0,
+      "cy": -33.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0890",
+      "cx": 138.0,
+      "cy": -35.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0891",
+      "cx": 138.0,
+      "cy": -37.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0892",
+      "cx": 138.0,
+      "cy": -39.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0893",
+      "cx": 138.0,
+      "cy": -41.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0894",
+      "cx": 138.0,
+      "cy": -43.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0895",
+      "cx": 138.0,
+      "cy": -45.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0896",
+      "cx": 138.0,
+      "cy": -47.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0897",
+      "cx": 138.0,
+      "cy": -49.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0898",
+      "cx": 138.0,
+      "cy": -51.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0899",
+      "cx": 138.0,
+      "cy": -53.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0900",
+      "cx": 138.0,
+      "cy": -55.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0901",
+      "cx": 138.0,
+      "cy": -57.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0902",
+      "cx": 138.0,
+      "cy": -59.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0903",
+      "cx": 138.0,
+      "cy": -61.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0904",
+      "cx": 138.0,
+      "cy": -63.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0905",
+      "cx": 138.0,
+      "cy": -65.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    },
+    {
+      "name": "road_curve_0906",
+      "cx": 138.0,
+      "cy": -67.0,
+      "length": 2.0,
+      "width": 6.0,
+      "yaw": -1.570796
+    }
+  ],
+  "building_models": [
+    {
+      "name": "charging_center_nw",
+      "coordinates": [
+        -25.0,
+        85.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "charging_center_ne",
+      "coordinates": [
+        150.0,
+        85.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "charging_center_se",
+      "coordinates": [
+        150.0,
+        -90.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "charging_center_sw",
+      "coordinates": [
+        -25.0,
+        -90.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "bldg_office_1",
+      "coordinates": [
+        124.0,
+        -52.0,
+        0.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_industrial",
+      "coordinates": [
+        72.79,
+        -8.77,
+        0.5
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_house",
+      "coordinates": [
+        4.0,
+        -41.7,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_house_4_1",
+      "coordinates": [
+        94.48,
+        57.15,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_police_station",
+      "coordinates": [
+        34.54,
+        52.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "house",
+      "coordinates": [
+        -10.0,
+        28.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house",
+      "coordinates": [
+        -10.0,
+        62.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_1_3_1",
+      "coordinates": [
+        51.22,
+        -21.84,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_1_3",
+      "coordinates": [
+        38.77,
+        -21.56,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_1_2_1_1",
+      "coordinates": [
+        50.52,
+        -5.08,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_1_2_1",
+      "coordinates": [
+        38.51,
+        -4.58,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_1_2",
+      "coordinates": [
+        26.65,
+        -5.18,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_3_1",
+      "coordinates": [
+        31.15,
+        12.26,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_industrial_1",
+      "coordinates": [
+        76.0,
+        25.77,
+        0.5
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_industrial_2",
+      "coordinates": [
+        89.94,
+        -20.4,
+        0.5
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_industrial_3",
+      "coordinates": [
+        118.65,
+        -50.65,
+        0.5
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_police_station_1",
+      "coordinates": [
+        120.27,
+        52.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_1",
+      "coordinates": [
+        26.89,
+        -22.85,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_fire_station_1",
+      "coordinates": [
+        38.04,
+        26.88,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_police_station_2",
+      "coordinates": [
+        34.0,
+        -54.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "house_1",
+      "coordinates": [
+        -2.0,
+        28.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "house_2",
+      "coordinates": [
+        6.0,
+        28.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "house_3",
+      "coordinates": [
+        -10.0,
+        20.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "house_4",
+      "coordinates": [
+        -2.0,
+        20.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "house_6",
+      "coordinates": [
+        6.0,
+        20.0,
+        2.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_police_station_3",
+      "coordinates": [
+        0.62,
+        -18.36,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_2",
+      "coordinates": [
+        121.6,
+        -13.86,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_3",
+      "coordinates": [
+        45.6,
+        12.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_4",
+      "coordinates": [
+        122.0,
+        -3.68,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_industrial_1_1",
+      "coordinates": [
+        4.0,
+        52.0,
+        0.5
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_industrial_1_2",
+      "coordinates": [
+        92.0,
+        12.0,
+        0.5
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_industrial_1_3",
+      "coordinates": [
+        -9.81,
+        -58.06,
+        0.5
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_fire_station_1_1",
+      "coordinates": [
+        84.0,
+        -54.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "indian_house_1_1",
+      "coordinates": [
+        121.42,
+        -24.13,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_house_2",
+      "coordinates": [
+        126.0,
+        20.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_house_3",
+      "coordinates": [
+        84.0,
+        28.0,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    },
+    {
+      "name": "collapsed_house_4",
+      "coordinates": [
+        69.39,
+        54.04,
+        3.0
+      ],
+      "source": "model",
+      "uri": null
+    }
+  ],
+  "survivor_models": [
+    {
+      "name": "survivor_model",
+      "coordinates": [
+        -20.0,
+        70.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_1",
+      "coordinates": [
+        18.0,
+        38.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_2",
+      "coordinates": [
+        60.0,
+        5.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_3",
+      "coordinates": [
+        108.0,
+        70.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_4",
+      "coordinates": [
+        138.0,
+        38.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_5",
+      "coordinates": [
+        80.0,
+        5.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_6",
+      "coordinates": [
+        -20.0,
+        -30.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_7",
+      "coordinates": [
+        18.0,
+        -38.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_8",
+      "coordinates": [
+        60.0,
+        -68.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_9",
+      "coordinates": [
+        108.0,
+        -30.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_10",
+      "coordinates": [
+        138.0,
+        -38.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_11",
+      "coordinates": [
+        80.0,
+        -68.0,
+        2.62
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_12",
+      "coordinates": [
+        -2.0,
+        28.0,
+        4.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_13",
+      "coordinates": [
+        34.54,
+        52.0,
+        5.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_14",
+      "coordinates": [
+        69.39,
+        54.04,
+        5.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_15",
+      "coordinates": [
+        120.27,
+        52.0,
+        5.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_16",
+      "coordinates": [
+        4.0,
+        -41.7,
+        5.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_17",
+      "coordinates": [
+        0.62,
+        -18.36,
+        5.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_18",
+      "coordinates": [
+        121.6,
+        -13.86,
+        5.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    },
+    {
+      "name": "survivor_model_19",
+      "coordinates": [
+        84.0,
+        -54.0,
+        5.0
+      ],
+      "source": "include",
+      "uri": "file:///home/user/godeye-drone/models/survivor_person"
+    }
+  ],
+  "target_buildings": [
+    {
+      "target_name": "target_building_1",
+      "building_name": "charging_center_nw",
+      "building_coordinates": [
+        -25.0,
+        85.0,
+        2.0
+      ],
+      "nearest_survivor_name": "survivor_model",
+      "nearest_survivor_coordinates": [
+        -20.0,
+        70.0,
+        2.62
+      ],
+      "distance_xy_m": 15.811
+    },
+    {
+      "target_name": "target_building_2",
+      "building_name": "bldg_office_1",
+      "building_coordinates": [
+        124.0,
+        -52.0,
+        0.0
+      ],
+      "nearest_survivor_name": "survivor_model_10",
+      "nearest_survivor_coordinates": [
+        138.0,
+        -38.0,
+        2.62
+      ],
+      "distance_xy_m": 19.799
+    },
+    {
+      "target_name": "target_building_3",
+      "building_name": "collapsed_industrial",
+      "building_coordinates": [
+        72.79,
+        -8.77,
+        0.5
+      ],
+      "nearest_survivor_name": "survivor_model_5",
+      "nearest_survivor_coordinates": [
+        80.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 15.543
+    },
+    {
+      "target_name": "target_building_4",
+      "building_name": "collapsed_house",
+      "building_coordinates": [
+        4.0,
+        -41.7,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_16",
+      "nearest_survivor_coordinates": [
+        4.0,
+        -41.7,
+        5.0
+      ],
+      "distance_xy_m": 0.0
+    },
+    {
+      "target_name": "target_building_5",
+      "building_name": "collapsed_house_4_1",
+      "building_coordinates": [
+        94.48,
+        57.15,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_3",
+      "nearest_survivor_coordinates": [
+        108.0,
+        70.0,
+        2.62
+      ],
+      "distance_xy_m": 18.652
+    },
+    {
+      "target_name": "target_building_6",
+      "building_name": "collapsed_police_station",
+      "building_coordinates": [
+        34.54,
+        52.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_13",
+      "nearest_survivor_coordinates": [
+        34.54,
+        52.0,
+        5.0
+      ],
+      "distance_xy_m": 0.0
+    },
+    {
+      "target_name": "target_building_7",
+      "building_name": "house",
+      "building_coordinates": [
+        -10.0,
+        28.0,
+        2.0
+      ],
+      "nearest_survivor_name": "survivor_model_12",
+      "nearest_survivor_coordinates": [
+        -2.0,
+        28.0,
+        4.0
+      ],
+      "distance_xy_m": 8.0
+    },
+    {
+      "target_name": "target_building_8",
+      "building_name": "indian_house",
+      "building_coordinates": [
+        -10.0,
+        62.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model",
+      "nearest_survivor_coordinates": [
+        -20.0,
+        70.0,
+        2.62
+      ],
+      "distance_xy_m": 12.806
+    },
+    {
+      "target_name": "target_building_9",
+      "building_name": "indian_house_1_3_1",
+      "building_coordinates": [
+        51.22,
+        -21.84,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_2",
+      "nearest_survivor_coordinates": [
+        60.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 28.24
+    },
+    {
+      "target_name": "target_building_10",
+      "building_name": "indian_house_1_3",
+      "building_coordinates": [
+        38.77,
+        -21.56,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_7",
+      "nearest_survivor_coordinates": [
+        18.0,
+        -38.0,
+        2.62
+      ],
+      "distance_xy_m": 26.489
+    },
+    {
+      "target_name": "target_building_11",
+      "building_name": "indian_house_1_2_1_1",
+      "building_coordinates": [
+        50.52,
+        -5.08,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_2",
+      "nearest_survivor_coordinates": [
+        60.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 13.838
+    },
+    {
+      "target_name": "target_building_12",
+      "building_name": "indian_house_1_2_1",
+      "building_coordinates": [
+        38.51,
+        -4.58,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_2",
+      "nearest_survivor_coordinates": [
+        60.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 23.529
+    },
+    {
+      "target_name": "target_building_13",
+      "building_name": "indian_house_1_2",
+      "building_coordinates": [
+        26.65,
+        -5.18,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_17",
+      "nearest_survivor_coordinates": [
+        0.62,
+        -18.36,
+        5.0
+      ],
+      "distance_xy_m": 29.177
+    },
+    {
+      "target_name": "target_building_14",
+      "building_name": "indian_house_3_1",
+      "building_coordinates": [
+        31.15,
+        12.26,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_1",
+      "nearest_survivor_coordinates": [
+        18.0,
+        38.0,
+        2.62
+      ],
+      "distance_xy_m": 28.904
+    },
+    {
+      "target_name": "target_building_15",
+      "building_name": "collapsed_industrial_1",
+      "building_coordinates": [
+        76.0,
+        25.77,
+        0.5
+      ],
+      "nearest_survivor_name": "survivor_model_5",
+      "nearest_survivor_coordinates": [
+        80.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 21.152
+    },
+    {
+      "target_name": "target_building_16",
+      "building_name": "collapsed_industrial_2",
+      "building_coordinates": [
+        89.94,
+        -20.4,
+        0.5
+      ],
+      "nearest_survivor_name": "survivor_model_9",
+      "nearest_survivor_coordinates": [
+        108.0,
+        -30.0,
+        2.62
+      ],
+      "distance_xy_m": 20.453
+    },
+    {
+      "target_name": "target_building_17",
+      "building_name": "collapsed_industrial_3",
+      "building_coordinates": [
+        118.65,
+        -50.65,
+        0.5
+      ],
+      "nearest_survivor_name": "survivor_model_10",
+      "nearest_survivor_coordinates": [
+        138.0,
+        -38.0,
+        2.62
+      ],
+      "distance_xy_m": 23.118
+    },
+    {
+      "target_name": "target_building_18",
+      "building_name": "collapsed_police_station_1",
+      "building_coordinates": [
+        120.27,
+        52.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_15",
+      "nearest_survivor_coordinates": [
+        120.27,
+        52.0,
+        5.0
+      ],
+      "distance_xy_m": 0.0
+    },
+    {
+      "target_name": "target_building_19",
+      "building_name": "indian_house_1",
+      "building_coordinates": [
+        26.89,
+        -22.85,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_7",
+      "nearest_survivor_coordinates": [
+        18.0,
+        -38.0,
+        2.62
+      ],
+      "distance_xy_m": 17.566
+    },
+    {
+      "target_name": "target_building_20",
+      "building_name": "collapsed_fire_station_1",
+      "building_coordinates": [
+        38.04,
+        26.88,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_1",
+      "nearest_survivor_coordinates": [
+        18.0,
+        38.0,
+        2.62
+      ],
+      "distance_xy_m": 22.918
+    },
+    {
+      "target_name": "target_building_21",
+      "building_name": "collapsed_police_station_2",
+      "building_coordinates": [
+        34.0,
+        -54.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_7",
+      "nearest_survivor_coordinates": [
+        18.0,
+        -38.0,
+        2.62
+      ],
+      "distance_xy_m": 22.627
+    },
+    {
+      "target_name": "target_building_22",
+      "building_name": "house_1",
+      "building_coordinates": [
+        -2.0,
+        28.0,
+        2.0
+      ],
+      "nearest_survivor_name": "survivor_model_12",
+      "nearest_survivor_coordinates": [
+        -2.0,
+        28.0,
+        4.0
+      ],
+      "distance_xy_m": 0.0
+    },
+    {
+      "target_name": "target_building_23",
+      "building_name": "house_2",
+      "building_coordinates": [
+        6.0,
+        28.0,
+        2.0
+      ],
+      "nearest_survivor_name": "survivor_model_12",
+      "nearest_survivor_coordinates": [
+        -2.0,
+        28.0,
+        4.0
+      ],
+      "distance_xy_m": 8.0
+    },
+    {
+      "target_name": "target_building_24",
+      "building_name": "house_3",
+      "building_coordinates": [
+        -10.0,
+        20.0,
+        2.0
+      ],
+      "nearest_survivor_name": "survivor_model_12",
+      "nearest_survivor_coordinates": [
+        -2.0,
+        28.0,
+        4.0
+      ],
+      "distance_xy_m": 11.314
+    },
+    {
+      "target_name": "target_building_25",
+      "building_name": "house_4",
+      "building_coordinates": [
+        -2.0,
+        20.0,
+        2.0
+      ],
+      "nearest_survivor_name": "survivor_model_12",
+      "nearest_survivor_coordinates": [
+        -2.0,
+        28.0,
+        4.0
+      ],
+      "distance_xy_m": 8.0
+    },
+    {
+      "target_name": "target_building_26",
+      "building_name": "house_6",
+      "building_coordinates": [
+        6.0,
+        20.0,
+        2.0
+      ],
+      "nearest_survivor_name": "survivor_model_12",
+      "nearest_survivor_coordinates": [
+        -2.0,
+        28.0,
+        4.0
+      ],
+      "distance_xy_m": 11.314
+    },
+    {
+      "target_name": "target_building_27",
+      "building_name": "collapsed_police_station_3",
+      "building_coordinates": [
+        0.62,
+        -18.36,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_17",
+      "nearest_survivor_coordinates": [
+        0.62,
+        -18.36,
+        5.0
+      ],
+      "distance_xy_m": 0.0
+    },
+    {
+      "target_name": "target_building_28",
+      "building_name": "indian_house_2",
+      "building_coordinates": [
+        121.6,
+        -13.86,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_18",
+      "nearest_survivor_coordinates": [
+        121.6,
+        -13.86,
+        5.0
+      ],
+      "distance_xy_m": 0.0
+    },
+    {
+      "target_name": "target_building_29",
+      "building_name": "indian_house_3",
+      "building_coordinates": [
+        45.6,
+        12.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_2",
+      "nearest_survivor_coordinates": [
+        60.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 16.011
+    },
+    {
+      "target_name": "target_building_30",
+      "building_name": "indian_house_4",
+      "building_coordinates": [
+        122.0,
+        -3.68,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_18",
+      "nearest_survivor_coordinates": [
+        121.6,
+        -13.86,
+        5.0
+      ],
+      "distance_xy_m": 10.188
+    },
+    {
+      "target_name": "target_building_31",
+      "building_name": "collapsed_industrial_1_1",
+      "building_coordinates": [
+        4.0,
+        52.0,
+        0.5
+      ],
+      "nearest_survivor_name": "survivor_model_1",
+      "nearest_survivor_coordinates": [
+        18.0,
+        38.0,
+        2.62
+      ],
+      "distance_xy_m": 19.799
+    },
+    {
+      "target_name": "target_building_32",
+      "building_name": "collapsed_industrial_1_2",
+      "building_coordinates": [
+        92.0,
+        12.0,
+        0.5
+      ],
+      "nearest_survivor_name": "survivor_model_5",
+      "nearest_survivor_coordinates": [
+        80.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 13.892
+    },
+    {
+      "target_name": "target_building_33",
+      "building_name": "collapsed_industrial_1_3",
+      "building_coordinates": [
+        -9.81,
+        -58.06,
+        0.5
+      ],
+      "nearest_survivor_name": "survivor_model_16",
+      "nearest_survivor_coordinates": [
+        4.0,
+        -41.7,
+        5.0
+      ],
+      "distance_xy_m": 21.409
+    },
+    {
+      "target_name": "target_building_34",
+      "building_name": "collapsed_fire_station_1_1",
+      "building_coordinates": [
+        84.0,
+        -54.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_19",
+      "nearest_survivor_coordinates": [
+        84.0,
+        -54.0,
+        5.0
+      ],
+      "distance_xy_m": 0.0
+    },
+    {
+      "target_name": "target_building_35",
+      "building_name": "indian_house_1_1",
+      "building_coordinates": [
+        121.42,
+        -24.13,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_18",
+      "nearest_survivor_coordinates": [
+        121.6,
+        -13.86,
+        5.0
+      ],
+      "distance_xy_m": 10.272
+    },
+    {
+      "target_name": "target_building_36",
+      "building_name": "collapsed_house_2",
+      "building_coordinates": [
+        126.0,
+        20.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_4",
+      "nearest_survivor_coordinates": [
+        138.0,
+        38.0,
+        2.62
+      ],
+      "distance_xy_m": 21.633
+    },
+    {
+      "target_name": "target_building_37",
+      "building_name": "collapsed_house_3",
+      "building_coordinates": [
+        84.0,
+        28.0,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_5",
+      "nearest_survivor_coordinates": [
+        80.0,
+        5.0,
+        2.62
+      ],
+      "distance_xy_m": 23.345
+    },
+    {
+      "target_name": "target_building_38",
+      "building_name": "collapsed_house_4",
+      "building_coordinates": [
+        69.39,
+        54.04,
+        3.0
+      ],
+      "nearest_survivor_name": "survivor_model_14",
+      "nearest_survivor_coordinates": [
+        69.39,
+        54.04,
+        5.0
+      ],
+      "distance_xy_m": 0.0
+    }
+  ]
+}

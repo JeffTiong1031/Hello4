@@ -1,0 +1,736 @@
+user@LAPTOP-GEVBO8VL:~/godeye-drone$ source .venv/bin/activate
+(.venv) user@LAPTOP-GEVBO8VL:~/godeye-drone$ python scripts/lawnmower_search.py --altitude 30 --step 5 --speed 5
+[drone_nw] assigned altitude: 30 m (base 30 + offset 0)
+[drone_nw] attaching to dashboard mavsdk_server on :50051
+[drone_ne] assigned altitude: 33 m (base 30 + offset 3)
+[drone_ne] attaching to dashboard mavsdk_server on :50052
+[drone_se] assigned altitude: 36 m (base 30 + offset 6)
+[drone_se] attaching to dashboard mavsdk_server on :50053
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] attaching to dashboard mavsdk_server on :50054
+[drone_se] connected
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=-0.0
+[drone_se] local position acquired: N=-0.0 E=0.0 D=0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_se] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_se] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_se] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_se] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_se] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_se] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_se] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_se] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_se] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_se] param MPC_TKO_SPEED=10
+[drone_se] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_se] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_se] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_se] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_se] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_se] param MPC_JERK_MAX=100
+[drone_ne] connected
+[drone_nw] connected
+[drone_ne] local position acquired: N=0.0 E=0.0 D=-0.0
+[drone_ne] param SIM_BAT_MIN_PCT=100
+[drone_ne] param COM_LOW_BAT_ACT=0
+[drone_nw] local position acquired: N=0.0 E=-0.0 D=-0.0
+[drone_nw] param SIM_BAT_MIN_PCT=100
+[drone_ne] param COM_RCL_EXCEPT=4
+[drone_ne] param NAV_DLL_ACT=0
+[drone_nw] param COM_LOW_BAT_ACT=0
+[drone_ne] param COM_DLL_EXCEPT=4
+[drone_nw] param COM_RCL_EXCEPT=4
+[drone_nw] param NAV_DLL_ACT=0
+[drone_ne] param COM_ARM_WO_GPS=1
+[drone_nw] param COM_DLL_EXCEPT=4
+[drone_ne] param COM_DISARM_PRFLT=0
+[drone_nw] param COM_ARM_WO_GPS=1
+[drone_ne] param COM_DISARM_LAND=0
+[drone_nw] param COM_DISARM_PRFLT=0
+[drone_ne] param MPC_TKO_RAMP_T=0
+[drone_ne] param MPC_TKO_SPEED=10
+[drone_nw] param COM_DISARM_LAND=0
+[drone_nw] param MPC_TKO_RAMP_T=0
+[drone_ne] param MPC_Z_VEL_MAX_UP=10
+[drone_ne] param MPC_XY_VEL_MAX=30
+[drone_nw] param MPC_TKO_SPEED=10
+[drone_nw] param MPC_Z_VEL_MAX_UP=10
+[drone_ne] param MPC_XY_CRUISE=30
+[drone_nw] param MPC_XY_VEL_MAX=30
+[drone_ne] param MPC_VEL_MANUAL=30
+[drone_nw] param MPC_XY_CRUISE=30
+[drone_ne] param MPC_ACC_HOR=10
+[drone_ne] param MPC_JERK_MAX=100
+[drone_nw] param MPC_VEL_MANUAL=30
+[drone_nw] param MPC_ACC_HOR=10
+[drone_nw] param MPC_JERK_MAX=100
+[drone_se] startup arm stagger: waiting 0.6s
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_se] arming
+[drone_se] transient MAVSDK disconnect before ready (attempt 1/3): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 1/3): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_ne] startup arm stagger: waiting 0.3s
+[drone_nw] arming
+[drone_ne] arming
+[drone_nw] offboard started — climbing to 30 m
+[drone_se] assigned altitude: 36 m (base 30 + offset 6)
+[drone_se] starting standalone mavsdk_server on :50063, udp://:14542
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_ne] transient MAVSDK disconnect before ready (attempt 1/3): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "recvmsg:Connection reset by peer"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"recvmsg:Connection reset by peer", grpc_status:14}"
+>
+^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D[drone_ne] assigned altitude: 33 m (base 30 + offset 3)
+[drone_ne] starting standalone mavsdk_server on :50062, udp://:14541
+[drone_se] connected
+[drone_se] local position acquired: N=-0.0 E=0.0 D=0.0
+[drone_se] param SIM_BAT_MIN_PCT=100
+[drone_se] param COM_LOW_BAT_ACT=0
+[drone_se] param COM_RCL_EXCEPT=4
+[drone_se] param NAV_DLL_ACT=0
+[drone_se] param COM_ARM_WO_GPS=1
+[drone_se] param COM_DLL_EXCEPT=4
+[drone_se] param COM_DISARM_PRFLT=0
+[drone_se] param COM_DISARM_LAND=0
+[drone_se] param MPC_TKO_RAMP_T=0
+[drone_se] param MPC_TKO_SPEED=10
+[drone_se] param MPC_Z_VEL_MAX_UP=10
+[drone_se] param MPC_XY_VEL_MAX=30
+[drone_se] param MPC_XY_CRUISE=30
+[drone_se] param MPC_VEL_MANUAL=30
+[drone_se] param MPC_ACC_HOR=10
+[drone_se] param MPC_JERK_MAX=100
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=-0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_se] startup arm stagger: waiting 0.6s
+[drone_ne] connected
+[drone_se] arming
+[drone_ne] local position acquired: N=0.0 E=0.0 D=-0.1
+[drone_ne] param COM_LOW_BAT_ACT=0
+[drone_ne] param SIM_BAT_MIN_PCT=100
+[drone_ne] param COM_RCL_EXCEPT=4
+[drone_ne] param NAV_DLL_ACT=0
+[drone_ne] param COM_DLL_EXCEPT=4
+[drone_ne] param COM_ARM_WO_GPS=1
+[drone_ne] param COM_DISARM_PRFLT=0
+[drone_ne] param COM_DISARM_LAND=0
+[drone_ne] param MPC_TKO_RAMP_T=0
+[drone_ne] param MPC_TKO_SPEED=10
+[drone_ne] param MPC_Z_VEL_MAX_UP=10
+[drone_ne] param MPC_XY_VEL_MAX=30
+[drone_ne] param MPC_XY_CRUISE=30
+[drone_ne] param MPC_VEL_MANUAL=30
+[drone_ne] param MPC_ACC_HOR=10
+[drone_ne] param MPC_JERK_MAX=100
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 2/3): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_se] transient MAVSDK disconnect before ready (attempt 2/3): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_ne] startup arm stagger: waiting 0.3s
+[drone_ne] arming
+[drone_ne] transient MAVSDK disconnect before ready (attempt 2/3): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_se] assigned altitude: 36 m (base 30 + offset 6)
+[drone_se] starting standalone mavsdk_server on :50063, udp://:14542
+[drone_ne] assigned altitude: 33 m (base 30 + offset 3)
+[drone_ne] starting standalone mavsdk_server on :50062, udp://:14541
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=-0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_se] connected
+[drone_se] local position acquired: N=0.0 E=-0.0 D=0.0
+[drone_se] param SIM_BAT_MIN_PCT=100
+[drone_se] param COM_LOW_BAT_ACT=0
+[drone_se] param COM_RCL_EXCEPT=4
+[drone_se] param NAV_DLL_ACT=0
+[drone_se] param COM_DLL_EXCEPT=4
+[drone_se] param COM_ARM_WO_GPS=1
+[drone_se] param COM_DISARM_PRFLT=0
+[drone_se] param COM_DISARM_LAND=0
+[drone_se] param MPC_TKO_RAMP_T=0
+[drone_se] param MPC_TKO_SPEED=10
+[drone_se] param MPC_Z_VEL_MAX_UP=10
+[drone_se] param MPC_XY_VEL_MAX=30
+[drone_se] param MPC_XY_CRUISE=30
+[drone_se] param MPC_VEL_MANUAL=30
+[drone_se] param MPC_ACC_HOR=10
+[drone_se] param MPC_JERK_MAX=100
+[drone_se] startup arm stagger: waiting 0.6s
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_ne] connected
+[drone_ne] local position acquired: N=0.0 E=0.0 D=-0.0
+[drone_ne] param SIM_BAT_MIN_PCT=100
+[drone_ne] param COM_RCL_EXCEPT=4
+[drone_ne] param COM_LOW_BAT_ACT=0
+[drone_ne] param NAV_DLL_ACT=0
+[drone_ne] param COM_DLL_EXCEPT=4
+[drone_ne] param COM_ARM_WO_GPS=1
+[drone_ne] param COM_DISARM_PRFLT=0
+[drone_ne] param COM_DISARM_LAND=0
+[drone_ne] param MPC_TKO_RAMP_T=0
+[drone_ne] param MPC_TKO_SPEED=10
+[drone_ne] param MPC_Z_VEL_MAX_UP=10
+[drone_ne] param MPC_XY_VEL_MAX=30
+[drone_ne] param MPC_XY_CRUISE=30
+[drone_ne] param MPC_VEL_MANUAL=30
+[drone_ne] param MPC_ACC_HOR=10
+[drone_ne] param MPC_JERK_MAX=100
+[drone_se] arming
+[drone_se] ERROR before ready: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_se] pre-ready failure; remaining drones continue.
+[drone_sw] arming
+[drone_sw] ERROR before ready: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_sw] pre-ready failure; remaining drones continue.
+[drone_ne] startup arm stagger: waiting 0.3s
+[drone_ne] arming
+[drone_ne] ERROR before ready: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_ne] pre-ready failure; remaining drones continue.
+[drone_nw] at cruise altitude (30 m)
+[drone_nw] 36 world-frame waypoints generated (sector X=[-25.0, 62.5] Y=[-2.5, 85.0])
+[drone_nw] charging pad target world=(-25.0,85.0) NED=(0.0,0.0)
+[drone_nw] offboard mode ready
+--- all drones ready — starting coordinated sweep ---
+__anext__ grpc exception
+Traceback (most recent call last):
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/aiogrpc/utils.py", line 145, in cb
+    fut.result()
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/aiogrpc/utils.py", line 131, in _next
+    return next(self._iterator)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 538, in __next__
+    return self._next()
+           ^^^^^^^^^^^^
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 956, in _next
+    raise self
+grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_nw] ERROR before ready: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_nw] FAILED: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_ne] FAILED: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_se] FAILED: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_sw] FAILED: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+Traceback (most recent call last):
+  File "/home/user/godeye-drone/scripts/lawnmower_search.py", line 910, in <module>
+    main()
+  File "/home/user/godeye-drone/scripts/lawnmower_search.py", line 906, in main
+    asyncio.run(run(args.drones, args.altitude, args.step, args.speed))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/home/user/godeye-drone/scripts/lawnmower_search.py", line 864, in run
+    raise RuntimeError(f"{len(failures)} drone(s) failed during lawnmower sweep")
+RuntimeError: 4 drone(s) failed during lawnmower sweep
+Exception ignored in: <function System.__del__ at 0x7c7795615940>
+Traceback (most recent call last):
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 88, in __del__
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 124, in _stop_mavsdk_server
+ImportError: sys.meta_path is None, Python is likely shutting down
+Exception ignored in: <function System.__del__ at 0x7c7795615940>
+Traceback (most recent call last):
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 88, in __del__
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 124, in _stop_mavsdk_server
+ImportError: sys.meta_path is None, Python is likely shutting down
+Exception ignored in: <function System.__del__ at 0x7c7795615940>
+Traceback (most recent call last):
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 88, in __del__
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 124, in _stop_mavsdk_server
+ImportError: sys.meta_path is None, Python is likely shutting down
+Exception ignored in: <function System.__del__ at 0x7c7795615940>
+Traceback (most recent call last):
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 88, in __del__
+  File "/home/user/godeye-drone/.venv/lib/python3.12/site-packages/mavsdk/system.py", line 124, in _stop_mavsdk_server
+ImportError: sys.meta_path is None, Python is likely shutting down
+(.venv) user@LAPTOP-GEVBO8VL:~/godeye-drone$ ^C
+(.venv) user@LAPTOP-GEVBO8VL:~/godeye-drone$ python scripts/lawnmower_search.py --altitude 30 --step 5 --speed 5
+[drone_nw] assigned altitude: 30 m (base 30 + offset 0)
+[drone_nw] attaching to dashboard mavsdk_server on :50051
+[drone_ne] assigned altitude: 33 m (base 30 + offset 3)
+[drone_ne] attaching to dashboard mavsdk_server on :50052
+[drone_se] assigned altitude: 36 m (base 30 + offset 6)
+[drone_se] attaching to dashboard mavsdk_server on :50053
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] attaching to dashboard mavsdk_server on :50054
+[drone_nw] connected
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=0.0 D=0.0
+[drone_nw] local position acquired: N=0.0 E=-0.0 D=-0.0
+[drone_nw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_nw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_nw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_nw] param NAV_DLL_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_nw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_nw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_nw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_nw] param COM_DISARM_LAND=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_nw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_nw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_nw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_nw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_nw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_nw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_nw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_ACC_HOR=10
+[drone_nw] param MPC_JERK_MAX=100
+[drone_sw] param MPC_JERK_MAX=100
+[drone_ne] connected
+[drone_se] connected
+[drone_ne] local position acquired: N=0.1 E=-0.0 D=0.0
+[drone_ne] param SIM_BAT_MIN_PCT=100
+[drone_ne] param COM_LOW_BAT_ACT=0
+[drone_se] local position acquired: N=-0.0 E=-0.0 D=-0.0
+[drone_se] param SIM_BAT_MIN_PCT=100
+[drone_ne] param COM_RCL_EXCEPT=4
+[drone_se] param COM_LOW_BAT_ACT=0
+[drone_ne] param NAV_DLL_ACT=0
+[drone_se] param COM_RCL_EXCEPT=4
+[drone_ne] param COM_DLL_EXCEPT=4
+[drone_se] param NAV_DLL_ACT=0
+[drone_ne] param COM_ARM_WO_GPS=1
+[drone_se] param COM_DLL_EXCEPT=4
+[drone_ne] param COM_DISARM_PRFLT=0
+[drone_se] param COM_ARM_WO_GPS=1
+[drone_ne] param COM_DISARM_LAND=0
+[drone_se] param COM_DISARM_PRFLT=0
+[drone_ne] param MPC_TKO_RAMP_T=0
+[drone_se] param COM_DISARM_LAND=0
+[drone_ne] param MPC_TKO_SPEED=10
+[drone_se] param MPC_TKO_RAMP_T=0
+[drone_ne] param MPC_Z_VEL_MAX_UP=10
+[drone_se] param MPC_TKO_SPEED=10
+[drone_ne] param MPC_XY_VEL_MAX=30
+[drone_se] param MPC_Z_VEL_MAX_UP=10
+[drone_ne] param MPC_XY_CRUISE=30
+[drone_se] param MPC_XY_VEL_MAX=30
+[drone_ne] param MPC_VEL_MANUAL=30
+[drone_se] param MPC_XY_CRUISE=30
+[drone_ne] param MPC_ACC_HOR=10
+[drone_se] param MPC_VEL_MANUAL=30
+[drone_ne] param MPC_JERK_MAX=100
+[drone_se] param MPC_ACC_HOR=10
+[drone_se] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_nw] arming
+[drone_nw] offboard started — climbing to 30 m
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 1/10, retry in 2s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "recvmsg:Connection reset by peer"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"recvmsg:Connection reset by peer", grpc_status:14}"
+>
+[drone_ne] startup arm stagger: waiting 0.3s
+[drone_se] startup arm stagger: waiting 0.6s
+[drone_ne] arming
+[drone_se] arming
+[drone_ne] offboard started — climbing to 33 m
+[drone_se] offboard started — climbing to 36 m
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=0.0 E=0.0 D=0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 2/10, retry in 4s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_nw] at cruise altitude (30 m)
+[drone_nw] 36 world-frame waypoints generated (sector X=[-25.0, 62.5] Y=[-2.5, 85.0])
+[drone_nw] charging pad target world=(-25.0,85.0) NED=(0.0,0.0)
+[drone_nw] offboard mode ready
+[drone_ne] at cruise altitude (33 m)
+[drone_ne] 36 world-frame waypoints generated (sector X=[62.5, 150.0] Y=[-2.5, 85.0])
+[drone_ne] charging pad target world=(150.0,85.0) NED=(0.0,0.0)
+[drone_ne] offboard mode ready
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_se] at cruise altitude (36 m)
+[drone_se] 36 world-frame waypoints generated (sector X=[62.5, 150.0] Y=[-90.0, -2.5])
+[drone_se] charging pad target world=(150.0,-90.0) NED=(0.0,0.0)
+[drone_se] offboard mode ready
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 3/10, retry in 6s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=-0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 4/10, retry in 8s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "recvmsg:Connection reset by peer"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"recvmsg:Connection reset by peer", grpc_status:14}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 5/10, retry in 10s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "recvmsg:Connection reset by peer"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"recvmsg:Connection reset by peer", grpc_status:14}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 6/10, retry in 10s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=-0.0 D=0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 7/10, retry in 10s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.1 E=-0.0 D=-0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 8/10, retry in 10s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=0.0 D=-0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] transient MAVSDK disconnect before ready (attempt 9/10, retry in 10s): <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"Socket closed", grpc_status:14}"
+>
+[drone_sw] assigned altitude: 39 m (base 30 + offset 9)
+[drone_sw] starting standalone mavsdk_server on :50064, udp://:14543
+[drone_sw] connected
+[drone_sw] local position acquired: N=-0.0 E=0.0 D=-0.0
+[drone_sw] param SIM_BAT_MIN_PCT=100
+[drone_sw] param COM_LOW_BAT_ACT=0
+[drone_sw] param COM_RCL_EXCEPT=4
+[drone_sw] param NAV_DLL_ACT=0
+[drone_sw] param COM_DLL_EXCEPT=4
+[drone_sw] param COM_ARM_WO_GPS=1
+[drone_sw] param COM_DISARM_PRFLT=0
+[drone_sw] param COM_DISARM_LAND=0
+[drone_sw] param MPC_TKO_RAMP_T=0
+[drone_sw] param MPC_TKO_SPEED=10
+[drone_sw] param MPC_Z_VEL_MAX_UP=10
+[drone_sw] param MPC_XY_VEL_MAX=30
+[drone_sw] param MPC_XY_CRUISE=30
+[drone_sw] param MPC_VEL_MANUAL=30
+[drone_sw] param MPC_ACC_HOR=10
+[drone_sw] param MPC_JERK_MAX=100
+[drone_sw] startup arm stagger: waiting 0.9s
+[drone_sw] arming
+[drone_sw] ERROR before ready: <_MultiThreadedRendezvous of RPC that terminated with:
+        status = StatusCode.UNAVAILABLE
+        details = "Socket closed"
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"Socket closed"}"
+>
+[drone_sw] pre-ready failure; remaining drones continue.
+--- all drones ready — starting coordinated sweep ---
+[drone_nw] waypoint 10/36 reached world=(62.5, 65.0) NED=(-20.0, 87.5) battery=66%
+[drone_ne] waypoint 10/36 reached world=(62.5, 65.0) NED=(-20.0, -87.5) battery=60%
+[drone_se] waypoint 10/36 reached world=(62.5, -22.5) NED=(67.5, -87.5) battery=56%
+^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D[drone_nw] waypoint 20/36 reached world=(-25.0, 40.0) NED=(-45.0, 0.0) battery=20%
+[drone_nw] LOW BATTERY 12% — saving position N=-45.0 E=4.4 and returning to charging pad
+[drone_nw] returning to pad NED=(0.0,0.0) from NED=(-45.0,3.9)
+[drone_ne] LOW BATTERY 12% — saving position N=-44.4 E=-92.1 and returning to charging pad
+[drone_ne] returning to pad NED=(0.0,0.0) from NED=(-44.4,-92.0)
+[drone_se] LOW BATTERY 12% — saving position N=47.8 E=-83.2 and returning to charging pad
+[drone_se] returning to pad NED=(0.0,0.0) from NED=(47.8,-83.8)
+[drone_nw] above charging pad — landing
+[drone_ne] above charging pad — landing
+[drone_se] above charging pad — landing
+[drone_nw] landed on charging pad
+[drone_nw] charging: 12% → 100%
+[drone_nw] fully charged
+[drone_nw] re-arming for next sortie
+[drone_nw] climbing to 30 m ...
+[drone_ne] landed on charging pad
+[drone_ne] charging: 12% → 100%
+[drone_ne] fully charged
+[drone_ne] re-arming for next sortie
+[drone_ne] climbing to 33 m ...
+[drone_nw] back at cruise altitude, offboard re-engaged
+[drone_nw] returning to saved waypoint (-45.0, 4.4)
+[drone_se] landed on charging pad
+[drone_se] charging: 12% → 100%

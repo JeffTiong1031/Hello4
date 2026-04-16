@@ -1,0 +1,7 @@
+opengl: line 16:  5293 Aborted                 (core dumped) gz sim -g --render-engine-gui-api-backend "$0" >> "$1" 2>> "$2"
+opengl: line 16:  6166 Aborted                 (core dumped) gz sim -g --render-engine-gui-api-backend "$0" >> "$1" 2>> "$2"
+opengl: line 16: 69914 Aborted                 (core dumped) gz sim -g --render-engine-gui-api-backend "$0" >> "$1" 2>> "$2"
+opengl: line 16: 115547 Aborted                 (core dumped) gz sim -g --render-engine-gui-api-backend "$0" >> "$1" 2>> "$2"
+opengl: line 16: 120944 Aborted                 (core dumped) gz sim -g --render-engine-gui-api-backend "$0" >> "$1" 2>> "$2"
+opengl: line 16: 127165 Aborted                 (core dumped) gz sim -g --render-engine-gui-api-backend "$0" >> "$1" 2>> "$2"
+opengl: line 16: 129440 Aborted                 (core dumped) gz sim -g --render-engine-gui-api-backend "$0" >> "$1" 2>> "$2"

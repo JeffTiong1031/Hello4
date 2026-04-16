@@ -1,0 +1,15 @@
+stats {
+  sim_time {
+    sec: 3
+    nsec: 26000000
+  }
+  real_time {
+    sec: 39
+    nsec: 652546980
+  }
+  paused: true
+  iterations: 3026
+  step_size {
+  }
+}
+

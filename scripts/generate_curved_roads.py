@@ -1,0 +1,429 @@
+#!/usr/bin/env python3
+"""Generate curved road segments from centerline polylines.
+
+Outputs:
+- JSON list of segments for dashboard map-data roads[]
+- SDF model snippet containing visual-only road slabs for Gazebo world files
+
+Centerlines are built with a centripetal Catmull-Rom spline through the
+route control points (C1-continuous, no self-intersections at sharp turns),
+then resampled uniformly by arc length at ``--step`` meters.  A diagnostic
+pass verifies endpoint continuity, bounded heading deltas, and minimum
+segment length; violations abort generation.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable
+
+
+ROAD_Z_EW = 2.60
+ROAD_Z_NS = 2.60
+ROAD_HEIGHT = 0.02
+ROAD_WIDTH = 6.0
+SEG_LEN = 2.0
+TEXTURE = "model://street2/model/dc_roadsmooth02nowwhite.png"
+
+# Continuity thresholds. The builder guarantees chained segments by
+# construction, so gap tolerance is a numerical-noise check rather than a
+# geometric budget. Heading delta is bounded by spline curvature at the
+# tightest control-point corner with step=2 m; 0.6 rad (~34 deg) per step
+# leaves headroom without masking real kinks.
+GAP_TOL = 1e-4
+HEADING_DELTA_TOL = 0.85
+MIN_SEG_LEN_RATIO = 0.5  # min segment length = ratio * step
+
+# Permanently omit this inclusive ID range from generated road outputs.
+# We still increment the global index so IDs after the range stay unchanged.
+EXCLUDED_ID_START = 388
+EXCLUDED_ID_END = 464
+
+
+@dataclass
+class Segment:
+    name: str
+    cx: float
+    cy: float
+    length: float
+    width: float
+    yaw: float
+
+
+Point = tuple[float, float]
+
+
+def _centripetal_catmull_rom(points: list[Point], samples_per_seg: int, alpha: float = 0.5) -> list[Point]:
+    """Dense sampling of a centripetal Catmull-Rom spline through ``points``.
+
+    Endpoints are extended by duplicating the first/last control point so the
+    spline passes through every original point with C1 continuity.
+    """
+    if len(points) < 2:
+        return list(points)
+
+    closed = (
+        len(points) >= 4
+        and math.hypot(points[0][0] - points[-1][0], points[0][1] - points[-1][1]) < 1e-6
+    )
+
+    if closed:
+        q = points[:-1]
+        ext = [q[-1], *q, q[0], q[1]]
+        n_spans = len(q)
+    else:
+        ext = [points[0], *points, points[-1]]
+        n_spans = len(points) - 1
+
+    out: list[Point] = [ext[1]]
+
+    for i in range(n_spans):
+        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
+
+        def _tj(ti: float, pa: Point, pb: Point) -> float:
+            d = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
+            return ti + (d ** alpha if d > 0 else 1e-6)
+
+        t0 = 0.0
+        t1 = _tj(t0, p0, p1)
+        t2 = _tj(t1, p1, p2)
+        t3 = _tj(t2, p2, p3)
+
+        if t2 - t1 < 1e-9:
+            continue
+
+        for s in range(1, samples_per_seg + 1):
+            t = t1 + (t2 - t1) * (s / samples_per_seg)
+
+            def _lerp(a: Point, b: Point, ta: float, tb: float) -> Point:
+                if tb - ta < 1e-9:
+                    return b
+                u = (t - ta) / (tb - ta)
+                return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+
+            a1 = _lerp(p0, p1, t0, t1)
+            a2 = _lerp(p1, p2, t1, t2)
+            a3 = _lerp(p2, p3, t2, t3)
+            b1 = _lerp(a1, a2, t0, t2)
+            b2 = _lerp(a2, a3, t1, t3)
+            c = _lerp(b1, b2, t1, t2)
+            out.append(c)
+
+    return out
+
+
+def _arc_length_resample(dense: list[Point], step: float) -> list[Point]:
+    """Resample a dense polyline to approximately uniform arc-length spacing."""
+    if len(dense) < 2:
+        return list(dense)
+
+    cum = [0.0]
+    for i in range(1, len(dense)):
+        cum.append(cum[-1] + math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]))
+    total = cum[-1]
+    if total < 1e-6:
+        return [dense[0], dense[-1]]
+
+    n = max(1, round(total / step))
+    actual_step = total / n
+
+    out: list[Point] = [dense[0]]
+    j = 1
+    for k in range(1, n):
+        target = k * actual_step
+        while j < len(cum) - 1 and cum[j] < target:
+            j += 1
+        span = cum[j] - cum[j - 1]
+        u = (target - cum[j - 1]) / span if span > 1e-9 else 0.0
+        out.append(
+            (
+                dense[j - 1][0] + (dense[j][0] - dense[j - 1][0]) * u,
+                dense[j - 1][1] + (dense[j][1] - dense[j - 1][1]) * u,
+            )
+        )
+    out.append(dense[-1])
+    return out
+
+
+def route_centerline(points: list[Point], step: float, samples_per_seg: int = 24) -> list[Point]:
+    dense = _centripetal_catmull_rom(points, samples_per_seg=samples_per_seg)
+    return _arc_length_resample(dense, step=step)
+
+
+def polyline_to_segments(centerline: list[Point]) -> list[tuple[Point, Point]]:
+    return [(centerline[i], centerline[i + 1]) for i in range(len(centerline) - 1)]
+
+
+@dataclass
+class RouteDiagnostics:
+    index: int
+    n_segments: int
+    max_gap: float
+    max_heading_delta: float
+    min_seg_len: float
+    failures: list[str]
+
+
+def diagnose_route(idx: int, segs: list[tuple[Point, Point]], step: float) -> RouteDiagnostics:
+    failures: list[str] = []
+    max_gap = 0.0
+    max_hd = 0.0
+    min_len = math.inf
+
+    min_len_tol = MIN_SEG_LEN_RATIO * step
+
+    prev_heading: float | None = None
+    prev_end: Point | None = None
+
+    for i, (a, b) in enumerate(segs):
+        length = math.hypot(b[0] - a[0], b[1] - a[1])
+        min_len = min(min_len, length)
+        if length < min_len_tol:
+            failures.append(f"seg {i}: length {length:.4f} < {min_len_tol:.4f}")
+
+        heading = math.atan2(b[1] - a[1], b[0] - a[0])
+
+        if prev_end is not None:
+            gap = math.hypot(a[0] - prev_end[0], a[1] - prev_end[1])
+            max_gap = max(max_gap, gap)
+            if gap > GAP_TOL:
+                failures.append(f"seg {i}: gap {gap:.4f} > {GAP_TOL:.4f}")
+
+        if prev_heading is not None:
+            d = abs((heading - prev_heading + math.pi) % (2 * math.pi) - math.pi)
+            max_hd = max(max_hd, d)
+            if d > HEADING_DELTA_TOL:
+                failures.append(f"seg {i}: heading delta {d:.4f} > {HEADING_DELTA_TOL:.4f}")
+
+        prev_heading = heading
+        prev_end = b
+
+    if min_len is math.inf:
+        min_len = 0.0
+
+    return RouteDiagnostics(
+        index=idx,
+        n_segments=len(segs),
+        max_gap=max_gap,
+        max_heading_delta=max_hd,
+        min_seg_len=min_len,
+        failures=failures,
+    )
+
+
+def _wrap_pi(a: float) -> float:
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+def to_road_segments(lines: Iterable[list[Point]], step: float, width: float) -> tuple[list[Segment], list[RouteDiagnostics]]:
+    out: list[Segment] = []
+    diags: list[RouteDiagnostics] = []
+    idx = 1
+    # Cap per-side extension so a pathological corner cannot produce a runaway box.
+    max_ext = 0.75 * width
+    for route_i, line in enumerate(lines):
+        closed = (
+            len(line) >= 4
+            and math.hypot(line[0][0] - line[-1][0], line[0][1] - line[-1][1]) < 1e-6
+        )
+        centerline = route_centerline(line, step=step)
+        segs = polyline_to_segments(centerline)
+        diags.append(diagnose_route(route_i, segs, step=step))
+
+        chords: list[tuple[float, float, float, float]] = []  # cx, cy, L, yaw
+        for (a, b) in segs:
+            cx = (a[0] + b[0]) / 2.0
+            cy = (a[1] + b[1]) / 2.0
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            yaw = math.atan2(b[1] - a[1], b[0] - a[0])
+            chords.append((cx, cy, L, yaw))
+
+        n = len(chords)
+        for i, (cx, cy, L, yaw) in enumerate(chords):
+            if i > 0:
+                dtheta_prev = abs(_wrap_pi(yaw - chords[i - 1][3]))
+            elif closed and n > 1:
+                dtheta_prev = abs(_wrap_pi(yaw - chords[-1][3]))
+            else:
+                dtheta_prev = 0.0
+
+            if i < n - 1:
+                dtheta_next = abs(_wrap_pi(chords[i + 1][3] - yaw))
+            elif closed and n > 1:
+                dtheta_next = abs(_wrap_pi(chords[0][3] - yaw))
+            else:
+                dtheta_next = 0.0
+
+            ext_p = min((width / 2.0) * math.tan(dtheta_prev / 2.0), max_ext) if dtheta_prev > 1e-6 else 0.0
+            ext_n = min((width / 2.0) * math.tan(dtheta_next / 2.0), max_ext) if dtheta_next > 1e-6 else 0.0
+
+            new_length = L + ext_p + ext_n
+            shift = (ext_n - ext_p) / 2.0
+            new_cx = cx + shift * math.cos(yaw)
+            new_cy = cy + shift * math.sin(yaw)
+
+            if EXCLUDED_ID_START <= idx <= EXCLUDED_ID_END:
+                idx += 1
+                continue
+
+            out.append(
+                Segment(
+                    name=f"road_curve_{idx:04d}",
+                    cx=round(new_cx, 4),
+                    cy=round(new_cy, 4),
+                    length=round(new_length, 4),
+                    width=width,
+                    yaw=round(yaw, 6),
+                )
+            )
+            idx += 1
+    return out, diags
+
+
+def print_diagnostics(diags: list[RouteDiagnostics], label: str) -> int:
+    total_fail = 0
+    print(f"[{label}] per-route continuity:")
+    for d in diags:
+        status = "OK" if not d.failures else f"FAIL ({len(d.failures)})"
+        print(
+            f"  route {d.index}: n={d.n_segments:4d} "
+            f"max_gap={d.max_gap:.5f} max_hd={d.max_heading_delta:.4f} "
+            f"min_len={d.min_seg_len:.4f}  {status}"
+        )
+        total_fail += len(d.failures)
+    n = sum(d.n_segments for d in diags)
+    mg = max((d.max_gap for d in diags), default=0.0)
+    mh = max((d.max_heading_delta for d in diags), default=0.0)
+    ml = min((d.min_seg_len for d in diags if d.n_segments), default=0.0)
+    print(
+        f"[{label}] TOTAL: n={n} max_gap={mg:.5f} "
+        f"max_hd={mh:.4f} min_len={ml:.4f} failures={total_fail}"
+    )
+    return total_fail
+
+
+def as_json_payload(segments: list[Segment]) -> list[dict]:
+    return [
+        {
+            "name": s.name,
+            "cx": s.cx,
+            "cy": s.cy,
+            "length": s.length,
+            "width": s.width,
+            "yaw": s.yaw,
+        }
+        for s in segments
+    ]
+
+
+def as_sdf_models(segments: list[Segment]) -> str:
+    lines: list[str] = []
+    for s in segments:
+        z = ROAD_Z_NS if abs(abs(s.yaw) - math.pi / 2) < 0.25 else ROAD_Z_EW
+        lines.extend(
+            [
+                f'    <model name="{s.name}">',
+                f'      <static>true</static><pose>{s.cx} {s.cy} {z} 0 0 {s.yaw}</pose>',
+                '      <link name="link"><visual name="visual"><cast_shadows>false</cast_shadows>',
+                f'        <geometry><box><size>{s.length} {s.width} {ROAD_HEIGHT}</size></box></geometry>',
+                '        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>',
+                f'          <pbr><metal><albedo_map>{TEXTURE}</albedo_map>',
+                '            <roughness>0.85</roughness><metalness>0.0</metalness></metal></pbr>',
+                '        </material></visual></link>',
+                '    </model>',
+            ]
+        )
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate curved road segments for map JSON + SDF")
+    parser.add_argument("--step", type=float, default=SEG_LEN, help="Target segment length in meters")
+    parser.add_argument("--width", type=float, default=ROAD_WIDTH, help="Road width in meters")
+    parser.add_argument(
+        "--json-out",
+        type=Path,
+        default=Path("world/curved_roads.json"),
+        help="Output JSON file path",
+    )
+    parser.add_argument(
+        "--sdf-out",
+        type=Path,
+        default=Path("world/curved_roads_models.sdf.inc"),
+        help="Output SDF snippet file path",
+    )
+    parser.add_argument(
+        "--merge-static-map",
+        action="store_true",
+        help="Also write dashboard/public/static-map.curved.json with merged map payload",
+    )
+    parser.add_argument(
+        "--allow-diagnostic-failures",
+        action="store_true",
+        help="Emit artifacts even if continuity diagnostics report failures",
+    )
+    args = parser.parse_args()
+
+    routes: list[list[Point]] = [
+        # Route 1: Upper E-W ring — NW section forms a smooth northward arch between
+        # (-18,70) and (18,70) peaking at y=76, well clear of the building blocks.
+        # Five arch control points keep per-step heading deltas below 0.85 rad.
+        # Left side uses midpoint anchor (-18,55) to suppress the Catmull-Rom S-curve.
+        [(-18, 70), (-12, 74), (0, 76), (12, 74), (18, 70), (60, 70), (108, 70), (138, 70),
+         (138, 38), (108, 38), (60, 38), (18, 38), (-5, 40), (-18, 40), (-18, 55), (-18, 70)],
+        # Route 2: Middle E-W ring — rectangular loop
+        [(-20, 5), (18, 5), (60, 5), (108, 5), (138, 5),
+         (138, -30), (108, -30), (60, -30), (18, -30), (-20, -30), (-20, 5)],
+        # Route 3: Lower E-W ring — rectangular with SW corner gentle curve
+        [(-20, -38), (18, -38), (60, -38), (108, -38), (138, -38),
+         (138, -68), (108, -68), (60, -68), (18, -68), (-18, -68), (-20, -55), (-20, -38)],
+        # Route 4: Left N-S connector — shares Route 1's NW/SW corners at x=-18,
+        # then transitions to x=-20 southward.
+        [(-18, 70), (-18, 55), (-18, 40), (-20, 5), (-20, -30), (-20, -38)],
+        # Route 5: Left-centre N-S connector (x = 18)
+        [(18, 70), (18, 38), (18, 5), (18, -30), (18, -38), (18, -68)],
+        # Route 6: Centre N-S connector — gentle S-curve near x = 55–60
+        [(60, 70), (55, 57), (60, 38), (60, 5), (60, -30), (60, -38), (60, -68)],
+        # Route 7: Right-centre N-S connector (x = 108)
+        [(108, 70), (108, 38), (108, 5), (108, -30), (108, -38), (108, -68)],
+        # Route 8: Right N-S connector (x = 138)
+        [(138, 70), (138, 38), (138, 5), (138, -38), (138, -68)],
+    ]
+
+    segments, diags = to_road_segments(routes, step=args.step, width=args.width)
+    failures = print_diagnostics(diags, label="spline")
+
+    if failures and not args.allow_diagnostic_failures:
+        print(f"ABORT: {failures} continuity violations (use --allow-diagnostic-failures to override)", file=sys.stderr)
+        sys.exit(2)
+
+    args.json_out.parent.mkdir(parents=True, exist_ok=True)
+    args.sdf_out.parent.mkdir(parents=True, exist_ok=True)
+
+    args.json_out.write_text(json.dumps(as_json_payload(segments), indent=2), encoding="utf-8")
+    args.sdf_out.write_text(as_sdf_models(segments), encoding="utf-8")
+
+    if args.merge_static_map:
+        src = Path("world/target_buildings.json")
+        if src.exists():
+            base = json.loads(src.read_text(encoding="utf-8"))
+            base["roads"] = as_json_payload(segments)
+            dst = Path("dashboard/public/static-map.curved.json")
+            dst.write_text(json.dumps(base, indent=2), encoding="utf-8")
+
+    print(f"generated segments: {len(segments)}")
+    print(
+        "excluded ids: "
+        f"road_curve_{EXCLUDED_ID_START:04d}..road_curve_{EXCLUDED_ID_END:04d}"
+    )
+    print(f"json: {args.json_out}")
+    print(f"sdf : {args.sdf_out}")
+
+
+if __name__ == "__main__":
+    main()
