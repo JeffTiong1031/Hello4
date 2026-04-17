@@ -41,9 +41,47 @@ DRONES: List[Dict] = [
     {"name": "drone_sw", "udp": 14543, "server": 50054, "spawn": (-25.0, -90.0, 2.49, 0.0)},
 ]
 
-STREAM_HZ = 20.0
+# ── Load-shaping knobs (env-configurable) ─────────────────────────────────
+# During long concurrent missions, mavsdk_server can overload its callback
+# queue if every drone streams position/attitude/in_air/battery at PX4's
+# default high rate while the backend also broadcasts at 20 Hz and writes
+# JSONL per frame. Lower defaults keep the 2D dashboard usable and prevent
+# the "User callback queue too slow" warnings that precede mavsdk_server
+# crashes (exit status 134) and the GUI lag regression.
+#
+# All of these are safe to raise if you have spare capacity.
+def _env_float(name: str, default: float, lo: float, hi: float) -> float:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    try:
+        v = float(raw)
+    except ValueError:
+        return default
+    return max(lo, min(hi, v))
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in ("1", "true", "yes", "on")
+
+
+STREAM_HZ = _env_float("DASHBOARD_STREAM_HZ", 8.0, 1.0, 30.0)
 STREAM_PERIOD = 1.0 / STREAM_HZ
-STALE_AFTER_S = 0.75  # mark MAVSDK stale after this long without a fresh sample
+STALE_AFTER_S = _env_float("DASHBOARD_STALE_AFTER_S", 1.5, 0.2, 10.0)
+
+# Per-stream MAVSDK rates. Keep position + attitude at display-useful rates
+# but down-sample in_air / battery which only need to move the UI occasionally.
+TELEMETRY_POSITION_HZ = _env_float("DASHBOARD_TELEMETRY_POSITION_HZ", 5.0, 1.0, 30.0)
+TELEMETRY_ATTITUDE_HZ = _env_float("DASHBOARD_TELEMETRY_ATTITUDE_HZ", 5.0, 1.0, 30.0)
+TELEMETRY_IN_AIR_HZ = _env_float("DASHBOARD_TELEMETRY_IN_AIR_HZ", 1.0, 0.2, 10.0)
+TELEMETRY_BATTERY_HZ = _env_float("DASHBOARD_TELEMETRY_BATTERY_HZ", 1.0, 0.2, 10.0)
+
+# JSONL logging is useful for replay but dominates I/O on long runs. Disable
+# via DASHBOARD_TELEMETRY_JSONL=0 during stress/soak tests.
+TELEMETRY_JSONL_ENABLED = _env_bool("DASHBOARD_TELEMETRY_JSONL", True)
 
 # ── Dashboard-only virtual battery model ────────────────────────────────────
 # PURPOSE: Provides a visible battery/charging animation in the UI even when
@@ -223,6 +261,12 @@ class MavsdkSubscriber:
         # never kills the process on garbage collection or reconnect.
         self.system = System(mavsdk_server_address="localhost", port=server_port)
         await self.system.connect()
+
+        # Explicitly down-sample each telemetry stream from PX4's default.
+        # Each set_rate call is best-effort — PX4 may reject a rate it
+        # doesn't like (very rare) but we continue either way.
+        await self._apply_telemetry_rates()
+
         tasks = [
             asyncio.create_task(self._watch_connection()),
             asyncio.create_task(self._stream_position_velocity()),
@@ -239,6 +283,28 @@ class MavsdkSubscriber:
                 t.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
             self._tasks = []
+
+    async def _apply_telemetry_rates(self) -> None:
+        """Best-effort: tell PX4 to throttle each stream we consume.
+        A rejected rate is logged at debug level and ignored — it only
+        means the drone will stream faster than we need (harmless but
+        noisier)."""
+        name = self.cfg["name"]
+        attempts = [
+            ("position_velocity_ned", TELEMETRY_POSITION_HZ,
+             self.system.telemetry.set_rate_position_velocity_ned),
+            ("attitude_euler", TELEMETRY_ATTITUDE_HZ,
+             self.system.telemetry.set_rate_attitude_euler),
+            ("in_air", TELEMETRY_IN_AIR_HZ,
+             self.system.telemetry.set_rate_in_air),
+            ("battery", TELEMETRY_BATTERY_HZ,
+             self.system.telemetry.set_rate_battery),
+        ]
+        for label, hz, setter in attempts:
+            try:
+                await setter(hz)
+            except Exception as e:
+                print(f"[mavsdk:{name}] set_rate_{label}({hz}) ignored: {e}")
 
     async def _watch_connection(self) -> None:
         name = self.cfg["name"]
@@ -404,7 +470,17 @@ class GazeboFallback:
 
 
 class TelemetryLogger:
-    def __init__(self, log_dir: Path):
+    """JSONL frame logger. No-op when `enabled=False` so long stress runs
+    don't pay the per-frame serialize + line-buffered fsync cost."""
+
+    def __init__(self, log_dir: Path, enabled: bool = True):
+        self.enabled = enabled
+        self.path: Optional[Path] = None
+        self._fh = None
+        if not enabled:
+            print("[logger] JSONL telemetry logging DISABLED "
+                  "(DASHBOARD_TELEMETRY_JSONL=0)")
+            return
         log_dir.mkdir(parents=True, exist_ok=True)
         ts = time.strftime("%Y%m%d_%H%M%S")
         self.path = log_dir / f"telemetry_{ts}.jsonl"
@@ -412,9 +488,13 @@ class TelemetryLogger:
         print(f"[logger] writing telemetry to {self.path}")
 
     def write(self, frame: Dict) -> None:
+        if self._fh is None:
+            return
         self._fh.write(json.dumps(frame, separators=(",", ":")) + "\n")
 
     def close(self) -> None:
+        if self._fh is None:
+            return
         try:
             self._fh.close()
         except Exception:
@@ -451,12 +531,21 @@ class DashboardService:
     def __init__(self, log_dir: Path, world_name: str):
         self.registry = FleetRegistry()
         self.hub = WebSocketHub()
-        self.logger = TelemetryLogger(log_dir)
+        self.logger = TelemetryLogger(log_dir, enabled=TELEMETRY_JSONL_ENABLED)
         self.mav_subs: List[MavsdkSubscriber] = []
         self.gazebo = GazeboFallback(self.registry, world_name)
         self._stream_task: Optional[asyncio.Task] = None
 
     async def start(self) -> None:
+        print(
+            f"[dashboard] stream_hz={STREAM_HZ:.1f} "
+            f"stale_after_s={STALE_AFTER_S:.2f} "
+            f"pos_hz={TELEMETRY_POSITION_HZ:.1f} "
+            f"att_hz={TELEMETRY_ATTITUDE_HZ:.1f} "
+            f"in_air_hz={TELEMETRY_IN_AIR_HZ:.1f} "
+            f"bat_hz={TELEMETRY_BATTERY_HZ:.1f} "
+            f"jsonl={'on' if TELEMETRY_JSONL_ENABLED else 'off'}"
+        )
         for cfg in DRONES:
             sub = MavsdkSubscriber(cfg, self.registry)
             self.mav_subs.append(sub)
@@ -473,10 +562,11 @@ class DashboardService:
                 "drones": self.registry.snapshot(),
             }
             payload = json.dumps(frame, separators=(",", ":"))
-            try:
-                self.logger.write(frame)
-            except Exception as e:
-                print(f"[logger] write failed: {e}")
+            if self.logger.enabled:
+                try:
+                    self.logger.write(frame)
+                except Exception as e:
+                    print(f"[logger] write failed: {e}")
             await self.hub.broadcast(payload)
 
             next_tick += STREAM_PERIOD

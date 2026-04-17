@@ -102,6 +102,23 @@ mission speed (--speed): 20.00 m/s   step: 10.00 m
 > by default. To explicitly allow standalone servers (non-dashboard runs), use:
 >
 > `python scripts/lawnmower_search.py --allow-standalone-fallback ...`
+>
+> **MAVSDK server contention guard:** if the script detects that both the
+> dashboard gRPC ports (50051-50054) **and** the standalone fallback ports
+> (50061-50064) are bound at mission start, it refuses to run. Running two
+> `mavsdk_server` instances that share the same PX4 MAVLink UDP endpoint
+> caused the drone_sw "Socket closed / UNAVAILABLE" arm loop seen in prior
+> runs. Kill stale standalone servers with `pkill -f mavsdk_server` and
+> retry. While the dashboard is active, standalone fallback is disabled
+> for individual drones even if their gRPC port is mid-restart — the
+> script extends its port-probe budget instead.
+>
+> **Deterministic pre-ready behaviour:** if any selected drone fails
+> before the takeoff barrier (connection error, arm failure, etc.), the
+> whole mission is aborted. Drones already airborne return to their hub
+> and land safely. No drone silently continues while another is stuck.
+> Per-drone pre-ready failure reasons are logged in the mission summary
+> with their stage (`connect`, `wait_connected`, `arm_takeoff`, …).
 
 If the script appears stuck and drones do not move, fully restart all processes
 before retrying:
@@ -146,6 +163,92 @@ python scripts/arm_takeoff_20m.py --altitude 30 --drones drone_nw drone_ne drone
 | `--xy-vel-max` | profile | `MPC_XY_VEL_MAX` horizontal velocity ceiling in m/s. |
 | `--xy-cruise` | profile | `MPC_XY_CRUISE` cruise speed in m/s (overrides `--speed` when set). |
 | `--xy-acc-hor` | profile | `MPC_ACC_HOR` horizontal acceleration in m/s². |
+| `--recharge-threshold` | `20` | Dashboard battery % at or below which an eligible drone RTLs to recharge. |
+| `--recharge-full-threshold` | `100` | Battery % required before the drone re-arms and resumes its saved waypoint. |
+| `--recharge-drones` | `drone_nw drone_ne drone_se` | Drones eligible for auto-recharge (drone_sw is excluded by default). |
+| `--disable-auto-recharge` | off | Disable the auto-recharge cycle entirely; revert to pre-recharge behaviour. |
+| `--dashboard-ws-url` | `ws://127.0.0.1:8765/ws/telemetry` | Telemetry WebSocket URL used as the battery source. |
+
+## MAVSDK stability — operator notes
+
+**Reconnect is recovery, not zero-gap control.** The scripts auto-reconnect on
+transient gRPC errors (`Socket closed` / `UNAVAILABLE`), but any reconnect
+means a brief window where setpoints are not being delivered. Treat reconnects
+as *incident indicators*, not normal operation — a run with repeated
+reconnects should be investigated (see `logs/mavsdk_server_*.out`), not
+dismissed as self-healing.
+
+**Recommended stable run:**
+
+```bash
+python scripts/designated_route.py --skip-lawnmower
+```
+
+**Pre-arm MAVSDK stability gate.** Before any drone arms, `designated_route.py`
+now waits for every selected drone's dashboard gRPC port (50051-50054) to
+stay continuously reachable for `--require-stable-mavsdk-s` seconds
+(default 10). If a port flaps during that window the timer resets; if
+stability is not achieved within the overall budget the run fails fast
+with an actionable message instead of limping into arm-time gRPC loops.
+Disable with `--require-stable-mavsdk-s 0` (not recommended).
+
+**Restart backoff + circuit breaker in `start_dashboard.sh`.** Each per-drone
+`mavsdk_server` wrapper now restarts with bounded exponential backoff
+(1s → 30s cap) instead of a fixed 1s loop, and trips a short cooldown
+(30s default) if it racks up 5 restarts inside a 60s window. A server
+that stays up for ≥60s resets its backoff and circuit-breaker counter,
+so a one-off crash after hours of good flight still recovers quickly.
+Tunables: `MAVSDK_BACKOFF_INITIAL_S`, `MAVSDK_BACKOFF_MAX_S`,
+`MAVSDK_STABLE_RESET_S`, `MAVSDK_CB_WINDOW_S`, `MAVSDK_CB_MAX_RESTARTS`,
+`MAVSDK_CB_COOLDOWN_S`.
+
+## Auto-recharge
+
+`lawnmower_search.py` and `designated_route.py` both subscribe to the
+dashboard telemetry WebSocket. When an eligible drone's displayed battery
+drops to `--recharge-threshold` (default 20 %), the script:
+
+1. Saves the current waypoint index and NED position.
+2. Stops offboard and issues PX4 RTL; PX4 lands on the charging hub.
+3. Polls the dashboard WS until battery ≥ `--recharge-full-threshold`.
+4. Re-arms and takes off to the drone's cruise altitude.
+5. Flies back to the saved NED position.
+6. Resumes the mission from the saved waypoint. Multiple cycles per drone
+   are supported.
+
+`drone_sw` is **not** eligible by default — it flies its sector/route to
+completion regardless of battery. To include it, pass
+`--recharge-drones drone_nw drone_ne drone_se drone_sw`. To disable the
+feature entirely, pass `--disable-auto-recharge`.
+
+If auto-recharge is enabled and the dashboard WebSocket is unreachable
+within 10 s of mission start, the script fails fast with a clear error
+*before arming any drone*.
+
+Sample commands:
+
+```bash
+# Lawnmower with default auto-recharge (drone_sw excluded)
+python scripts/lawnmower_search.py --step 10 --speed 20
+
+# Lawnmower with an aggressive trigger (fast functional test)
+python scripts/lawnmower_search.py --recharge-threshold 95 --recharge-full-threshold 96
+
+# Designated route, full mode (lawnmower first) with recharge forwarded
+# to the lawnmower subprocess automatically.
+python scripts/designated_route.py --recharge-threshold 95 --recharge-full-threshold 96
+
+# Designated route only (skip lawnmower) with auto-recharge
+python scripts/designated_route.py --skip-lawnmower \
+    --recharge-threshold 95 --recharge-full-threshold 96
+
+# Include drone_sw as well
+python scripts/lawnmower_search.py \
+    --recharge-drones drone_nw drone_ne drone_se drone_sw
+
+# Explicitly disable the cycle
+python scripts/lawnmower_search.py --disable-auto-recharge
+```
 
 ## Mission Speed Tuning
 
@@ -218,14 +321,58 @@ validated with an explicit assertion before the mission begins. Any out-of-bound
 waypoint aborts the mission before any drone arms.
 
 **Mission completion**: each drone sweeps its full sector in an S-shape, then
-returns to its charging hub and lands autonomously. There is no mid-mission
-battery-triggered RTL.
+returns to its charging hub and lands autonomously. An eligible drone
+(default: drone_nw, drone_ne, drone_se) will perform one or more mid-mission
+RTL/charge/resume cycles if its dashboard battery drops to
+`--recharge-threshold`. drone_sw is excluded by default and runs to
+completion. See **Auto-recharge** above.
 
-**Battery display**: the dashboard shows a virtual battery that drains while
-airborne (0.1 %/s) and charges while landed near the hub (3.0 %/s). This is
-a visual indicator only — it does not affect MAVSDK flight commands, PX4
-physics, or any mission decision. Drones complete their sector regardless of
-the displayed battery level.
+**Battery display and mission control**: the dashboard shows a virtual
+battery that drains while airborne (0.1 %/s) and charges near the hub
+(3.0 %/s). This battery still does not affect MAVSDK or Gazebo physics,
+but both mission scripts now act on it when auto-recharge is enabled —
+reading it over the `/ws/telemetry` WebSocket and triggering an RTL /
+charge / resume cycle per the `--recharge-*` flags. Pass
+`--disable-auto-recharge` for the pre-recharge behaviour (battery is
+display-only, drones always complete their full mission).
+
+## GUI stability / long-run tuning
+
+The dashboard backend and mission scripts share a small set of load-shaping
+environment variables. Defaults are tuned to keep the Gazebo GUI responsive
+for the full baseline run (`python lawnmower_search.py --step 10 --speed 20`)
+on WSL+PX4 SITL by cutting MAVSDK callback pressure.
+
+| Env var | Default | Where | What it does |
+|---------|---------|-------|--------------|
+| `DASHBOARD_STREAM_HZ` | `8` | `dashboard_backend.py` | WebSocket broadcast rate (was 20). Lower = less JSON + WS pressure. |
+| `DASHBOARD_STALE_AFTER_S` | `1.5` | `dashboard_backend.py` | Seconds before a MAVSDK sample is marked stale in UI source-picker. |
+| `DASHBOARD_TELEMETRY_POSITION_HZ` | `5` | `dashboard_backend.py` | MAVSDK `position_velocity_ned` stream rate. |
+| `DASHBOARD_TELEMETRY_ATTITUDE_HZ` | `5` | `dashboard_backend.py` | MAVSDK `attitude_euler` stream rate. |
+| `DASHBOARD_TELEMETRY_IN_AIR_HZ` | `1` | `dashboard_backend.py` | MAVSDK `in_air` stream rate. |
+| `DASHBOARD_TELEMETRY_BATTERY_HZ` | `1` | `dashboard_backend.py` | MAVSDK `battery` stream rate. |
+| `DASHBOARD_TELEMETRY_JSONL` | `1` | `dashboard_backend.py` | Set to `0` to disable per-frame JSONL logging during long stress/soak runs. |
+| `MISSION_OFFBOARD_KEEPALIVE_HZ` | `2` | `lawnmower_search.py`, `designated_route.py` | Offboard setpoint resend rate (was 5). PX4's offboard timeout is ~500 ms, so 2 Hz stays safe while cutting 60% of the keepalive gRPC load. |
+
+Raise `DASHBOARD_STREAM_HZ` / telemetry rates if you have headroom and want
+smoother UI motion. The dashboard prints the active values once on startup:
+
+```
+[dashboard] stream_hz=8.0 stale_after_s=1.50 pos_hz=5.0 att_hz=5.0 in_air_hz=1.0 bat_hz=1.0 jsonl=on
+```
+
+Both mission scripts log their effective keepalive rate too:
+
+```
+offboard keepalive: 2.00 Hz (env MISSION_OFFBOARD_KEEPALIVE_HZ)
+```
+
+Why these defaults: on WSL, 4 drones × 4 MAVSDK streams at PX4's default
+high rates plus a 20 Hz broadcast loop previously saturated mavsdk_server's
+callback queue during long missions (visible in
+`logs/mavsdk_server_*.out` as `User callback queue too slow`). Saturation
+led to `mavsdk_server` exiting with status 134 and a restart loop, which
+the Gazebo GUI felt as the extended lag / not-responding regression.
 
 ## Notes
 

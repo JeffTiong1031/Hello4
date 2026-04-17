@@ -47,34 +47,101 @@ mkdir -p "$LOG_DIR"
 MAVSDK_SERVER_PIDS=()
 DRONE_NAMES=(drone_nw drone_ne drone_se drone_sw)
 
-# Wrap each mavsdk_server in a restart loop so a PX4 heartbeat timeout
-# (which causes the server to exit) doesn't leave the gRPC port dark.
-# The loop sleeps 1 s between restarts so it doesn't spin-burn if PX4 is
-# not yet running. The outer while-true exits cleanly when the wrapper
-# process is killed by the trap at the top of this script.
+# Wrap each mavsdk_server in a restart loop with bounded exponential
+# backoff and a short-window circuit breaker, so a thrashing server
+# (status 134, callback-queue overload, etc.) does not spin-burn and
+# starve the rest of the host while PX4 is also under load. A long
+# stable uptime resets the backoff so a one-off crash after hours of
+# good run still restarts quickly. The outer while-true exits cleanly
+# when the wrapper process is killed by the trap at the top of the
+# script.
+#
+# Tunables via env:
+#   MAVSDK_BACKOFF_INITIAL_S   (default 1)    first sleep after an exit
+#   MAVSDK_BACKOFF_MAX_S       (default 30)   cap on exponential sleep
+#   MAVSDK_STABLE_RESET_S      (default 60)   uptime >= this resets backoff
+#   MAVSDK_CB_WINDOW_S         (default 60)   circuit-breaker sliding window
+#   MAVSDK_CB_MAX_RESTARTS     (default 5)    restarts in window to trip
+#   MAVSDK_CB_COOLDOWN_S       (default 30)   cooldown when tripped
 _start_mavsdk_server_loop() {
-  # Disable errexit inside this background wrapper. The whole point of the
-  # loop is to restart mavsdk_server after any exit — if `set -e` (inherited
-  # from the parent script's `set -euo pipefail`) sees a non-zero exit from
-  # mavsdk_server, it will terminate this function and the wrapper dies
-  # permanently, leaving that drone's gRPC/UDP ports dark until the whole
-  # dashboard is restarted. That is exactly what we must NOT allow.
-  set +e
+  # Disable errexit + nounset inside this background wrapper. The whole
+  # point of the loop is to restart mavsdk_server after any exit — if
+  # `set -e` (inherited from the parent script's `set -euo pipefail`)
+  # sees a non-zero exit from mavsdk_server, it will terminate this
+  # function and the wrapper dies permanently, leaving that drone's
+  # gRPC/UDP ports dark until the whole dashboard is restarted. That is
+  # exactly what we must NOT allow.
+  set +eu
   local idx="$1"
   local grpc_port="$2"
   local udp_port="$3"
   local name="$4"
   local out="$5"
   local err="$6"
+
+  local backoff_initial="${MAVSDK_BACKOFF_INITIAL_S:-1}"
+  local backoff_max="${MAVSDK_BACKOFF_MAX_S:-30}"
+  local stable_reset_s="${MAVSDK_STABLE_RESET_S:-60}"
+  local cb_window_s="${MAVSDK_CB_WINDOW_S:-60}"
+  local cb_max_restarts="${MAVSDK_CB_MAX_RESTARTS:-5}"
+  local cb_cooldown_s="${MAVSDK_CB_COOLDOWN_S:-30}"
+
   local attempt=0
+  local backoff="$backoff_initial"
+  local window_start
+  window_start=$(date +%s)
+  local restarts_in_window=0
+
   while true; do
     attempt=$((attempt + 1))
-    echo "[mavsdk:${name}] starting (attempt ${attempt}) gRPC :${grpc_port} UDP :${udp_port}" >> "$out"
+    local start_ts
+    start_ts=$(date +%s)
+    echo "[mavsdk:${name}] starting (attempt ${attempt}, next_backoff=${backoff}s) gRPC :${grpc_port} UDP :${udp_port}" >> "$out"
     "$MAVSDK_SERVER_BIN" -p "$grpc_port" "udp://:${udp_port}" \
       >>"$out" 2>>"$err"
     local rc=$?
-    echo "[mavsdk:${name}] exited with status ${rc} — restarting in 1s" >> "$out"
-    sleep 1
+    local end_ts
+    end_ts=$(date +%s)
+    local uptime=$((end_ts - start_ts))
+
+    # Reset backoff after a stable run — a single crash after hours of
+    # good flight should not inherit the backoff from earlier thrashing.
+    if [[ "$uptime" -ge "$stable_reset_s" ]]; then
+      echo "[mavsdk:${name}] stable uptime=${uptime}s — resetting backoff and circuit-breaker window" >> "$out"
+      backoff="$backoff_initial"
+      window_start="$end_ts"
+      restarts_in_window=0
+    fi
+
+    # Sliding window counter for the circuit breaker.
+    local window_elapsed=$((end_ts - window_start))
+    if [[ "$window_elapsed" -ge "$cb_window_s" ]]; then
+      window_start="$end_ts"
+      restarts_in_window=0
+      window_elapsed=0
+    fi
+    restarts_in_window=$((restarts_in_window + 1))
+
+    # Circuit breaker: too many restarts in the window → cool down to
+    # avoid thrash (which otherwise amplifies callback-queue pressure on
+    # the surviving servers).
+    if [[ "$restarts_in_window" -ge "$cb_max_restarts" ]]; then
+      echo "[mavsdk:${name}] circuit-breaker OPEN: ${restarts_in_window} restarts within ${window_elapsed}s — cooling down ${cb_cooldown_s}s before retry" >> "$out"
+      sleep "$cb_cooldown_s"
+      backoff="$backoff_initial"
+      window_start=$(date +%s)
+      restarts_in_window=0
+      continue
+    fi
+
+    echo "[mavsdk:${name}] exited with status ${rc} after ${uptime}s — restarting in ${backoff}s (restarts_in_window=${restarts_in_window}/${cb_max_restarts})" >> "$out"
+    sleep "$backoff"
+
+    # Exponential backoff with cap.
+    backoff=$((backoff * 2))
+    if [[ "$backoff" -gt "$backoff_max" ]]; then
+      backoff="$backoff_max"
+    fi
   done
 }
 

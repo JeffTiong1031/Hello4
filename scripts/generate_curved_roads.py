@@ -28,7 +28,7 @@ ROAD_Z_NS = 2.60
 ROAD_HEIGHT = 0.02
 ROAD_WIDTH = 6.0
 SEG_LEN = 2.0
-TEXTURE = "model://street2/model/dc_roadsmooth02nowwhite.png"
+TEXTURE = "model://street_new/model/Asphalt_New.jpg"
 
 # Continuity thresholds. The builder guarantees chained segments by
 # construction, so gap tolerance is a numerical-noise check rather than a
@@ -38,6 +38,11 @@ TEXTURE = "model://street2/model/dc_roadsmooth02nowwhite.png"
 GAP_TOL = 1e-4
 HEADING_DELTA_TOL = 0.85
 MIN_SEG_LEN_RATIO = 0.5  # min segment length = ratio * step
+
+# Straight-run fusion: consecutive chords whose heading differs by at most
+# this value (radians) are collapsed into a single long tile. Keeps curved
+# sections sampled while crushing tile count on straight stretches.
+STRAIGHT_MERGE_TOL = 0.02
 
 # Permanently omit this inclusive ID range from generated road outputs.
 # We still increment the global index so IDs after the range stay unchanged.
@@ -220,10 +225,48 @@ def _wrap_pi(a: float) -> float:
     return (a + math.pi) % (2 * math.pi) - math.pi
 
 
+def _merge_straight_runs(
+    chords: list[tuple[float, float, float, float]],
+    tol: float,
+) -> list[tuple[float, float, float, float]]:
+    """Fuse consecutive chords whose heading deltas stay within ``tol``.
+
+    Each merged chord spans from the first chord's start to the last
+    chord's end; the resulting yaw is recomputed from that spanning vector
+    so floating-point drift in the original chord list does not accumulate.
+    """
+    if not chords:
+        return []
+
+    endpoints: list[tuple[Point, Point, float]] = []
+    for (cx, cy, L, yaw) in chords:
+        hx = 0.5 * L * math.cos(yaw)
+        hy = 0.5 * L * math.sin(yaw)
+        endpoints.append(((cx - hx, cy - hy), (cx + hx, cy + hy), yaw))
+
+    merged: list[tuple[float, float, float, float]] = []
+    n = len(endpoints)
+    i = 0
+    while i < n:
+        start, end, yaw_ref = endpoints[i]
+        j = i
+        while j + 1 < n and abs(_wrap_pi(endpoints[j + 1][2] - yaw_ref)) <= tol:
+            end = endpoints[j + 1][1]
+            j += 1
+        L = math.hypot(end[0] - start[0], end[1] - start[1])
+        yaw = math.atan2(end[1] - start[1], end[0] - start[0]) if L > 1e-9 else yaw_ref
+        cx = 0.5 * (start[0] + end[0])
+        cy = 0.5 * (start[1] + end[1])
+        merged.append((cx, cy, L, yaw))
+        i = j + 1
+
+    return merged
+
+
 def to_road_segments(lines: Iterable[list[Point]], step: float, width: float) -> tuple[list[Segment], list[RouteDiagnostics]]:
     out: list[Segment] = []
     diags: list[RouteDiagnostics] = []
-    idx = 1
+    pre_idx = 1  # original-chord ID counter, used only for exclusion range
     # Cap per-side extension so a pathological corner cannot produce a runaway box.
     max_ext = 0.75 * width
     for route_i, line in enumerate(lines):
@@ -235,27 +278,44 @@ def to_road_segments(lines: Iterable[list[Point]], step: float, width: float) ->
         segs = polyline_to_segments(centerline)
         diags.append(diagnose_route(route_i, segs, step=step))
 
-        chords: list[tuple[float, float, float, float]] = []  # cx, cy, L, yaw
+        # Split this route into survivor "runs" broken by the exclusion range
+        # so merging cannot bridge an excluded gap.
+        runs: list[list[tuple[float, float, float, float]]] = [[]]
         for (a, b) in segs:
             cx = (a[0] + b[0]) / 2.0
             cy = (a[1] + b[1]) / 2.0
             L = math.hypot(b[0] - a[0], b[1] - a[1])
             yaw = math.atan2(b[1] - a[1], b[0] - a[0])
-            chords.append((cx, cy, L, yaw))
+            if EXCLUDED_ID_START <= pre_idx <= EXCLUDED_ID_END:
+                if runs[-1]:
+                    runs.append([])
+            else:
+                runs[-1].append((cx, cy, L, yaw))
+            pre_idx += 1
 
-        n = len(chords)
-        for i, (cx, cy, L, yaw) in enumerate(chords):
+        route_chords: list[tuple[float, float, float, float]] = []
+        split_by_exclusion = len([r for r in runs if r]) > 1
+        for run in runs:
+            if run:
+                route_chords.extend(_merge_straight_runs(run, STRAIGHT_MERGE_TOL))
+
+        # If the exclusion range has fragmented a closed route we can no
+        # longer rely on first/last chord neighbor wraparound at extensions.
+        effective_closed = closed and not split_by_exclusion
+
+        n = len(route_chords)
+        for i, (cx, cy, L, yaw) in enumerate(route_chords):
             if i > 0:
-                dtheta_prev = abs(_wrap_pi(yaw - chords[i - 1][3]))
-            elif closed and n > 1:
-                dtheta_prev = abs(_wrap_pi(yaw - chords[-1][3]))
+                dtheta_prev = abs(_wrap_pi(yaw - route_chords[i - 1][3]))
+            elif effective_closed and n > 1:
+                dtheta_prev = abs(_wrap_pi(yaw - route_chords[-1][3]))
             else:
                 dtheta_prev = 0.0
 
             if i < n - 1:
-                dtheta_next = abs(_wrap_pi(chords[i + 1][3] - yaw))
-            elif closed and n > 1:
-                dtheta_next = abs(_wrap_pi(chords[0][3] - yaw))
+                dtheta_next = abs(_wrap_pi(route_chords[i + 1][3] - yaw))
+            elif effective_closed and n > 1:
+                dtheta_next = abs(_wrap_pi(route_chords[0][3] - yaw))
             else:
                 dtheta_next = 0.0
 
@@ -267,13 +327,9 @@ def to_road_segments(lines: Iterable[list[Point]], step: float, width: float) ->
             new_cx = cx + shift * math.cos(yaw)
             new_cy = cy + shift * math.sin(yaw)
 
-            if EXCLUDED_ID_START <= idx <= EXCLUDED_ID_END:
-                idx += 1
-                continue
-
             out.append(
                 Segment(
-                    name=f"road_curve_{idx:04d}",
+                    name=f"road_curve_{len(out) + 1:04d}",
                     cx=round(new_cx, 4),
                     cy=round(new_cy, 4),
                     length=round(new_length, 4),
@@ -281,7 +337,6 @@ def to_road_segments(lines: Iterable[list[Point]], step: float, width: float) ->
                     yaw=round(yaw, 6),
                 )
             )
-            idx += 1
     return out, diags
 
 
