@@ -38,6 +38,7 @@ Usage:
 """
 import argparse
 import asyncio
+import atexit
 import json
 import logging
 import math
@@ -46,6 +47,7 @@ import random
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -61,6 +63,14 @@ from recharge import (
     add_recharge_cli_args,
     build_recharge_config,
     recharge_args_for_subprocess,
+)
+from survivor_state import (
+    SPAWN_Z_M,
+    SurvivorCatalog,
+    SurvivorState,
+    SurvivorTracker,
+    initialize_mission_state,
+    initialize_mission_state_skip_lawnmower,
 )
 
 
@@ -86,6 +96,66 @@ INSPECT_ABOVE_HOME_M = 3.0
 
 # Building footprint safety margin added beyond clearance radius
 SAFETY_MARGIN_M = 3.0
+
+
+# ---------------------------------------------------------------------------
+# Mission UI state file
+# ---------------------------------------------------------------------------
+#
+# Lightweight one-shot signal so the dashboard can know when this script is
+# running in a mode where the scan-cover overlay should be hidden (currently:
+# `--skip-lawnmower`, where there is no exploratory sweep to reveal). The
+# dashboard backend reads this file each broadcast tick and embeds the flag
+# into every fleet frame; the frontend store mirrors it.
+#
+# Default state when the file is missing or unparsable: overlay enabled.
+# This keeps the normal lawnmower flow unchanged for older operator setups
+# that haven't picked up the new dashboard frontend yet.
+_MISSION_UI_STATE_FILE_DEFAULT = (
+    Path(__file__).resolve().parent.parent / "logs" / "mission_ui_state.json"
+)
+MISSION_UI_STATE_PATH = Path(
+    os.environ.get("MISSION_UI_STATE_PATH", str(_MISSION_UI_STATE_FILE_DEFAULT))
+)
+
+
+def write_mission_ui_state(disable_scan_overlay: bool, source: str = "designated_route") -> None:
+    """Atomically write the mission UI state file.
+
+    Atomic write (tempfile + os.replace) so the dashboard backend never reads
+    a torn JSON document if it polls mid-write. Any IO failure is logged but
+    swallowed — this signal is best-effort and must not abort the mission.
+    """
+    payload = {
+        "disable_scan_overlay": bool(disable_scan_overlay),
+        "source": source,
+        "ts": time.time(),
+    }
+    try:
+        MISSION_UI_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        # NamedTemporaryFile in the same dir → os.replace is atomic on POSIX.
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            dir=str(MISSION_UI_STATE_PATH.parent),
+            prefix=".mission_ui_state.",
+            suffix=".tmp",
+            delete=False,
+        ) as fh:
+            tmp_path = Path(fh.name)
+            json.dump(payload, fh)
+        os.replace(str(tmp_path), str(MISSION_UI_STATE_PATH))
+    except Exception as exc:  # noqa: BLE001 — best-effort signal
+        log.warning(f"mission UI state write failed: {exc!r}")
+
+
+def _clear_mission_ui_state_atexit() -> None:
+    """Reset the overlay-disable flag on process exit (covers SIGINT / crashes
+    that bypass try/finally in main).
+    """
+    try:
+        write_mission_ui_state(disable_scan_overlay=False, source="designated_route_atexit")
+    except Exception:
+        pass
 
 
 # ---------------------------------------------------------------------------
@@ -129,9 +199,9 @@ class DroneProfile:
 
 DRONE_PROFILES: Dict[str, DroneProfile] = {
     "drone_ne": DroneProfile("drone_ne", 30.0, 150.0,  85.0),
-    "drone_nw": DroneProfile("drone_nw", 33.0, -25.0,  85.0),
-    "drone_sw": DroneProfile("drone_sw", 36.0, -25.0, -90.0),
-    "drone_se": DroneProfile("drone_se", 39.0, 150.0, -90.0),
+    "drone_nw": DroneProfile("drone_nw", 33.0, -35.0,  85.0),
+    "drone_sw": DroneProfile("drone_sw", 36.0, -35.0, -100.0),
+    "drone_se": DroneProfile("drone_se", 39.0, 150.0, -100.0),
 }
 
 
@@ -394,7 +464,7 @@ def resolve_route(
 
         # SPECIAL_APPROACH_X75 override:
         # For drone_se on the segment collapsed_industrial_2 -> collapsed_industrial,
-        # replace the approach point's world x with exactly 75.0 (no extra stop).
+        # replace the approach point's world x with exactly 70.0 (no extra stop).
         # Preserve safety by shifting y only if the override would violate clearance.
         if (
             drone_name == "drone_se"
@@ -402,7 +472,7 @@ def resolve_route(
             and i > 0
             and route_names[i - 1] == "collapsed_industrial_2"
         ):
-            ax = 75.0
+            ax = 70.0
             if math.hypot(ax - wx, ay - wy) < cr:
                 dy_sign = 1.0 if ay >= wy else -1.0
                 while math.hypot(ax - wx, ay - wy) < cr:
@@ -453,6 +523,64 @@ def _any_dashboard_port_open() -> bool:
 def _any_standalone_port_open() -> bool:
     """True if a prior standalone mavsdk_server is still bound to 50061-50064."""
     return any(_port_open(standalone_port(i)) for i in DRONE_NAME_TO_ID.values())
+
+
+def _contended_drones() -> List[str]:
+    """Return names of drones whose dashboard AND standalone ports are both
+    bound — the deterministic root cause of 'Socket closed / UNAVAILABLE'
+    during arm on prior runs.
+    """
+    out: List[str] = []
+    for name, did in DRONE_NAME_TO_ID.items():
+        if _port_open(dashboard_port(did)) and _port_open(standalone_port(did)):
+            out.append(name)
+    return out
+
+
+_MAVSDK_LOG_SIGNATURES = (
+    "User callback queue too slow",
+    "status 134",
+    "[mavsdk:",  # wrapper restart chatter from start_dashboard.sh
+    "circuit-breaker OPEN",
+)
+
+
+def _tail_mavsdk_log(drone_id: int, n_bytes: int = 4000) -> str:
+    """Return the last n_bytes of logs/mavsdk_server_<id>.out (best effort).
+
+    Used to turn 'port X is DOWN' into an actionable diagnosis: if the log
+    tail contains 'status 134' or 'circuit-breaker OPEN' we know the wrapper
+    is thrashing and can tell the operator exactly which log to inspect.
+    """
+    candidates = [
+        Path(__file__).resolve().parent.parent / "logs" / f"mavsdk_server_{drone_id}.out",
+        Path.cwd() / "logs" / f"mavsdk_server_{drone_id}.out",
+    ]
+    for p in candidates:
+        try:
+            if not p.exists():
+                continue
+            with p.open("rb") as fh:
+                fh.seek(0, 2)
+                size = fh.tell()
+                fh.seek(max(0, size - n_bytes))
+                return fh.read().decode(errors="replace")
+        except Exception:
+            continue
+    return ""
+
+
+def _mavsdk_log_hint(drone_id: int) -> Optional[str]:
+    tail = _tail_mavsdk_log(drone_id)
+    if not tail:
+        return None
+    hits = [sig for sig in _MAVSDK_LOG_SIGNATURES if sig in tail]
+    if not hits:
+        return None
+    return (
+        f"logs/mavsdk_server_{drone_id}.out tail contains "
+        f"{hits} — the wrapper is likely restarting"
+    )
 
 
 async def connect_drone(
@@ -689,6 +817,93 @@ async def _fly_to(
         )
 
 
+# Pause held at the descended inspect point when a survivor is first
+# discovered during the descend leg. Keepalive keeps offboard active so
+# the drone holds position while it "looks" at the survivor.
+INSPECT_DISCOVERY_PAUSE_S = 7.0
+
+
+async def _z_aware_fly_to(
+    drone: System, name: str,
+    north: float, east: float, down: float,
+    target_ref: List[PositionNedYaw],
+    survivor_tracker: Optional[SurvivorTracker],
+    candidates: List,  # List[Survivor] — deliberately un-typed to avoid import noise
+    direction: str,    # "descend" or "ascend"
+    pause_on_find_s: float = 0.0,
+) -> Tuple[float, float]:
+    """
+    Like `_fly_to`, but samples world-z during the arrival wait and runs
+    the survivor z-crossing detection each sample. Returns
+    (lowest_world_z, highest_world_z) observed during the wait — the
+    caller uses the lowest value for the claim-below-lowest fallback.
+
+    When `direction == "descend"` and any new survivor is claimed on a
+    sample, the drone holds at the current setpoint for `pause_on_find_s`
+    seconds (once per descend leg).
+    """
+    sp = PositionNedYaw(north, east, down, 0.0)
+    target_ref[0] = sp
+    await drone.offboard.set_position_ned(sp)
+
+    state = {
+        "prev_z": None,  # type: Optional[float]
+        "lowest_z": math.inf,
+        "highest_z": -math.inf,
+        "paused_once": False,
+    }
+
+    async def _wait():
+        async for pv in drone.telemetry.position_velocity_ned():
+            world_z_now = SPAWN_Z_M + (-pv.position.down_m)
+            if survivor_tracker is not None and candidates:
+                try:
+                    found = survivor_tracker.check_z_crossing(
+                        state["prev_z"], world_z_now, candidates, direction,
+                    )
+                except Exception as exc:
+                    log.warning(f"{name}: z-crossing check error: {exc!r}")
+                    found = []
+                for sid in found:
+                    log.info(
+                        f"{name}: SURVIVOR_FOUND id={sid} phase=designated "
+                        f"direction={direction} z={world_z_now:.2f}"
+                    )
+                if (
+                    found
+                    and direction == "descend"
+                    and pause_on_find_s > 0.0
+                    and not state["paused_once"]
+                ):
+                    state["paused_once"] = True
+                    log.info(
+                        f"{name}: holding {pause_on_find_s:.1f}s after "
+                        f"descend discovery — keepalive retains setpoint"
+                    )
+                    await asyncio.sleep(pause_on_find_s)
+            state["prev_z"] = world_z_now
+            if world_z_now < state["lowest_z"]:
+                state["lowest_z"] = world_z_now
+            if world_z_now > state["highest_z"]:
+                state["highest_z"] = world_z_now
+            dn = pv.position.north_m - north
+            de = pv.position.east_m - east
+            dd = pv.position.down_m - down
+            if math.sqrt(dn * dn + de * de + dd * dd) <= _ARRIVAL_RADIUS_M:
+                return
+
+    try:
+        await asyncio.wait_for(_wait(), timeout=_WAYPOINT_TIMEOUT_S)
+    except asyncio.TimeoutError:
+        log.warning(
+            f"{name}: waypoint arrival timed out after "
+            f"{_WAYPOINT_TIMEOUT_S:.0f}s — proceeding"
+        )
+    lo = state["lowest_z"] if state["lowest_z"] != math.inf else SPAWN_Z_M
+    hi = state["highest_z"] if state["highest_z"] != -math.inf else SPAWN_Z_M
+    return lo, hi
+
+
 # ---------------------------------------------------------------------------
 # Route flight with vertical inspect
 # ---------------------------------------------------------------------------
@@ -717,6 +932,7 @@ async def fly_route(
     resume_pos_ned: Optional[Tuple[float, float]] = None,
     recharge_cfg: Optional[RechargeConfig] = None,
     battery_monitor: Optional[BatteryMonitor] = None,
+    survivor_tracker: Optional[SurvivorTracker] = None,
 ) -> None:
     """
     Fly the designated route in offboard mode.
@@ -819,20 +1035,63 @@ async def fly_route(
             # Fly to approach point at cruise altitude
             await _fly_to(drone, name, target_n, target_e, alt_down, target_ref)
 
-            # Vertical inspect maneuver at non-charging waypoints
+            # Vertical inspect maneuver at non-charging waypoints.
+            # During descend/ascend the z-aware helper samples world z each
+            # telemetry frame and runs the survivor z-crossing detection so
+            # in-building survivors are marked discovered as the drone passes
+            # their altitude (with a lowest-point fallback for survivors the
+            # descend never reaches).
             if not wp.is_charging:
+                candidates = (
+                    survivor_tracker.candidates_for_waypoint(
+                        wp.name, wp.cluster_members,
+                    )
+                    if survivor_tracker is not None else []
+                )
                 log.info(
                     f"{name}: inspect descend -> {INSPECT_ABOVE_HOME_M:.1f} m "
-                    f"above home (NED down={inspect_down:.1f})"
+                    f"above home (NED down={inspect_down:.1f}) "
+                    f"candidates={[c.id for c in candidates]}"
                 )
-                await _fly_to(
+                lowest_z, _ = await _z_aware_fly_to(
                     drone, name, target_n, target_e, inspect_down, target_ref,
+                    survivor_tracker=survivor_tracker,
+                    candidates=candidates,
+                    direction="descend",
+                    pause_on_find_s=INSPECT_DISCOVERY_PAUSE_S,
                 )
+                # Fallback: any candidate whose z is below the drone's
+                # lowest observed altitude can never be crossed, so claim
+                # them here at the lowest inspect point.
+                if survivor_tracker is not None:
+                    remaining = survivor_tracker.candidates_for_waypoint(
+                        wp.name, wp.cluster_members,
+                    )
+                    if remaining:
+                        claimed = survivor_tracker.claim_below_lowest(
+                            lowest_z, remaining,
+                        )
+                        for sid in claimed:
+                            log.info(
+                                f"{name}: SURVIVOR_FOUND id={sid} "
+                                f"phase=designated direction=lowest-fallback "
+                                f"lowest_z={lowest_z:.2f}"
+                            )
                 log.info(
-                    f"{name}: inspect ascend -> {profile.altitude_m:.1f} m"
+                    f"{name}: inspect ascend -> {profile.altitude_m:.1f} m "
+                    f"(ascend discovery disabled)"
                 )
-                await _fly_to(
+                # Ascend intentionally skips survivor discovery. Policy:
+                # only the descend leg (and its lowest-point fallback
+                # above) can promote a survivor into the discovered set;
+                # the ascend back to cruise altitude must never add new
+                # finds. Passing candidates=[] short-circuits the
+                # z-crossing check inside _z_aware_fly_to.
+                await _z_aware_fly_to(
                     drone, name, target_n, target_e, alt_down, target_ref,
+                    survivor_tracker=survivor_tracker,
+                    candidates=[],
+                    direction="ascend",
                 )
 
         log.info(f"{name}: route complete")
@@ -969,7 +1228,17 @@ async def _run_one_drone(
     active_drones: int,
     recharge_cfg: Optional[RechargeConfig] = None,
     battery_monitor: Optional[BatteryMonitor] = None,
+    survivor_catalog: Optional[SurvivorCatalog] = None,
+    survivor_state: Optional[SurvivorState] = None,
 ) -> None:
+    survivor_tracker: Optional[SurvivorTracker] = None
+    if survivor_catalog is not None and survivor_state is not None:
+        survivor_tracker = SurvivorTracker(
+            drone_name=name,
+            catalog=survivor_catalog,
+            state=survivor_state,
+            phase="designated",
+        )
     drone = await connect_drone(name, drone_id, allow_standalone)
     await wait_connected(drone, name)
 
@@ -1047,6 +1316,7 @@ async def _run_one_drone(
                         resume_pos_ned=resume_pos,
                         recharge_cfg=recharge_cfg,
                         battery_monitor=battery_monitor,
+                        survivor_tracker=survivor_tracker,
                     )
                     route_done = True
                     break
@@ -1213,15 +1483,31 @@ async def _require_stable_dashboard_servers(
     while True:
         now = time.monotonic()
         if now - start > overall_budget:
+            # Per-drone log evidence so the operator knows exactly which
+            # mavsdk_server is unhealthy, not just "some port was bad".
+            evidence_lines: List[str] = []
+            for n in drone_names:
+                did = DRONE_NAME_TO_ID[n]
+                p = dashboard_port(did)
+                hint = _mavsdk_log_hint(did)
+                if hint:
+                    evidence_lines.append(f"    {n} :{p} — {hint}")
+            evidence = (
+                "\n  Log evidence:\n" + "\n".join(evidence_lines)
+                if evidence_lines
+                else ""
+            )
             raise RuntimeError(
                 f"MAVSDK stability gate FAILED: dashboard gRPC ports did "
                 f"not stay up for {window_s:.1f}s within "
-                f"{overall_budget:.0f}s. Last bad ports: {list(last_bad)}. "
-                f"A mavsdk_server is likely thrashing — check "
-                f"logs/mavsdk_server_*.out for status 134 or "
-                f"'User callback queue too slow'. Wait for PX4 to finish "
-                f"booting, ensure start_dashboard.sh is running, then "
-                f"retry. Disable this gate with --require-stable-mavsdk-s 0."
+                f"{overall_budget:.0f}s. Last bad ports: {list(last_bad)}."
+                f"{evidence}\n"
+                f"  Likely cause: a mavsdk_server is thrashing "
+                f"(status 134 / 'User callback queue too slow').\n"
+                f"  Remediation: wait for PX4 to finish booting, ensure "
+                f"start_dashboard.sh is running and not in a circuit-breaker "
+                f"cooldown, then retry. Disable this gate with "
+                f"--require-stable-mavsdk-s 0."
             )
         bad = tuple(
             dashboard_port(DRONE_NAME_TO_ID[n])
@@ -1265,14 +1551,22 @@ def _assert_no_server_contention(allow_standalone: bool) -> None:
     dash_up = _any_dashboard_port_open()
     stand_up = _any_standalone_port_open()
     if dash_up and stand_up:
+        contended = _contended_drones()
+        per_drone = ", ".join(
+            f"{n} (dashboard :{dashboard_port(DRONE_NAME_TO_ID[n])} + "
+            f"standalone :{standalone_port(DRONE_NAME_TO_ID[n])})"
+            for n in contended
+        ) or "(no single drone has both ports bound, but dashboard and standalone are both active on different drones)"
         raise RuntimeError(
             "MAVSDK server contention detected at startup: both dashboard "
             "ports (50051-50054) AND standalone fallback ports (50061-50064) "
             "are bound. Two mavsdk_server instances sharing the same PX4 "
             "UDP endpoint will cause repeated 'Socket closed' / UNAVAILABLE "
-            "errors during arm. Kill the stale standalone processes "
-            "(`pkill -f mavsdk_server`) or shut down the dashboard before "
-            "retrying."
+            "errors during arm.\n"
+            f"  Contended drones: {per_drone}\n"
+            "  Remediation: kill the stale standalone processes "
+            "(`pkill -f mavsdk_server`) or shut down the dashboard "
+            "(Ctrl+C in start_dashboard.sh) before retrying."
         )
     if stand_up and not allow_standalone:
         log.warning(
@@ -1290,17 +1584,24 @@ def _report_server_status(drone_names: List[str]) -> None:
         did = DRONE_NAME_TO_ID[name]
         port = dashboard_port(did)
         up = _port_open(port)
+        hint = None if up else _mavsdk_log_hint(did)
         if not up:
             any_down = True
-        rows.append((name, port, "UP" if up else "DOWN"))
+        rows.append((name, port, "UP" if up else "DOWN", hint))
 
     log.info("── dashboard mavsdk_server status ──────────────────────")
-    for name, port, status in rows:
+    for name, port, status, hint in rows:
         log.info(f"  {name:<12} :{port}  {status}")
+        if hint:
+            log.info(f"    ↳ {hint}")
     if any_down:
         log.warning(
             "One or more mavsdk_server instances are DOWN. "
-            "Restart start_dashboard.sh or pass --allow-standalone-fallback."
+            "Either start_dashboard.sh is not running, or its mavsdk_server "
+            "wrapper has tripped its circuit breaker. "
+            "Inspect logs/mavsdk_server_*.out and restart start_dashboard.sh, "
+            "or pass --allow-standalone-fallback to spawn a one-shot server "
+            "(only safe when the dashboard is fully stopped)."
         )
     log.info("────────────────────────────────────────────────────────")
 
@@ -1360,6 +1661,27 @@ async def run(
     else:
         log.info("auto-recharge DISABLED — mission will not react to battery")
 
+    # Survivor discovery state. main() already called initialize_mission_state
+    # before the lawnmower subprocess so the mission_id + env var are set;
+    # this second call with the same env var preserves the existing state
+    # (lawnmower-phase discoveries carry forward into the route phase).
+    survivor_state: Optional[SurvivorState] = None
+    survivor_catalog: Optional[SurvivorCatalog] = None
+    try:
+        survivor_state, survivor_catalog, mission_id = initialize_mission_state(
+            drone_names,
+        )
+        log.info(
+            f"survivor-state: mission_id={mission_id} "
+            f"total={len(survivor_catalog.all_ids())} "
+            f"already_discovered={len(survivor_state.discovered_ids())}"
+        )
+    except Exception as exc:
+        log.warning(
+            f"survivor-state: init failed ({exc!r}) — route will run "
+            f"without survivor discovery"
+        )
+
     active = len(drone_names)
     barrier_count: List[int] = [0]
     barrier_lock = asyncio.Lock()
@@ -1384,6 +1706,8 @@ async def run(
                 active_drones=active,
                 recharge_cfg=recharge_cfg,
                 battery_monitor=battery_monitor,
+                survivor_catalog=survivor_catalog,
+                survivor_state=survivor_state,
             )
         )
 
@@ -1592,6 +1916,20 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
+    # ── Mission UI state: disable scan-cover overlay for skip-lawnmower ──
+    # The scan-cover overlay only makes sense during the exploratory
+    # lawnmower sweep, where progressive reveal communicates "this area has
+    # been scanned". A skip-lawnmower run goes straight to the designated
+    # route, so we hide the overlay so operators see the real map. The
+    # flag is reset in finally and again via atexit (handles SIGINT).
+    if args.skip_lawnmower:
+        write_mission_ui_state(disable_scan_overlay=True)
+        atexit.register(_clear_mission_ui_state_atexit)
+    else:
+        # Defensive reset — if a prior crashed run left the flag stuck on,
+        # clear it now so the normal lawnmower path always starts clean.
+        write_mission_ui_state(disable_scan_overlay=False)
+
     # ── Load building coordinates ────────────────────────────────────────
     bcoords = load_building_coords()
     log.info(f"Loaded {len(bcoords)} building models from target_buildings.json")
@@ -1648,6 +1986,49 @@ def main() -> None:
     # subprocess and the route phase use identical thresholds/drones.
     recharge_cfg = build_recharge_config(args)
 
+    # ── Initialize survivor discovery state BEFORE spawning lawnmower ────
+    # Normal path: wipe the state file for a fresh mission and export
+    # GODEYE_SURVIVOR_MISSION_ID so the lawnmower subprocess inherits the
+    # id and preserves state at its own startup.
+    #
+    # Skip-lawnmower path: seed `discovered` from the explicit whitelist
+    # SKIP_LAWNMOWER_BASELINE_IDS so the dashboard starts the mission
+    # with a fixed set of survivors already revealed. per_drone starts
+    # at zero for every drone — the baseline is synthetic and is not
+    # credited to any physical drone; only real descend-phase discoveries
+    # increment per_drone counts.
+    #
+    # Either failure is non-fatal — the mission still flies, just without
+    # survivor tracking.
+    try:
+        if args.skip_lawnmower:
+            _state, _catalog, _mission_id, _seeded = (
+                initialize_mission_state_skip_lawnmower(args.drones)
+            )
+            _snap = _state.read() or {}
+            _discovered = _snap.get("discovered", {}) if isinstance(_snap, dict) else {}
+            _per_drone = _snap.get("per_drone", {}) if isinstance(_snap, dict) else {}
+            _total = _snap.get("total", len(_catalog.all_ids()))
+            log.info(
+                f"survivor-state: skip-lawnmower WHITELIST seeded "
+                f"mission_id={_mission_id} "
+                f"baseline={len(_discovered)}/{_total} "
+                f"seeded_ids={_seeded} "
+                f"per_drone={_per_drone}"
+            )
+        else:
+            _state, _catalog, _mission_id = initialize_mission_state(args.drones)
+            log.info(
+                f"survivor-state: initialized mission_id={_mission_id} "
+                f"total={len(_catalog.all_ids())} "
+                f"non_building={len(_catalog.non_building_ids())}"
+            )
+    except Exception as exc:
+        log.warning(
+            f"survivor-state: initialization failed ({exc!r}) — mission will "
+            f"run without survivor discovery tracking"
+        )
+
     # ── Run lawnmower search first ───────────────────────────────────────
     if not args.skip_lawnmower:
         lawnmower_script = Path(__file__).resolve().parent / "lawnmower_search.py"
@@ -1674,13 +2055,19 @@ def main() -> None:
         log.info("Skipping lawnmower phase (--skip-lawnmower)")
 
     # ── Run designated route mission ─────────────────────────────────────
-    asyncio.run(
-        run(
-            args.drones, args.speed, args.allow_standalone_fallback,
-            all_resolved, recharge_cfg=recharge_cfg,
-            require_stable_mavsdk_s=args.require_stable_mavsdk_s,
+    try:
+        asyncio.run(
+            run(
+                args.drones, args.speed, args.allow_standalone_fallback,
+                all_resolved, recharge_cfg=recharge_cfg,
+                require_stable_mavsdk_s=args.require_stable_mavsdk_s,
+            )
         )
-    )
+    finally:
+        # Always clear the overlay-disable flag on normal exit; atexit also
+        # covers the abnormal-exit path.
+        if args.skip_lawnmower:
+            write_mission_ui_state(disable_scan_overlay=False)
 
 
 if __name__ == "__main__":

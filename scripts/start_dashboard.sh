@@ -6,7 +6,32 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-DASHBOARD_DIR="$REPO_ROOT/dashboard"
+
+# Frontend selection.
+#   DASHBOARD_APP_DIR — absolute or repo-relative path to the Next.js app.
+#                       Default: dashboard_new (the migrated UI shell).
+# The legacy `dashboard/` tree is auto-used as a fallback only when the
+# configured directory is missing — that way an operator who clones an older
+# branch still gets a working UI without editing this script.
+DEFAULT_APP_DIR="dashboard_new"
+FALLBACK_APP_DIR="dashboard"
+_RAW_APP_DIR="${DASHBOARD_APP_DIR:-$DEFAULT_APP_DIR}"
+case "$_RAW_APP_DIR" in
+  /*) DASHBOARD_DIR="$_RAW_APP_DIR" ;;
+  *)  DASHBOARD_DIR="$REPO_ROOT/$_RAW_APP_DIR" ;;
+esac
+if [[ ! -f "$DASHBOARD_DIR/package.json" ]]; then
+  FALLBACK_PATH="$REPO_ROOT/$FALLBACK_APP_DIR"
+  if [[ -f "$FALLBACK_PATH/package.json" ]]; then
+    echo "WARN: $DASHBOARD_DIR has no package.json — falling back to $FALLBACK_PATH" >&2
+    DASHBOARD_DIR="$FALLBACK_PATH"
+  else
+    echo "ERROR: no frontend found at $DASHBOARD_DIR (and fallback $FALLBACK_PATH also missing)." >&2
+    echo "       Set DASHBOARD_APP_DIR to your Next.js app directory." >&2
+    exit 1
+  fi
+fi
+
 LOG_DIR="$REPO_ROOT/logs"
 mkdir -p "$LOG_DIR/telemetry"
 
@@ -179,9 +204,15 @@ echo "Starting Next.js dashboard on port ${FRONTEND_PORT}..."
 FRONTEND_PID=$!
 
 echo ""
-echo "Dashboard:  http://127.0.0.1:${FRONTEND_PORT}"
-echo "Backend:    http://${BACKEND_HOST}:${BACKEND_PORT}/health"
-echo "Backend logs: $LOG_DIR/dashboard_backend.{out,err}"
+echo "── dashboard startup summary ──────────────────────────────────"
+echo "  Frontend dir : $DASHBOARD_DIR"
+echo "  Frontend URL : http://127.0.0.1:${FRONTEND_PORT}/simulation"
+echo "  Backend HTTP : http://${BACKEND_HOST}:${BACKEND_PORT}/health"
+echo "  Backend WS   : ws://${BACKEND_HOST}:${BACKEND_PORT}/ws/telemetry"
+echo "  mavsdk gRPC  : :50051-50054 (drone_nw/ne/se/sw)"
+echo "  Backend logs : $LOG_DIR/dashboard_backend.{out,err}"
+echo "  mavsdk logs  : $LOG_DIR/mavsdk_server_*.out"
+echo "───────────────────────────────────────────────────────────────"
 echo "Press Ctrl+C to stop."
 
 wait

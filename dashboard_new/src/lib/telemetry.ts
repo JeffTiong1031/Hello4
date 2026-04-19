@@ -1,0 +1,89 @@
+export type TelemetrySource = "mavsdk" | "gazebo" | "stale" | "init";
+export type DroneTelemetryStatus = "flying" | "charging" | "idle" | "landed";
+
+export interface DroneFrame {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  z: number;
+  heading: number;
+  speed: number;
+  source: TelemetrySource;
+  connected: boolean;
+  in_air: boolean;
+  status: DroneTelemetryStatus;
+  battery: number;
+  /** Total survivors discovered by this drone across all phases of the
+   *  current mission. Injected by the backend from logs/survivor_state.json. */
+  survivors_found?: number;
+  mav_age_ms: number | null;
+  gz_age_ms: number | null;
+}
+
+export interface MissionState {
+  /** When true, the dashboard hides the scan-cover overlay. Set by
+   *  `designated_route.py --skip-lawnmower`. Absent / false → overlay enabled. */
+  disable_scan_overlay?: boolean;
+  /** Free-form provenance string (e.g. "designated_route"). For diagnostics. */
+  source?: string;
+  /** Epoch seconds the flag was written, for staleness checks if needed. */
+  ts?: number;
+}
+
+/** Global survivor discovery state piggy-backed onto every fleet frame.
+ *  Produced by scripts/survivor_state.py; consumed by useSwarmStore to
+ *  drive the total / per-drone counts and reveal discovered survivors on
+ *  the map. */
+export interface SurvivorsState {
+  mission_id?: string | null;
+  total: number;
+  discovered_ids: string[];
+  per_drone: Record<string, number>;
+  updated_ts?: number | null;
+}
+
+export interface FleetFrame {
+  type: "fleet";
+  ts: number;
+  drones: DroneFrame[];
+  /** Optional mission UI state piggy-backed onto every fleet frame. */
+  mission?: MissionState;
+  /** Global survivor discovery state. Absent on old backends → no survivor
+   *  tracking; frontend falls back to "no discoveries". */
+  survivors?: SurvivorsState;
+}
+
+export interface Building {
+  name: string;
+  coordinates: [number, number, number];
+}
+
+export interface Survivor {
+  name: string;
+  coordinates: [number, number, number];
+}
+
+export interface TargetBuilding {
+  target_name: string;
+  building_name?: string;
+  building_coordinates: [number, number, number];
+  nearest_survivor_name?: string;
+  distance_xy_m?: number;
+}
+
+export interface RoadSegment {
+  name: string;
+  cx: number;
+  cy: number;
+  length: number;
+  width: number;
+  yaw: number;
+}
+
+export interface MapData {
+  building_models: Building[];
+  survivor_models: Survivor[];
+  target_buildings: TargetBuilding[];
+  roads?: RoadSegment[];
+}

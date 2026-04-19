@@ -48,6 +48,12 @@ from recharge import (
     add_recharge_cli_args,
     build_recharge_config,
 )
+from survivor_state import (
+    SurvivorCatalog,
+    SurvivorState,
+    SurvivorTracker,
+    initialize_mission_state,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -246,35 +252,35 @@ class DroneProfile:
 
 
 # Hub positions match the DRONES spawn entries in dashboard_backend.py:
-#   drone_nw → server 50051, spawn (-25,  85)
+#   drone_nw → server 50051, spawn (-35,  85)
 #   drone_ne → server 50052, spawn (150,  85)
-#   drone_se → server 50053, spawn (150, -90)
-#   drone_sw → server 50054, spawn (-25, -90)
+#   drone_se → server 50053, spawn (150, -100)
+#   drone_sw → server 50054, spawn (-35, -100)
 # The hub is also the MAVSDK/PX4 home origin (NED 0,0) for each drone.
 DRONE_PROFILES: Dict[str, DroneProfile] = {
     "drone_ne": DroneProfile(
         name="drone_ne", altitude_m=30.0,
-        x_min=62.5,  x_max=150.0, y_min=-2.5, y_max=85.0,
+        x_min=57.5,  x_max=150.0, y_min=-7.5, y_max=85.0,
         start_x=150.0, start_y=85.0,
         hub_x=150.0,  hub_y=85.0,
     ),
     "drone_nw": DroneProfile(
         name="drone_nw", altitude_m=33.0,
-        x_min=-25.0, x_max=62.5,  y_min=-2.5, y_max=85.0,
-        start_x=-25.0, start_y=85.0,
-        hub_x=-25.0,  hub_y=85.0,
+        x_min=-35.0, x_max=57.5,  y_min=-7.5, y_max=85.0,
+        start_x=-35.0, start_y=85.0,
+        hub_x=-35.0,  hub_y=85.0,
     ),
     "drone_sw": DroneProfile(
         name="drone_sw", altitude_m=36.0,
-        x_min=-25.0, x_max=62.5,  y_min=-90.0, y_max=-2.5,
-        start_x=-25.0, start_y=-2.5,
-        hub_x=-25.0,  hub_y=-90.0,
+        x_min=-35.0, x_max=57.5,  y_min=-100.0, y_max=-7.5,
+        start_x=-35.0, start_y=-7.5,
+        hub_x=-35.0,  hub_y=-100.0,
     ),
     "drone_se": DroneProfile(
         name="drone_se", altitude_m=39.0,
-        x_min=62.5,  x_max=150.0, y_min=-90.0, y_max=-2.5,
-        start_x=150.0, start_y=-2.5,
-        hub_x=150.0,  hub_y=-90.0,
+        x_min=57.5,  x_max=150.0, y_min=-100.0, y_max=-7.5,
+        start_x=150.0, start_y=-7.5,
+        hub_x=150.0,  hub_y=-100.0,
     ),
 }
 
@@ -598,11 +604,17 @@ async def _fly_to(
     east: float,
     down: float,
     target_ref: List[PositionNedYaw],
+    profile: Optional[DroneProfile] = None,
+    survivor_tracker: Optional[SurvivorTracker] = None,
 ) -> None:
     """
     Send a new position setpoint and block until the drone arrives within
     CFG.arrival_radius_m. A _WAYPOINT_TIMEOUT_S watchdog prevents the mission
     from hanging if the telemetry stream stalls during a heartbeat gap.
+
+    If `survivor_tracker` and `profile` are provided, each telemetry sample
+    during the arrival wait also drives a horizontal-only lawnmower survivor
+    detection pass (non-building survivors only).
     """
     sp = PositionNedYaw(north, east, down, 0.0)
     target_ref[0] = sp
@@ -612,6 +624,19 @@ async def _fly_to(
 
     async def _wait_arrival() -> None:
         async for pv in drone.telemetry.position_velocity_ned():
+            if survivor_tracker is not None and profile is not None:
+                wx = profile.hub_x + pv.position.east_m
+                wy = profile.hub_y + pv.position.north_m
+                try:
+                    found = survivor_tracker.check_lawnmower(wx, wy)
+                except Exception as exc:
+                    log.warning(f"{name}: survivor check error (ignored): {exc!r}")
+                    found = []
+                for sid in found:
+                    log.info(
+                        f"{name}: SURVIVOR_FOUND id={sid} phase=lawnmower "
+                        f"at world=({wx:.1f}, {wy:.1f})"
+                    )
             dn = pv.position.north_m - north
             de = pv.position.east_m - east
             dd = pv.position.down_m - down
@@ -655,6 +680,7 @@ async def sweep_sector(
     resume_pos_ned: Optional[Tuple[float, float]] = None,
     recharge_cfg: Optional[RechargeConfig] = None,
     battery_monitor: Optional[BatteryMonitor] = None,
+    survivor_tracker: Optional[SurvivorTracker] = None,
 ) -> None:
     """
     Fly the lawnmower sweep in offboard mode.
@@ -738,7 +764,10 @@ async def sweep_sector(
                 f"{name}: resume fly-to saved NED=({rn:.1f}, {re:.1f}) "
                 f"at {profile.altitude_m:.1f} m"
             )
-            await _fly_to(drone, name, rn, re, alt_down, target_ref)
+            await _fly_to(
+                drone, name, rn, re, alt_down, target_ref,
+                profile=profile, survivor_tracker=survivor_tracker,
+            )
 
         for idx in range(start_idx, total):
             # Battery check before each waypoint. We use the most recent
@@ -761,6 +790,8 @@ async def sweep_sector(
                 drone, name,
                 target_north, target_east, alt_down,
                 target_ref,
+                profile=profile,
+                survivor_tracker=survivor_tracker,
             )
 
         log.info(f"{name}: sector sweep complete")
@@ -980,7 +1011,17 @@ async def _run_one_drone(
     ready_gate: ReadyGate,
     recharge_cfg: Optional[RechargeConfig] = None,
     battery_monitor: Optional[BatteryMonitor] = None,
+    survivor_catalog: Optional[SurvivorCatalog] = None,
+    survivor_state: Optional[SurvivorState] = None,
 ) -> None:
+    survivor_tracker: Optional[SurvivorTracker] = None
+    if survivor_catalog is not None and survivor_state is not None:
+        survivor_tracker = SurvivorTracker(
+            drone_name=name,
+            catalog=survivor_catalog,
+            state=survivor_state,
+            phase="lawnmower",
+        )
     drone: Optional[System] = None
     stage = "connect"
     try:
@@ -1088,6 +1129,7 @@ async def _run_one_drone(
                     resume_pos_ned=resume_pos,
                     recharge_cfg=recharge_cfg,
                     battery_monitor=battery_monitor,
+                    survivor_tracker=survivor_tracker,
                 )
                 sweep_done = True
                 break
@@ -1311,6 +1353,28 @@ async def run(
     else:
         log.info("auto-recharge DISABLED — mission will not react to battery")
 
+    # Shared survivor discovery state (atomic file under logs/).
+    # initialize_mission_state preserves state across a parent→child phase
+    # continuation (via GODEYE_SURVIVOR_MISSION_ID env var), and resets the
+    # file on a fresh mission. Failures here are non-fatal — we fall back to
+    # no survivor tracking rather than abort the flight mission.
+    survivor_state: Optional[SurvivorState] = None
+    survivor_catalog: Optional[SurvivorCatalog] = None
+    try:
+        survivor_state, survivor_catalog, mission_id = initialize_mission_state(
+            drone_names,
+        )
+        log.info(
+            f"survivor-state: mission_id={mission_id} "
+            f"total={len(survivor_catalog.all_ids())} "
+            f"non_building={len(survivor_catalog.non_building_ids())}"
+        )
+    except Exception as exc:
+        log.warning(
+            f"survivor-state: init failed ({exc!r}) — lawnmower will run "
+            f"without survivor discovery"
+        )
+
     # Shared ready-gate. A pre-ready failure on any drone aborts the whole
     # mission; other drones land safely instead of hanging at the barrier.
     ready_gate = ReadyGate(total_drones=len(drone_names))
@@ -1329,6 +1393,8 @@ async def run(
                 ready_gate=ready_gate,
                 recharge_cfg=recharge_cfg,
                 battery_monitor=battery_monitor,
+                survivor_catalog=survivor_catalog,
+                survivor_state=survivor_state,
             )
         )
 

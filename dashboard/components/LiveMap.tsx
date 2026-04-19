@@ -38,10 +38,10 @@ const DRONE_COLORS: Record<string, string> = {
 // Spawn poses match the pre-placed drone models in
 // world/disaster_zone_newest.sdf; each drone sits on its charging pad.
 const SPAWN_POSES: Array<{ id: string; x: number; y: number }> = [
-  { id: "drone_nw", x: -25, y: 85 },
+  { id: "drone_nw", x: -35, y: 85 },
   { id: "drone_ne", x: 150, y: 85 },
-  { id: "drone_se", x: 150, y: -90 },
-  { id: "drone_sw", x: -25, y: -90 },
+  { id: "drone_se", x: 150, y: -100 },
+  { id: "drone_sw", x: -35, y: -100 },
 ];
 
 interface Transform {

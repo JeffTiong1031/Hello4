@@ -33,7 +33,7 @@
     </scene>
     <model name='charging_center_nw'>
       <static>true</static>
-      <pose>-25 85 2 0 0 0</pose>
+      <pose>-35 85 2 0 0 0</pose>
       <link name='link'>
         <visual name='platform'>
           <geometry>
@@ -155,7 +155,7 @@
     </model>
     <model name='charging_center_se'>
       <static>true</static>
-      <pose>150 -90 2 0 0 0</pose>
+      <pose>150 -100 2 0 0 0</pose>
       <link name='link'>
         <visual name='platform'>
           <geometry>
@@ -216,7 +216,7 @@
     </model>
     <model name='charging_center_sw'>
       <static>true</static>
-      <pose>-25 -90 2 0 0 0</pose>
+      <pose>-35 -100 2 0 0 0</pose>
       <link name='link'>
         <visual name='platform'>
           <geometry>
@@ -3335,7 +3335,7 @@
         <child>camera_link</child>
         <pose>0 0 0.23999999999999999 0 0 0</pose>
       </joint>
-      <pose>-25.000000000129234 84.999999999997726 2.4869992329768795 -8.5445062012855555e-11 1.0395143568046034e-09 -0.0099999999999387228</pose>
+      <pose>-35 85 2.4869992329768795 -8.5445062012855555e-11 1.0395143568046034e-09 -0.0099999999999387228</pose>
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
@@ -4225,7 +4225,7 @@
         <child>camera_link</child>
         <pose>0 0 0.23999999999999999 0 0 0</pose>
       </joint>
-      <pose>149.99999999994876 84.999999999970967 2.4869998863227787 -7.3285799014430422e-11 3.6894771916582323e-10 -3.2726802546189201e-16</pose>
+      <pose>150 85 2.4869998863227787 -7.3285799014430422e-11 3.6894771916582323e-10 -3.2726802546189201e-16</pose>
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
@@ -5115,7 +5115,7 @@
         <child>camera_link</child>
         <pose>0 0 0.23999999999999999 0 0 0</pose>
       </joint>
-      <pose>149.99999999994179 -90.000000000007788 2.4869991567483529 -9.133450425035478e-11 7.3671019782729224e-10 -0.010000000000007758</pose>
+      <pose>150 -100 2.4869991567483529 -9.133450425035478e-11 7.3671019782729224e-10 -0.010000000000007758</pose>
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
@@ -6005,7 +6005,7 @@
         <child>camera_link</child>
         <pose>0 0 0.23999999999999999 0 0 0</pose>
       </joint>
-      <pose>-25.00000000019347 -89.999999999999034 2.4869992251862918 -8.5086104463878623e-11 1.0829261714452053e-09 0.030000000000117957</pose>
+      <pose>-35 -100 2.4869992251862918 -8.5086104463878623e-11 1.0829261714452053e-09 0.030000000000117957</pose>
       <static>false</static>
       <self_collide>false</self_collide>
     </model>

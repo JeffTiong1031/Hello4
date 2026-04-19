@@ -40,7 +40,7 @@ pkill -f "gz gui" || true
 pkill -f dashboard_backend.py || true
 pkill -f lawnmower_search.py || true
 
-pkill -x px4 || true; pkill -f "gz sim" || true; pkill -f "gz gui" || true; pkill -f dashboard_backend.py || true; pkill -f lawnmower_search.py || true || pkill -f mavsdk_se || true || sudo pkill  -f python || sudo kill 226
+pkill -x px4 || true; pkill -f "gz sim" || true; pkill -f "gz gui" || true; pkill -f dashboard_backend.py || true; pkill -f lawnmower_search.py || true || pkill -f mavsdk_se || true || sudo pkill  -f python || sudo kill 226 || pkill -f "scripts/start_dashboard.sh" || true || pkill -f "scripts/dashboard_backend.py" || true || pkill -f "mavsdk_server" || true || pkill -f "next dev" || true || pkill -f "npm run dev -- -p 3000" || true
 
 # Launch Gazebo + 4 PX4 SITL instances
 PX4_GZ_GUI_AUTO_RESTART=0 ./scripts/launch_4_drones_gpu.sh
@@ -48,26 +48,67 @@ PX4_GZ_GUI_AUTO_RESTART=0 ./scripts/launch_4_drones_gpu.sh
 
 Wait until you see all four drones appear in Gazebo before continuing.
 
-### Terminal 2 — start live dashboard
+### Terminal 2 - start dashboard_new
+cd /home/user/godeye-drone/dashboard_new && npm run build && npm start
+
+### Terminal 3 — start live dashboard
 
 ```bash
 source .venv/bin/activate
 ./scripts/start_dashboard.sh
 ```
 
-Open `http://127.0.0.1:3000`. The dashboard connects to the drones automatically.
+### Map Scacnning + Thermal Scan
+
+```bash
+source .venv/bin/activate
+python scripts/lawnmower_search.py --step 14 --speed 28 --motion-profile fast --takeoff-duration-s 5.5 --takeoff-min-speed 3.5 --takeoff-max-speed 12.0 --rtl-descend-speed 2.8 --land-speed 1.2 --launch-stagger-s 0.08
+```
+
+### BioRadar Scan
+
+```bash
+source .venv/bin/activate
+python scripts/designated_route.py --skip-lawnmower
+```
+
+Open `http://127.0.0.1:3000/simulation`. The dashboard connects to the drones
+automatically and renders the four hubs at their real spawn coordinates
+(drone_nw=-35,85 · drone_ne=150,85 · drone_se=150,-100 · drone_sw=-35,-100)
+even before the first telemetry frame arrives.
+
+The script defaults to the migrated Next.js shell at `dashboard_new/` and
+falls back to the legacy `dashboard/` only if `dashboard_new/package.json`
+is missing. Override the frontend directory if you need to A/B test:
+
+```bash
+DASHBOARD_APP_DIR=dashboard ./scripts/start_dashboard.sh           # legacy UI
+DASHBOARD_APP_DIR=/abs/path/to/app ./scripts/start_dashboard.sh    # absolute
+```
+
+The startup summary printed at the end of `start_dashboard.sh` lists the
+frontend directory, frontend URL, backend HTTP/WS endpoints, mavsdk_server
+gRPC ports, and the log file paths — share it verbatim when reporting
+"dashboard didn't come up" issues.
 
 The script starts four persistent `mavsdk_server` processes (one per drone on
 gRPC ports 50051–50054) and a live telemetry backend. All four servers are
 kept alive automatically, even if PX4 heartbeats stall. The lawnmower script
 (Terminal 3) attaches to these servers when it starts.
 
+**Telemetry debug overlay.** Set `NEXT_PUBLIC_TELEMETRY_DEBUG=1` before
+`npm run dev` (or before `./scripts/start_dashboard.sh`) to make the
+telemetry hook log every reconnect, every malformed frame (first 5),
+and the WebSocket URL it resolved. The first valid fleet frame is always
+logged regardless of the flag, so you can confirm the feed is flowing
+without enabling debug mode.
+
 ### Terminal 3 — run lawnmower search
 
 **Safe baseline (original behaviour):**
 ```bash
 source .venv/bin/activate
-python scripts/lawnmower_search.py --step 10 --speed 20
+python scripts/lawnmower_search.py
 ```
 
 **Faster alternatives with tuned motion profile:**
@@ -311,10 +352,10 @@ so you can verify the tuning actually took effect.
 
 | Drone | Altitude | X range | Y range | Start corner | Hub (landing pad) |
 |-------|----------|---------|---------|--------------|-------------------|
-| drone_ne | 30 m | [62.5, 150] | [-2.5, 85] | (150, 85) | (150, 85) |
-| drone_nw | 33 m | [-25, 62.5] | [-2.5, 85] | (-25, 85) | (-25, 85) |
-| drone_sw | 36 m | [-25, 62.5] | [-90, -2.5] | (-25, -2.5) | (-25, -90) |
-| drone_se | 39 m | [62.5, 150] | [-90, -2.5] | (150, -2.5) | (150, -90) |
+| drone_ne | 30 m | [57.5, 150] | [-7.5, 85] | (150, 85) | (150, 85) |
+| drone_nw | 33 m | [-35, 57.5] | [-7.5, 85] | (-35, 85) | (-35, 85) |
+| drone_sw | 36 m | [-35, 57.5] | [-100, -7.5] | (-35, -7.5) | (-35, -100) |
+| drone_se | 39 m | [57.5, 150] | [-100, -7.5] | (150, -7.5) | (150, -100) |
 
 **Strict boundary guarantee**: every waypoint is clamped to sector bounds and
 validated with an explicit assertion before the mission begins. Any out-of-bound

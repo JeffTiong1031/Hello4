@@ -111,46 +111,58 @@ BUILDING_POSES: dict[str, str] = {
 }
 
 # De-duplicate (Python keeps last assignment; already unique above, but just in case)
+# Non-terrain world-space objects translated by (-5, -5). city_terrain_1 is
+# explicitly pinned and never shifted, per the terrain-fixed requirement.
 BUILDING_POSES = {
-    "indian_house":              "-10 62 3 2.6645352591003757e-15 0 0",
-    "collapsed_house_4":         "69.39 54.04 3 0 0 0",
-    "collapsed_house_4_1":       "94.48 57.15 3 0 0 0",
-    "house":                     "-10 28 2 2.6645352591003757e-15 0 0",
-    "house_1":                   "-2 28 2 2.6645352591003757e-15 0 0",
-    "house_4":                   "-2 20 2 2.6645352591003757e-15 0 0",
-    "house_2":                   "6 28 2 2.6645352591003757e-15 0 0",
-    "house_3":                   "-10 20 2 2.6645352591003757e-15 0 0",
-    "collapsed_industrial_1_1":  "4 52 0.5 0 0 0",
-    "house_6":                   "6 20 2 2.6645352591003757e-15 0 0",
-    "indian_house_4":            "122 -3.68 3 2.6645352591003757e-15 0 0",
-    "collapsed_industrial":      "72.79 -8.77 0.5 0 0 0",
-    "collapsed_police_station":  "34.54 52 3 0 0 0",
-    "indian_house_1_1":          "121.42 -24.13 3 2.6645352591003757e-15 0 0",
-    "collapsed_industrial_1":    "76 25.77 0.5 0 0 0",
-    "collapsed_industrial_2":    "89.94 -20.40 0.5 0 0 0",
-    "indian_house_2":            "121.6 -13.86 3 2.6645352591003757e-15 0 0",
-    "collapsed_police_station_1":"120.27 52 3 0 0 0",
-    "indian_house_3":            "45.6 12 3 2.6645352591003757e-15 0 0",
-    "indian_house_3_1":          "31.15 12.26 3 2.6645352591003757e-15 0 0",
-    "indian_house_1_2":          "26.65 -5.18 3 2.6645352591003757e-15 0 0",
-    "indian_house_1_2_1":        "38.51 -4.58 3 2.6645352591003757e-15 0 0",
-    "indian_house_1_2_1_1":      "50.52 -5.08 3 2.6645352591003757e-15 0 0",
-    "collapsed_house":           "4 -41.7 3 0 0 0",
-    "collapsed_industrial_1_3":  "-9.81 -58.06 0.5 0 0 0",
-    "indian_house_1":            "26.89 -22.85 3 2.6645352591003757e-15 0 0",
-    "indian_house_1_3":          "38.77 -21.56 3 2.6645352591003757e-15 0 0",
-    "indian_house_1_3_1":        "51.22 -21.84 3 2.6645352591003757e-15 0 0",
-    "collapsed_house_2":         "126 20 3 0 0 0",
-    "collapsed_police_station_2":"34 -54 3 0 0 0",
-    "collapsed_police_station_3":"0.62 -18.36 3 0 0 0",
-    "bldg_office_1":             "124 -52 0 0 0 0",
-    "collapsed_industrial_1_2":  "92 12 0.5 0 0 0",
-    "collapsed_fire_station_1":  "38.04 26.88 3 0 0 0",
-    "collapsed_fire_station_1_1":"84 -54 3 0 0 0",
-    "collapsed_house_3":         "84 28 3 0 0 0",
+    "indian_house":              "-15 57 3 2.6645352591003757e-15 0 0",
+    "collapsed_house_4":         "64.39 49.04 3 0 0 0",
+    "collapsed_house_4_1":       "89.48 52.15 3 0 0 0",
+    "house":                     "-15 23 2 2.6645352591003757e-15 0 0",
+    "house_1":                   "-7 23 2 2.6645352591003757e-15 0 0",
+    "house_4":                   "-7 15 2 2.6645352591003757e-15 0 0",
+    "house_2":                   "1 23 2 2.6645352591003757e-15 0 0",
+    "house_3":                   "-15 15 2 2.6645352591003757e-15 0 0",
+    "collapsed_industrial_1_1":  "-1 47 0.5 0 0 0",
+    "house_6":                   "1 15 2 2.6645352591003757e-15 0 0",
+    "indian_house_4":            "117 -8.68 3 2.6645352591003757e-15 0 0",
+    "collapsed_industrial":      "67.79 -13.77 0.5 0 0 0",
+    "collapsed_police_station":  "29.54 47 3 0 0 0",
+    "indian_house_1_1":          "116.42 -29.13 3 2.6645352591003757e-15 0 0",
+    "collapsed_industrial_1":    "71 20.77 0.5 0 0 0",
+    "collapsed_industrial_2":    "84.94 -25.40 0.5 0 0 0",
+    "indian_house_2":            "116.6 -18.86 3 2.6645352591003757e-15 0 0",
+    "collapsed_police_station_1":"115.27 47 3 0 0 0",
+    "indian_house_3":            "40.6 7 3 2.6645352591003757e-15 0 0",
+    "indian_house_3_1":          "26.15 7.26 3 2.6645352591003757e-15 0 0",
+    "indian_house_1_2":          "21.65 -10.18 3 2.6645352591003757e-15 0 0",
+    "indian_house_1_2_1":        "33.51 -9.58 3 2.6645352591003757e-15 0 0",
+    "indian_house_1_2_1_1":      "45.52 -10.08 3 2.6645352591003757e-15 0 0",
+    "collapsed_house":           "-1 -46.7 3 0 0 0",
+    "collapsed_industrial_1_3":  "-14.81 -63.06 0.5 0 0 0",
+    "indian_house_1":            "21.89 -27.85 3 2.6645352591003757e-15 0 0",
+    "indian_house_1_3":          "33.77 -26.56 3 2.6645352591003757e-15 0 0",
+    "indian_house_1_3_1":        "46.22 -26.84 3 2.6645352591003757e-15 0 0",
+    "collapsed_house_2":         "121 15 3 0 0 0",
+    "collapsed_police_station_2":"29 -59 3 0 0 0",
+    "collapsed_police_station_3":"-4.38 -23.36 3 0 0 0",
+    "bldg_office_1":             "119 -57 0 0 0 0",
+    "collapsed_industrial_1_2":  "87 7 0.5 0 0 0",
+    "collapsed_fire_station_1":  "33.04 21.88 3 0 0 0",
+    "collapsed_fire_station_1_1":"79 -59 3 0 0 0",
+    "collapsed_house_3":         "79 23 3 0 0 0",
+    # city_terrain_1 kept fixed — NOT shifted with the -5/-5 translation.
     "city_terrain_1":            "28 46 0 0 0 0",
-    "cylinder":                  "10 76 0.5 0 0 0",
-    "collapsed_industrial_3":    "118.65 -50.65 0.5 0 0 0",
+    "cylinder":                  "5 71 0.5 0 0 0",
+    "collapsed_industrial_3":    "113.65 -55.65 0.5 0 0 0",
+    # Hub pads and drone spawns — shifted to match runtime hub anchors.
+    "charging_center_nw":        "-35 85 2 0 0 0",
+    "charging_center_ne":        "150 85 2 0 0 0",
+    "charging_center_se":        "150 -100 2 0 0 0",
+    "charging_center_sw":        "-35 -100 2 0 0 0",
+    "drone_nw":                  "-35 85 2.4869992329768795 -8.5445062012855555e-11 1.0395143568046034e-09 -0.0099999999999387228",
+    "drone_ne":                  "150 85 2.4869998863227787 -7.3285799014430422e-11 3.6894771916582323e-10 -3.2726802546189201e-16",
+    "drone_se":                  "150 -100 2.4869991567483529 -9.133450425035478e-11 7.3671019782729224e-10 -0.010000000000007758",
+    "drone_sw":                  "-35 -100 2.4869992251862918 -8.5086104463878623e-11 1.0829261714452053e-09 0.030000000000117957",
 }
 
 # Create duplicate indian_house instances each time from the source world template.
@@ -180,102 +192,102 @@ NEW_SURVIVORS = """\
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model</name>
-            <pose>-20 70 2.62 0 0 0</pose>
+            <pose>-25 65 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_1</name>
-            <pose>18 38 2.62 0 0 0</pose>
+            <pose>13 33 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_2</name>
-            <pose>60 5 2.62 0 0 0</pose>
+            <pose>55 0 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_3</name>
-            <pose>108 70 2.62 0 0 0</pose>
+            <pose>103 65 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_4</name>
-            <pose>138 38 2.62 0 0 0</pose>
+            <pose>133 33 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_5</name>
-            <pose>80 5 2.62 0 0 0</pose>
+            <pose>75 0 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_6</name>
-            <pose>-20 -30 2.62 0 0 0</pose>
+            <pose>-25 -35 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_7</name>
-            <pose>18 -38 2.62 0 0 0</pose>
+            <pose>13 -43 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_8</name>
-            <pose>60 -68 2.62 0 0 0</pose>
+            <pose>55 -73 2.62 0 0 0</pose>
     </include>
     <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_9</name>
-            <pose>108 -30 2.62 0 0 0</pose>
+            <pose>103 -35 2.62 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_10</name>
-            <pose>138 -38 2.62 0 0 0</pose>
+            <pose>133 -43 2.62 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_11</name>
-            <pose>80 -68 2.62 0 0 0</pose>
+            <pose>75 -73 2.62 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_12</name>
-            <pose>-2 28 4 0 0 0</pose>
+            <pose>-7 23 4 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_13</name>
-            <pose>34.54 52 5 0 0 0</pose>
+            <pose>29.54 47 5 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_14</name>
-            <pose>69.39 54.04 5 0 0 0</pose>
+            <pose>64.39 49.04 5 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_15</name>
-            <pose>120.27 52 5 0 0 0</pose>
+            <pose>115.27 47 5 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_16</name>
-            <pose>4 -41.7 5 0 0 0</pose>
+            <pose>-1 -46.7 5 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_17</name>
-            <pose>0.62 -18.36 5 0 0 0</pose>
+            <pose>-4.38 -23.36 5 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_18</name>
-            <pose>121.6 -13.86 5 0 0 0</pose>
+            <pose>116.6 -18.86 5 0 0 0</pose>
         </include>
         <include>
             <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
             <name>survivor_model_19</name>
-            <pose>84 -54 5 0 0 0</pose>
+            <pose>79 -59 5 0 0 0</pose>
     </include>"""
 
 

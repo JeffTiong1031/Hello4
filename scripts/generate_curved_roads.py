@@ -426,28 +426,28 @@ def main() -> None:
 
     routes: list[list[Point]] = [
         # Route 1: Upper E-W ring — NW section forms a smooth northward arch between
-        # (-18,70) and (18,70) peaking at y=76, well clear of the building blocks.
+        # (-23,65) and (13,65) peaking at y=71, well clear of the building blocks.
         # Five arch control points keep per-step heading deltas below 0.85 rad.
-        # Left side uses midpoint anchor (-18,55) to suppress the Catmull-Rom S-curve.
-        [(-18, 70), (-12, 74), (0, 76), (12, 74), (18, 70), (60, 70), (108, 70), (138, 70),
-         (138, 38), (108, 38), (60, 38), (18, 38), (-5, 40), (-18, 40), (-18, 55), (-18, 70)],
+        # Left side uses midpoint anchor (-23,50) to suppress the Catmull-Rom S-curve.
+        [(-23, 65), (-17, 69), (-5, 71), (7, 69), (13, 65), (55, 65), (103, 65), (133, 65),
+         (133, 33), (103, 33), (55, 33), (13, 33), (-10, 35), (-23, 35), (-23, 50), (-23, 65)],
         # Route 2: Middle E-W ring — rectangular loop
-        [(-20, 5), (18, 5), (60, 5), (108, 5), (138, 5),
-         (138, -30), (108, -30), (60, -30), (18, -30), (-20, -30), (-20, 5)],
+        [(-25, 0), (13, 0), (55, 0), (103, 0), (133, 0),
+         (133, -35), (103, -35), (55, -35), (13, -35), (-25, -35), (-25, 0)],
         # Route 3: Lower E-W ring — rectangular with SW corner gentle curve
-        [(-20, -38), (18, -38), (60, -38), (108, -38), (138, -38),
-         (138, -68), (108, -68), (60, -68), (18, -68), (-18, -68), (-20, -55), (-20, -38)],
-        # Route 4: Left N-S connector — shares Route 1's NW/SW corners at x=-18,
-        # then transitions to x=-20 southward.
-        [(-18, 70), (-18, 55), (-18, 40), (-20, 5), (-20, -30), (-20, -38)],
-        # Route 5: Left-centre N-S connector (x = 18)
-        [(18, 70), (18, 38), (18, 5), (18, -30), (18, -38), (18, -68)],
-        # Route 6: Centre N-S connector — gentle S-curve near x = 55–60
-        [(60, 70), (55, 57), (60, 38), (60, 5), (60, -30), (60, -38), (60, -68)],
-        # Route 7: Right-centre N-S connector (x = 108)
-        [(108, 70), (108, 38), (108, 5), (108, -30), (108, -38), (108, -68)],
-        # Route 8: Right N-S connector (x = 138)
-        [(138, 70), (138, 38), (138, 5), (138, -38), (138, -68)],
+        [(-25, -43), (13, -43), (55, -43), (103, -43), (133, -43),
+         (133, -73), (103, -73), (55, -73), (13, -73), (-23, -73), (-25, -60), (-25, -43)],
+        # Route 4: Left N-S connector — shares Route 1's NW/SW corners at x=-23,
+        # then transitions to x=-25 southward.
+        [(-23, 65), (-23, 50), (-23, 35), (-25, 0), (-25, -35), (-25, -43)],
+        # Route 5: Left-centre N-S connector (x = 13)
+        [(13, 65), (13, 33), (13, 0), (13, -35), (13, -43), (13, -73)],
+        # Route 6: Centre N-S connector — gentle S-curve near x = 50–55
+        [(55, 65), (50, 52), (55, 33), (55, 0), (55, -35), (55, -43), (55, -73)],
+        # Route 7: Right-centre N-S connector (x = 103)
+        [(103, 65), (103, 33), (103, 0), (103, -35), (103, -43), (103, -73)],
+        # Route 8: Right N-S connector (x = 133)
+        [(133, 65), (133, 33), (133, 0), (133, -43), (133, -73)],
     ]
 
     segments, diags = to_road_segments(routes, step=args.step, width=args.width)

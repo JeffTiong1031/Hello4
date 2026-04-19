@@ -31,14 +31,36 @@ WORLD_DATA = REPO_ROOT / "world" / "target_buildings.json"
 DEFAULT_LOG_DIR = REPO_ROOT / "logs" / "telemetry"
 DEFAULT_WORLD_NAME = os.environ.get("DASHBOARD_WORLD_NAME", "disaster_zone_new")
 
+# Mission UI state file. Written by designated_route.py (and any future
+# orchestrator) to signal frontend-only flags such as whether the scan-cover
+# overlay should be hidden. The file is intentionally tiny and best-effort:
+# missing / malformed → assume defaults (overlay enabled).
+MISSION_UI_STATE_PATH = Path(
+    os.environ.get(
+        "MISSION_UI_STATE_PATH",
+        str(REPO_ROOT / "logs" / "mission_ui_state.json"),
+    )
+)
+
+# Survivor discovery state file, written by scripts/survivor_state.py's
+# SurvivorState class. The backend reads it with mtime caching each
+# broadcast tick and embeds the payload into fleet frames so the frontend
+# can show per-drone survivor counts and reveal discovered survivors.
+SURVIVOR_STATE_PATH = Path(
+    os.environ.get(
+        "SURVIVOR_STATE_PATH",
+        str(REPO_ROOT / "logs" / "survivor_state.json"),
+    )
+)
+
 # Spawn poses match the drone models pre-placed in
 # world/disaster_zone_newest.sdf, which sit on top of each charging pad.
 # (name, mavlink_udp_port, mavsdk_server_port, spawn_pose_xyz_yaw)
 DRONES: List[Dict] = [
-    {"name": "drone_nw", "udp": 14540, "server": 50051, "spawn": (-25.0, 85.0, 2.49, 0.0)},
+    {"name": "drone_nw", "udp": 14540, "server": 50051, "spawn": (-35.0, 85.0, 2.49, 0.0)},
     {"name": "drone_ne", "udp": 14541, "server": 50052, "spawn": (150.0, 85.0, 2.49, 0.0)},
-    {"name": "drone_se", "udp": 14542, "server": 50053, "spawn": (150.0, -90.0, 2.49, 0.0)},
-    {"name": "drone_sw", "udp": 14543, "server": 50054, "spawn": (-25.0, -90.0, 2.49, 0.0)},
+    {"name": "drone_se", "udp": 14542, "server": 50053, "spawn": (150.0, -100.0, 2.49, 0.0)},
+    {"name": "drone_sw", "udp": 14543, "server": 50054, "spawn": (-35.0, -100.0, 2.49, 0.0)},
 ]
 
 # ── Load-shaping knobs (env-configurable) ─────────────────────────────────
@@ -155,7 +177,7 @@ class DroneState:
             return "charging" if self.battery_pct < 99.5 else "idle"
         return "landed"
 
-    def snapshot(self, now: float) -> Dict:
+    def snapshot(self, now: float, survivors_found: int = 0) -> Dict:
         self._tick_battery(now)
         # PX4 telemetry battery wins only when it actually reports a drained
         # value (< 99.5%); otherwise stick with the virtual model so the UI
@@ -184,6 +206,7 @@ class DroneState:
             "in_air": self.in_air,
             "status": status,
             "battery": round(display_battery, 1),
+            "survivors_found": int(survivors_found),
             "mav_age_ms": int(max(0.0, now - self.mav_last_update) * 1000) if self.mav_last_update else None,
             "gz_age_ms": int(max(0.0, now - self.gz_last_update) * 1000) if self.gz_last_update else None,
         }
@@ -220,9 +243,13 @@ class FleetRegistry:
             ds.heading_deg = heading_deg
         ds.gz_last_update = time.time()
 
-    def snapshot(self) -> List[Dict]:
+    def snapshot(self, per_drone_survivors: Optional[Dict[str, int]] = None) -> List[Dict]:
         now = time.time()
-        return [ds.snapshot(now) for ds in self.drones.values()]
+        pds = per_drone_survivors or {}
+        return [
+            ds.snapshot(now, survivors_found=int(pds.get(ds.name, 0) or 0))
+            for ds in self.drones.values()
+        ]
 
 
 class MavsdkSubscriber:
@@ -527,6 +554,143 @@ class WebSocketHub:
                     self.clients.discard(ws)
 
 
+class MissionUiStateReader:
+    """Polls the mission UI state file with mtime-based caching.
+
+    Reads at most once per `min_interval_s` AND only re-parses when mtime
+    changes. The file is tiny (a few bytes) but the broadcast loop runs
+    at STREAM_HZ, so even a cheap stat per tick is unnecessary. Returns
+    a dict embedded into outgoing fleet frames; if anything goes wrong
+    (file missing, malformed JSON, IO error) the cached payload is
+    returned — defaulting to overlay-enabled.
+    """
+
+    DEFAULT_PAYLOAD: Dict = {"disable_scan_overlay": False}
+
+    def __init__(self, path: Path, min_interval_s: float = 0.25):
+        self._path = path
+        self._min_interval = max(0.0, min_interval_s)
+        self._cached: Dict = dict(self.DEFAULT_PAYLOAD)
+        self._cached_mtime: float = -1.0
+        self._last_check: float = 0.0
+
+    def get(self) -> Dict:
+        now = time.monotonic()
+        if now - self._last_check < self._min_interval:
+            return self._cached
+        self._last_check = now
+        try:
+            st = self._path.stat()
+        except FileNotFoundError:
+            self._cached = dict(self.DEFAULT_PAYLOAD)
+            self._cached_mtime = -1.0
+            return self._cached
+        except OSError:
+            return self._cached
+        if st.st_mtime == self._cached_mtime:
+            return self._cached
+        try:
+            raw = self._path.read_text(encoding="utf-8")
+            data = json.loads(raw)
+        except (OSError, json.JSONDecodeError):
+            return self._cached
+        if not isinstance(data, dict):
+            return self._cached
+        # Whitelist the fields we forward to the frontend so a noisy writer
+        # can't grow the fleet frame unboundedly.
+        out: Dict = {
+            "disable_scan_overlay": bool(data.get("disable_scan_overlay", False)),
+        }
+        src = data.get("source")
+        if isinstance(src, str):
+            out["source"] = src
+        ts = data.get("ts")
+        if isinstance(ts, (int, float)):
+            out["ts"] = float(ts)
+        self._cached = out
+        self._cached_mtime = st.st_mtime
+        return self._cached
+
+
+class SurvivorStateReader:
+    """Polls the shared survivor discovery state file with mtime caching.
+
+    Mirrors the caching pattern used by MissionUiStateReader so the
+    broadcast loop does not stat/parse the file on every tick. Returns
+    the full payload (total, survivor_ids, per_drone, discovered, etc.)
+    that's embedded into fleet frames. When the file is missing (no
+    mission has run yet) the default payload with total=0 is returned.
+    """
+
+    DEFAULT_PAYLOAD: Dict = {
+        "mission_id": None,
+        "total": 0,
+        "survivor_ids": [],
+        "non_building_ids": [],
+        "discovered": {},
+        "per_drone": {},
+        "discovered_ids": [],
+        "updated_ts": None,
+        "source_phase": None,
+    }
+
+    def __init__(self, path: Path, min_interval_s: float = 0.25):
+        self._path = path
+        self._min_interval = max(0.0, min_interval_s)
+        self._cached: Dict = dict(self.DEFAULT_PAYLOAD)
+        self._cached_mtime: float = -1.0
+        self._last_check: float = 0.0
+
+    def get(self) -> Dict:
+        now = time.monotonic()
+        if now - self._last_check < self._min_interval:
+            return self._cached
+        self._last_check = now
+        try:
+            st = self._path.stat()
+        except FileNotFoundError:
+            self._cached = dict(self.DEFAULT_PAYLOAD)
+            self._cached_mtime = -1.0
+            return self._cached
+        except OSError:
+            return self._cached
+        if st.st_mtime == self._cached_mtime:
+            return self._cached
+        try:
+            raw = self._path.read_text(encoding="utf-8")
+            data = json.loads(raw)
+        except (OSError, json.JSONDecodeError):
+            return self._cached
+        if not isinstance(data, dict):
+            return self._cached
+        discovered = data.get("discovered") or {}
+        if not isinstance(discovered, dict):
+            discovered = {}
+        per_drone = data.get("per_drone") or {}
+        if not isinstance(per_drone, dict):
+            per_drone = {}
+        survivor_ids = data.get("survivor_ids") or []
+        if not isinstance(survivor_ids, list):
+            survivor_ids = []
+        non_building_ids = data.get("non_building_ids") or []
+        if not isinstance(non_building_ids, list):
+            non_building_ids = []
+        out: Dict = {
+            "mission_id": data.get("mission_id"),
+            "total": int(data.get("total") or len(survivor_ids)),
+            "survivor_ids": list(survivor_ids),
+            "non_building_ids": list(non_building_ids),
+            "discovered": discovered,
+            "discovered_ids": sorted(discovered.keys()),
+            "per_drone": {k: int(v) for k, v in per_drone.items()},
+            "updated_ts": data.get("updated_ts"),
+            "source_phase": data.get("source_phase"),
+        }
+        self._cached = out
+        self._cached_mtime = st.st_mtime
+        return self._cached
+
+
 class DashboardService:
     def __init__(self, log_dir: Path, world_name: str):
         self.registry = FleetRegistry()
@@ -535,6 +699,8 @@ class DashboardService:
         self.mav_subs: List[MavsdkSubscriber] = []
         self.gazebo = GazeboFallback(self.registry, world_name)
         self._stream_task: Optional[asyncio.Task] = None
+        self.mission_state = MissionUiStateReader(MISSION_UI_STATE_PATH)
+        self.survivor_state = SurvivorStateReader(SURVIVOR_STATE_PATH)
 
     async def start(self) -> None:
         print(
@@ -556,10 +722,20 @@ class DashboardService:
     async def _broadcast_loop(self) -> None:
         next_tick = time.time()
         while True:
+            survivors_payload = self.survivor_state.get()
+            per_drone_counts = survivors_payload.get("per_drone") or {}
             frame = {
                 "type": "fleet",
                 "ts": time.time(),
-                "drones": self.registry.snapshot(),
+                "drones": self.registry.snapshot(per_drone_counts),
+                "mission": self.mission_state.get(),
+                "survivors": {
+                    "mission_id": survivors_payload.get("mission_id"),
+                    "total": survivors_payload.get("total", 0),
+                    "discovered_ids": survivors_payload.get("discovered_ids", []),
+                    "per_drone": survivors_payload.get("per_drone", {}),
+                    "updated_ts": survivors_payload.get("updated_ts"),
+                },
             }
             payload = json.dumps(frame, separators=(",", ":"))
             if self.logger.enabled:
