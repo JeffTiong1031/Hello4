@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 export type DroneStatus = 'idle' | 'searching' | 'charging' | 'returning' | 'flying' | 'landed';
+export type SimulationViewMode = 'TPP' | 'AI_COMMANDER';
 
 export interface Drone {
     id: string;
@@ -27,6 +28,11 @@ export interface Survivor {
     discovered: boolean;
     bodyTemp?: number;
     timeFound?: number;
+    /** Authoritative drone attribution from backend survivor_state (when
+     *  available). Falls back to nearest-drone heuristic in the generator. */
+    discoveredBy?: string;
+    /** Source phase the discovery came from (e.g. "scan_building"). */
+    discoveredPhase?: string;
 }
 
 export type Point = { x: number; y: number };
@@ -35,6 +41,95 @@ export interface ReasoningHistory {
     timestamp: number;
     reason: string;
 }
+
+// ---------------------------------------------------------------------------
+// Structured reasoning — one turn = one commander card + one grouped agent card.
+// The generator emits fully-formed turns (all required agents already present);
+// the UI renders directly from these fields, never from free-form strings.
+// ---------------------------------------------------------------------------
+
+export type ReasoningPhase = 'lawnmower' | 'scan_building';
+export type ReasoningTurnKind =
+    | 'seed'
+    | 'phase'
+    | 'strategy'
+    | 'survivor'
+    | 'survivor_stage1'
+    | 'survivor_stage2'
+    | 'survivor_alert'
+    | 'lifecycle'
+    | 'mission_end';
+
+/** Mission-lifecycle event codes emitted once per real transition. Recorded
+ *  on the turn so the UI can style/group lifecycle events distinctly. */
+export type LifecycleEventCode =
+    | 'online'
+    | 'arming'
+    | 'movetoscan'
+    | 'recall_charging'
+    | 'landing_at_base'
+    | 'startcharging'
+    | 'chargingend'
+    | 'arming_return'
+    | 'resume_mission'
+    | 'back_to_base'
+    | 'landing_complete'
+    | 'end';
+
+export interface TurnCommander {
+    name: string;
+    reasoning: string;
+    mcp: string;
+}
+
+export interface TurnAgentRow {
+    id: string;
+    /** Raw backend node id; never rendered. */
+    senderNode?: string;
+    name: string;
+    reasoning: string;
+    mcp: string;
+}
+
+export interface ReasoningTurn {
+    id: string;
+    timestamp: number;
+    phase?: ReasoningPhase;
+    kind: ReasoningTurnKind;
+    commander: TurnCommander;
+    agents: TurnAgentRow[];
+    /** Always true at publish time — the generator only emits complete turns. */
+    completed: boolean;
+    /** Dedupe signature; identical signatures are not re-pushed. */
+    signature: string;
+    /** Optional: one-line summary of all agent assignments (CoT line 3). */
+    assignmentSummary?: string;
+    /** Optional: discovered survivors snapshot at emission time (CoT line 2). */
+    discoveredCount?: number;
+    /** Optional: lifecycle event code if this turn was emitted from a
+     *  mission-lifecycle transition. */
+    eventCode?: LifecycleEventCode;
+}
+
+/** Friendly display name lookup. Raw node ids must never leak into the UI. */
+export function friendlyAgentName(node: string | undefined): string {
+    if (!node) return 'Unknown Agent';
+    switch (node) {
+        case 'commander_node': return 'Commander';
+        case 'agent_node/best_route': return 'Best Route Agent';
+        case 'agent_node/drone_nw': return 'Drone_NW Agent';
+        case 'agent_node/drone_ne': return 'Drone_NE Agent';
+        case 'agent_node/drone_se': return 'Drone_SE Agent';
+        case 'agent_node/drone_sw': return 'Drone_SW Agent';
+        case 'agent_node/detection': return 'Detection Agent';
+        case 'agent_node/database': return 'Database Agent';
+        default: return 'Unknown Agent';
+    }
+}
+
+/** Hard cap on reasoning turn history. Turns are larger than the old
+ *  per-event records so the cap is lower. */
+export const REASONING_TURN_CAP = 80;
 
 export interface MissionUiState {
     /** When true, hide the scan-cover overlay (designated_route --skip-lawnmower). */
@@ -49,8 +144,7 @@ export interface ScanRevealCell {
     wy: number;
 }
 
-/** Hard cap on reveal cell count to keep the SVG mask DOM bounded. Lives in
- *  the store so it survives LiveMap remounts. */
+/** Hard cap on reveal cell count to keep the SVG mask DOM bounded. */
 export const SCAN_MAX_REVEAL_CELLS = 1500;
 
 interface SwarmState {
@@ -61,16 +155,16 @@ interface SwarmState {
     orchestratorReason: string;
     orchestratorHistory: ReasoningHistory[];
     totalSurvivors: number;
-    viewMode: 'TPP' | 'FPP';
-    /** Whether the scan-cover overlay should be rendered. Default true.
-     *  Toggled off when the backend reports a mission with disable_scan_overlay. */
+    viewMode: SimulationViewMode;
     scanOverlayEnabled: boolean;
     mission: MissionUiState;
-    /** Persistent revealed cells for the scan-cover overlay. Kept in the
-     *  store (not in LiveMap) so they survive panel/view-mode switches that
-     *  unmount/remount LiveMap. */
     scanRevealCells: ScanRevealCell[];
     scanRevealKeys: Set<string>;
+    /** Rolling buffer of structured reasoning turns. */
+    reasoningTurns: ReasoningTurn[];
+    /** Gate flag: the AI Commander reasoning pipeline only runs once the
+     *  user presses Start in the AI Commander modal. */
+    aiCommanderStarted: boolean;
 
     setRunning: (isRunning: boolean) => void;
     updateDrone: (id: string, data: Partial<Drone>) => void;
@@ -78,22 +172,23 @@ interface SwarmState {
     setMissionState: (m: Partial<MissionUiState>) => void;
     discoverSurvivor: (id: string) => void;
     addExploredCell: (x: number, y: number) => void;
-    setViewMode: (mode: 'TPP' | 'FPP') => void;
+    setViewMode: (mode: SimulationViewMode) => void;
     appendScanReveals: (cells: ScanRevealCell[]) => void;
     clearScanReveals: () => void;
-    /** Seed the survivor roster from MapData.survivor_models at app load.
-     *  Survivors start hidden (`discovered=false`); the backend's survivor
-     *  payload reveals them as drones find them. Idempotent — a second call
-     *  with the same ids is a no-op. */
     initSurvivors: (list: Array<{ id: string; x: number; y: number }>) => void;
-    /** Apply the global survivor payload from a FleetFrame. Marks any
-     *  newly-discovered survivor, updates totalSurvivors, and keeps
-     *  drone.survivorsFound in sync with per_drone. */
     applySurvivorState: (payload: {
         total?: number;
         discoveredIds?: string[];
         perDrone?: Record<string, number>;
+        /** Per-survivor id -> { drone, phase } mapping from authoritative
+         *  backend source. When omitted, attribution falls back to
+         *  nearest-drone heuristic in the reasoning generator. */
+        discovered?: Record<string, { drone?: string | null; phase?: string | null }>;
     }) => void;
+    /** Push one fully-formed turn. No-op when the signature matches the
+     *  previous turn (dedupe) — prevents repeated identical summaries. */
+    pushReasoningTurn: (turn: ReasoningTurn) => void;
+    setAiCommanderStarted: (started: boolean) => void;
     reset: () => void;
 }
 
@@ -103,9 +198,6 @@ const createInitialHistory = (id: string): ReasoningHistory[] => [
     { timestamp: Date.now(), reason: 'Awaiting commands' },
 ];
 
-// Gazebo fleet IDs and spawn poses — mirror the `SPAWN_POSES` in LiveMap,
-// `DRONE_PROFILES` in scripts/designated_route.py, and the drone models in
-// world/disaster_zone_newest.sdf.
 export const GAZEBO_SPAWN_POSES = [
     { id: 'drone_nw', x: -35, y: 85 },
     { id: 'drone_ne', x: 150, y: 85 },
@@ -152,8 +244,35 @@ export const useSwarmStore = create<SwarmState>()((set) => ({
     mission: INITIAL_MISSION,
     scanRevealCells: [],
     scanRevealKeys: new Set<string>(),
+    reasoningTurns: [],
+    aiCommanderStarted: false,
 
     setRunning: (isRunning) => set({ isRunning }),
+
+    pushReasoningTurn: (turn) => set((state) => {
+        if (!turn) return {};
+        const last = state.reasoningTurns[state.reasoningTurns.length - 1];
+        // Dedupe: if the last turn has the exact same signature, skip. This
+        // catches "strategy" summaries that haven't meaningfully changed
+        // between ticks, while still letting critical turns (like survivor
+        // detections) through because their signatures are unique per id.
+        if (last && last.signature === turn.signature) return {};
+        const combined = state.reasoningTurns.concat(turn);
+        const trimmed = combined.length > REASONING_TURN_CAP
+            ? combined.slice(combined.length - REASONING_TURN_CAP)
+            : combined;
+        return { reasoningTurns: trimmed };
+    }),
+
+    setAiCommanderStarted: (started) => set((state) => {
+        if (state.aiCommanderStarted === started) return {};
+        // Wipe any stale turns when (re)starting so the user gets a clean
+        // feed rather than resuming on top of old content.
+        if (started) {
+            return { aiCommanderStarted: true, reasoningTurns: [] };
+        }
+        return { aiCommanderStarted: false };
+    }),
 
     appendScanReveals: (incoming) => set((state) => {
         if (!incoming || incoming.length === 0) return {};
@@ -185,8 +304,6 @@ export const useSwarmStore = create<SwarmState>()((set) => ({
 
     setMissionState: (m) => set((state) => {
         const merged: MissionUiState = { ...state.mission, ...m };
-        // scanOverlayEnabled is the inverse of disableScanOverlay; collapsed
-        // here so consumers can subscribe to one boolean.
         return {
             mission: merged,
             scanOverlayEnabled: !merged.disableScanOverlay,
@@ -198,9 +315,6 @@ export const useSwarmStore = create<SwarmState>()((set) => ({
     })),
 
     updateFleet: (fleetData) => set((state) => {
-        // Tolerate backend frames that populate either `id` or `name` (the
-        // python backend sets both to the drone name; older snapshots only
-        // carried `name`).
         const byId = new Map<string, Partial<Drone>>();
         for (const d of fleetData) {
             if (!d) continue;
@@ -224,8 +338,6 @@ export const useSwarmStore = create<SwarmState>()((set) => ({
                 lastTelemetryMs: now,
             };
         });
-        // Any ids we didn't know about are new (e.g. backend added a drone)
-        // — insert with safe defaults rather than dropping them.
         for (const [id, update] of byId) {
             merged.push({
                 id,
@@ -279,28 +391,36 @@ export const useSwarmStore = create<SwarmState>()((set) => ({
         };
     }),
 
-    applySurvivorState: ({ total, discoveredIds, perDrone }) => set((state) => {
+    applySurvivorState: ({ total, discoveredIds, perDrone, discovered }) => set((state) => {
         const nextTotal = typeof total === 'number' && total > 0
             ? total
             : state.totalSurvivors;
-        // Backend `discovered_ids` is AUTHORITATIVE: a survivor present in
-        // the set is discovered, anything absent is not. We both promote
-        // (false→true) and demote (true→false) accordingly — otherwise a
-        // tab kept open across mission runs would carry stale discovered
-        // flags from a previous run (e.g. after a skip-lawnmower reseed
-        // narrows the discovered set). On demotion we clear timeFound so
-        // the panel doesn't show a bogus "found at" timestamp for a
-        // survivor that is no longer marked found.
         const discoveredSet = new Set(discoveredIds ?? []);
         let survivorsChanged = false;
         const nextSurvivors = state.survivors.map((s) => {
             const shouldBeDiscovered = discoveredSet.has(s.id);
-            if (shouldBeDiscovered === s.discovered) return s;
+            const meta = discovered ? discovered[s.id] : undefined;
+            const nextBy = meta && typeof meta.drone === 'string' ? meta.drone : undefined;
+            const nextPhase = meta && typeof meta.phase === 'string' ? meta.phase : undefined;
+            const attrChanged = nextBy !== s.discoveredBy || nextPhase !== s.discoveredPhase;
+            if (shouldBeDiscovered === s.discovered && !attrChanged) return s;
             survivorsChanged = true;
             if (shouldBeDiscovered) {
-                return { ...s, discovered: true, timeFound: s.timeFound ?? Date.now() };
+                return {
+                    ...s,
+                    discovered: true,
+                    timeFound: s.timeFound ?? Date.now(),
+                    discoveredBy: nextBy,
+                    discoveredPhase: nextPhase,
+                };
             }
-            return { ...s, discovered: false, timeFound: undefined };
+            return {
+                ...s,
+                discovered: false,
+                timeFound: undefined,
+                discoveredBy: undefined,
+                discoveredPhase: undefined,
+            };
         });
         let dronesChanged = false;
         const nextDrones = perDrone
@@ -340,5 +460,7 @@ export const useSwarmStore = create<SwarmState>()((set) => ({
         mission: INITIAL_MISSION,
         scanRevealCells: [],
         scanRevealKeys: new Set<string>(),
+        reasoningTurns: [],
+        aiCommanderStarted: false,
     }),
 }));

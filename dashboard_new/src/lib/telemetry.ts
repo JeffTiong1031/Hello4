@@ -35,11 +35,22 @@ export interface MissionState {
  *  Produced by scripts/survivor_state.py; consumed by useSwarmStore to
  *  drive the total / per-drone counts and reveal discovered survivors on
  *  the map. */
+export interface SurvivorDiscoveryMeta {
+  /** Authoritative drone id that discovered the survivor, or null if the
+   *  mission bootstrap pre-seeded the record without attribution. */
+  drone?: string | null;
+  phase?: string | null;
+  ts?: number | null;
+}
+
 export interface SurvivorsState {
   mission_id?: string | null;
   total: number;
   discovered_ids: string[];
   per_drone: Record<string, number>;
+  /** Per-survivor discovery metadata keyed by survivor id. Absent on old
+   *  backends → frontend falls back to nearest-drone heuristic. */
+  discovered?: Record<string, SurvivorDiscoveryMeta>;
   updated_ts?: number | null;
 }
 

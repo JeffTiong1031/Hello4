@@ -6,7 +6,11 @@ import { useState } from "react";
 
 export default function BottomSidebar() {
   const [isOpen, setIsOpen] = useState(true);
-  const { isRunning, setRunning, reset, survivors, exploredCells, drones, totalSurvivors } = useSwarmStore();
+  const { isRunning, setRunning, reset, survivors, exploredCells, drones, totalSurvivors, viewMode } = useSwarmStore();
+
+  if (viewMode === 'AI_COMMANDER') {
+    return null;
+  }
 
   const foundCount = survivors.filter(s => s.discovered).length;
   const coverageCount = exploredCells.size;

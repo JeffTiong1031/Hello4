@@ -60,7 +60,6 @@ export default function SimulationHeader() {
           </button>
           God's Eye
         </h1>
-        <p className="text-sm font-medium text-slate-500 mt-1 pl-12 uppercase tracking-widest">Swarm Orchestration</p>
       </div>
 
       <div 

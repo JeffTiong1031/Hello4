@@ -734,6 +734,10 @@ class DashboardService:
                     "total": survivors_payload.get("total", 0),
                     "discovered_ids": survivors_payload.get("discovered_ids", []),
                     "per_drone": survivors_payload.get("per_drone", {}),
+                    # Forward per-survivor attribution (drone/phase/ts) so the
+                    # frontend can source the responder from authoritative
+                    # state instead of falling back to a nearest-drone guess.
+                    "discovered": survivors_payload.get("discovered", {}),
                     "updated_ts": survivors_payload.get("updated_ts"),
                 },
             }

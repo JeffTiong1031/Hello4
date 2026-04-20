@@ -43,14 +43,14 @@ export default function MapCanvas({ focusedDroneId }: { focusedDroneId?: string 
       let currentOffset = offset;
       let currentScale = scale;
 
-      // FPP Mode Logic
+      // Focused-drone mode logic
       if (focusedDroneId) {
         const drone = drones.find(d => d.id === focusedDroneId);
         if (drone) {
           // Center drone
           const dronePixelX = drone.x * CELL_SIZE + CELL_SIZE / 2;
           const dronePixelY = drone.y * CELL_SIZE + CELL_SIZE / 2;
-          currentScale = 1.2; // Fixed zoom for FPP
+          currentScale = 1.2; // Fixed zoom for focused-drone mode
           currentOffset = {
             x: canvas.width / 2 - dronePixelX * currentScale,
             y: canvas.height / 2 - dronePixelY * currentScale
@@ -184,7 +184,7 @@ export default function MapCanvas({ focusedDroneId }: { focusedDroneId?: string 
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [scale, offset, drones, survivors, exploredCells]);
+  }, [scale, offset, drones, survivors, exploredCells, focusedDroneId]);
 
   // Container resize handler
   useEffect(() => {

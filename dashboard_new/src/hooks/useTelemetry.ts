@@ -149,6 +149,7 @@ export function useTelemetry(url: string = DEFAULT_WS_URL) {
               total: survivors.total,
               discoveredIds: survivors.discovered_ids,
               perDrone: survivors.per_drone,
+              discovered: survivors.discovered,
             });
           }
         }

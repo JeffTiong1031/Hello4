@@ -308,7 +308,7 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
   }, [drones]);
 
   // Persistent reveal trail for the scan-cover overlay lives in the Zustand
-  // store so it survives LiveMap remounts (e.g. TPP/FPP switches, panel
+  // store so it survives LiveMap remounts (e.g. layout changes, panel
   // navigation). Here we only compute new cells from incoming telemetry and
   // append them; dedup and the FIFO cap happen inside the store action.
   useEffect(() => {
@@ -538,12 +538,17 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
   return (
     <div
       ref={wrapperRef}
-      style={{ position: "relative", width: "100%", height: "100%" }}
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        background: "linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%)",
+      }}
     >
     <svg
       ref={svgRef}
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-      preserveAspectRatio="xMidYMid meet"
+      preserveAspectRatio="xMinYMid meet"
       style={{
         width: "100%",
         height: "100%",

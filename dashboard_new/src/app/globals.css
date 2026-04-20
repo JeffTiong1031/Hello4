@@ -59,4 +59,71 @@
   .styled-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
   }
+
+  /* Chain-style connector between Commander card and Agent Responses card.
+     Each .chain-link is an oval ring; stacking several with a staggered
+     wave animation gives a subtle chain-flowing-downward effect that reads
+     as a chain rather than a plain arrow. */
+  .chain-link {
+    display: block;
+    border: 2px solid rgba(37, 99, 235, 0.55);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.25) inset;
+    animation: chain-wave 1.4s ease-in-out infinite;
+    opacity: 0.45;
+  }
+  .chain-link--chat {
+    width: 14px;
+    height: 8px;
+    margin: 1px 0;
+  }
+  .chain-link--cot {
+    width: 10px;
+    height: 6px;
+    margin: 1px 0;
+  }
+
+  @keyframes chain-wave {
+    0%, 100% {
+      opacity: 0.35;
+      transform: translateY(-1px) scale(0.92);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(1px) scale(1);
+      border-color: rgba(14, 165, 233, 0.95);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .chain-link--chat { width: 12px; height: 7px; }
+  }
+
+  /* Commander alert card — light-red glow to distinguish survivor summary
+     from ordinary commander reasoning. Preserves existing layout; only
+     adds a subtle pulsing box-shadow. */
+  .commander-alert-card {
+    animation: commander-alert-glow 2.2s ease-in-out infinite;
+    box-shadow:
+      0 0 0 1px rgba(244, 63, 94, 0.35),
+      0 0 18px rgba(254, 202, 202, 0.75),
+      0 8px 24px rgba(244, 63, 94, 0.18);
+  }
+
+  @keyframes commander-alert-glow {
+    0%, 100% {
+      box-shadow:
+        0 0 0 1px rgba(244, 63, 94, 0.30),
+        0 0 14px rgba(254, 202, 202, 0.55),
+        0 8px 24px rgba(244, 63, 94, 0.14);
+    }
+    50% {
+      box-shadow:
+        0 0 0 1px rgba(244, 63, 94, 0.55),
+        0 0 26px rgba(254, 202, 202, 0.95),
+        0 10px 30px rgba(244, 63, 94, 0.25);
+    }
+  }
 }
