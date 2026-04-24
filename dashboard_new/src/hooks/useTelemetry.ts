@@ -124,13 +124,32 @@ export function useTelemetry(url: string = DEFAULT_WS_URL) {
         // overlay state on every tick.
         const mission: MissionState | undefined = frame.mission;
         if (mission && typeof mission === "object") {
-          const key = `${mission.disable_scan_overlay === true ? 1 : 0}|${mission.source ?? ""}`;
+          const overrides = mission.drone_status_overrides;
+          // Serialize overrides into the dedupe key so a DAMAGED badge
+          // appearing / clearing actually triggers a store push. Sort
+          // the drone ids for stability across JSON key ordering.
+          let overridesKey = "";
+          if (overrides && typeof overrides === "object") {
+            const ids = Object.keys(overrides).sort();
+            overridesKey = ids
+              .map((id) => {
+                const o = overrides[id] ?? {};
+                return `${id}:${o.damaged ? 1 : 0}:${o.label ?? ""}:${o.image ?? ""}`;
+              })
+              .join(",");
+          }
+          const key =
+            `${mission.disable_scan_overlay === true ? 1 : 0}` +
+            `|${mission.source ?? ""}` +
+            `|${overridesKey}`;
           if (key !== lastMissionKey) {
             lastMissionKey = key;
             setMissionState({
               disableScanOverlay: mission.disable_scan_overlay === true,
               source: mission.source,
               ts: mission.ts,
+              droneStatusOverrides:
+                overrides && typeof overrides === "object" ? overrides : {},
             });
           }
         }

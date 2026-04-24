@@ -2629,6 +2629,11 @@
           <pose>114.67 49.88 8.24 0 0 0</pose>
     </include>
     <include>
+      <uri>file:///home/user/godeye-drone/models/Pikachu</uri>
+      <name>pikachu_1</name>
+          <pose>115.67 49.88 8.24 0 0 0</pose>
+    </include>
+    <include>
       <uri>file:///home/user/godeye-drone/models/survivor_person</uri>
       <name>survivor_model_5</name>
             <pose>75 0 2.62 0 0 0</pose>

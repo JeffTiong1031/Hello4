@@ -30,12 +30,16 @@ Usage:
 import argparse
 import asyncio
 import inspect
+import json
 import logging
 import math
 import os
 import socket
 import sys
+import tempfile
+import time
 from dataclasses import dataclass, fields as dc_fields, replace as dc_replace
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from mavsdk import System
@@ -1645,9 +1649,44 @@ def _build_motion_profile(args: argparse.Namespace) -> MotionProfile:
     return base
 
 
+_MISSION_UI_STATE_PATH = Path(
+    os.environ.get(
+        "MISSION_UI_STATE_PATH",
+        str(Path(__file__).resolve().parent.parent / "logs" / "mission_ui_state.json"),
+    )
+)
+
+
+def _reset_mission_ui_state() -> None:
+    # Clear any stale disable_scan_overlay=true left by a killed
+    # `designated_route --skip-lawnmower` run whose atexit never fired. A
+    # real lawnmower sweep must show the scan-cover overlay, so we force the
+    # flag off at startup. Atomic write mirrors designated_route.py.
+    payload = {
+        "disable_scan_overlay": False,
+        "source": "lawnmower_search",
+        "ts": time.time(),
+    }
+    try:
+        _MISSION_UI_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            dir=str(_MISSION_UI_STATE_PATH.parent),
+            prefix=".mission_ui_state.",
+            suffix=".tmp",
+            delete=False,
+        ) as fh:
+            tmp_path = Path(fh.name)
+            json.dump(payload, fh)
+        os.replace(str(tmp_path), str(_MISSION_UI_STATE_PATH))
+    except Exception as exc:  # noqa: BLE001 — best-effort signal
+        log.warning(f"mission UI state reset failed: {exc!r}")
+
+
 def main() -> None:
     global CFG
     args = parse_args()
+    _reset_mission_ui_state()
     CFG = _build_motion_profile(args)
     recharge_cfg = build_recharge_config(args)
     ok = preflight_validate(args.drones, args.step)

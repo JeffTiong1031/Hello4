@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Database, MapPin, Clock, Search, ShieldAlert, Thermometer, ChevronRight, Activity, Percent, Crosshair, Map, RefreshCw, Trash2, LineChart as LineChartIcon, ListFilter } from "lucide-react";
+import { ArrowLeft, Database, MapPin, Clock, Search, ShieldAlert, Thermometer, ChevronRight, Activity, Percent, Crosshair, Map, RefreshCw, Trash2, LineChart as LineChartIcon, ListFilter, X } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, BarChart, Bar, Legend } from 'recharts';
 
 interface DeploymentRecord {
@@ -16,8 +16,39 @@ interface DeploymentRecord {
   timeUsed: number;
 }
 
+// Map image assignment: Palu City gets map.png, Gapan City gets map4.png; all others cycle map1/2/3.
+const PALU_CITY_ID = "OP-IDN-P001";
+const GAPAN_CITY_ID = "OP-IDN-G001";
+const CYCLE_MAPS = ["/map_result/map1.png", "/map_result/map2.png", "/map_result/map3.png"];
+
+function getMapSrc(recordId: string, cycleIndex: number): string {
+  if (recordId === PALU_CITY_ID) return "/map_result/map.png";
+  if (recordId === GAPAN_CITY_ID) return "/map_result/map4.png";
+  return CYCLE_MAPS[cycleIndex % CYCLE_MAPS.length];
+}
+
 // Some professional-looking dummy history data
 const dummyData: DeploymentRecord[] = [
+  {
+    id: "OP-IDN-G001",
+    location: "Gapan City Urban Search",
+    address: "Nueva Ecija · 15.31°N, 120.74°E",
+    date: "4/7/2026, 9:00:00 AM",
+    survivorsFound: 32,
+    totalSurvivors: 34,
+    coverage: 98.9,
+    timeUsed: 1020, // 17m
+  },
+  {
+    id: "OP-IDN-P001",
+    location: "Palu City Earthquake Zone",
+    address: "Central Sulawesi · 0.90°S, 119.87°E",
+    date: "4/7/2026, 10:00:00 AM",
+    survivorsFound: 20,
+    totalSurvivors: 20,
+    coverage: 100,
+    timeUsed: 1500, // 25m
+  },
   {
     id: "OP-SGP-T001",
     location: "Jurong Port Chemical Spill",
@@ -164,6 +195,7 @@ export default function DatabasePage() {
   const [records, setRecords] = useState<DeploymentRecord[]>(dummyData);
   const [mounted, setMounted] = useState(false);
   const [viewMode, setViewMode] = useState<'logs' | 'analytics'>('logs');
+  const [mapPopup, setMapPopup] = useState<{ src: string; location: string } | null>(null);
 
   const fetchDeployments = async () => {
     try {
@@ -173,9 +205,11 @@ export default function DatabasePage() {
       
       // Merge API Data + Dummy Data
       const combined = [...data, ...dummyData];
-      
-      // Simple dedupe by ID
-      const uniqueRecords = combined.filter((v, i, a) => a.findIndex(t => (t.id === v.id)) === i);
+
+      // Simple dedupe by ID, then sort newest-first so ordering is consistent
+      const uniqueRecords = combined
+        .filter((v, i, a) => a.findIndex(t => t.id === v.id) === i)
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
       setRecords(uniqueRecords);
     } catch(err) {
       console.error(err);
@@ -434,7 +468,12 @@ export default function DatabasePage() {
                     <span className="text-sm font-semibold text-slate-400">{records.length} Deployments</span>
                 </div>
                 
-                {records.map((r, idx) => (
+                {(() => {
+                  let cycleIdx = 0;
+                  return records.map((r, idx) => {
+                    const mapSrc = getMapSrc(r.id, cycleIdx);
+                    if (r.id !== PALU_CITY_ID && r.id !== GAPAN_CITY_ID) cycleIdx++;
+                    return (
             <div key={idx} className="bg-white/80 border border-slate-200/80 rounded-2xl p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] backdrop-blur-lg hover:border-blue-300 hover:shadow-[0_4px_20px_rgba(59,130,246,0.1)] transition-all flex flex-col md:flex-row md:items-center justify-between gap-6 group">
               
               <div className="flex-1">
@@ -476,7 +515,16 @@ export default function DatabasePage() {
                 </div>
               </div>
 
-                <button 
+                <button
+                  title="View Map Result"
+                  onClick={() => setMapPopup({ src: mapSrc, location: r.location })}
+                  className="flex items-center gap-1.5 px-3 py-2.5 text-sm font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition-colors border border-blue-200/60 hover:border-blue-300"
+                >
+                  <Map className="w-4 h-4" />
+                  View Map
+                </button>
+
+                <button
                   onClick={() => handleDeleteRecord(r.id)}
                   title="Delete from Database"
                   className="p-3 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-colors border border-transparent hover:border-red-100"
@@ -485,7 +533,9 @@ export default function DatabasePage() {
                 </button>
               </div>
             </div>
-          ))}
+                );
+              });
+            })()}
           {records.length === 0 && (
              <div className="bg-white/40 border border-slate-200 border-dashed rounded-3xl p-12 flex flex-col items-center justify-center text-center">
                <Database className="w-10 h-10 text-slate-300 mb-3" />
@@ -496,6 +546,46 @@ export default function DatabasePage() {
         </div>
         )}
       </div>
+
+      {/* Map Result Popup */}
+      {mapPopup && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-6"
+          onClick={() => setMapPopup(null)}
+        >
+          <div
+            className="relative bg-white rounded-3xl shadow-2xl overflow-hidden max-w-4xl w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center">
+                  <Map className="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                  <p className="text-[10px] uppercase font-bold tracking-widest text-slate-400">Map Result</p>
+                  <h3 className="font-bold text-slate-800 text-sm leading-tight">{mapPopup.location}</h3>
+                </div>
+              </div>
+              <button
+                onClick={() => setMapPopup(null)}
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Map Image */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={mapPopup.src}
+              alt={`Map result for ${mapPopup.location}`}
+              className="w-full h-auto block max-h-[75vh] object-contain bg-slate-50"
+            />
+          </div>
+        </div>
+      )}
     </main>
   );
 }

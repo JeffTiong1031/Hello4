@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   FormEvent,
   KeyboardEvent,
   useCallback,
@@ -9,13 +10,27 @@ import {
   useRef,
   useState,
 } from "react";
+
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Activity,
+  AlertTriangle,
   Bot,
   Brain,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  Cpu,
+  Flag,
+  Heart,
+  Layers,
+  type LucideIcon,
   Mic,
+  Navigation,
   Paperclip,
   Play,
+  Rocket,
+  Search,
   Send,
   Sparkles,
   X,
@@ -64,7 +79,6 @@ export default function AICommanderModal({
 
   const [userMessages, setUserMessages] = useState<UserMessage[]>([]);
   const [draft, setDraft] = useState("");
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!aiCommanderStarted) return;
@@ -76,28 +90,44 @@ export default function AICommanderModal({
       const base = staggerIndex * TURN_STAGGER_MS;
       staggerIndex += 1;
 
-      const cmdTimer = window.setTimeout(() => {
-        setRevealedCommanders((prev) => {
-          if (prev.has(t.id)) return prev;
-          const next = new Set(prev);
-          next.add(t.id);
-          return next;
-        });
-        revealTimersRef.current.delete(cmdTimer);
-      }, base + COMMANDER_REVEAL_MS);
-      revealTimersRef.current.add(cmdTimer);
-
-      if (t.agents.length > 0) {
-        const groupTimer = window.setTimeout(() => {
-          setRevealedGroups((prev) => {
+      if (t.agentsOnly) {
+        // No commander card — reveal agents at the base commander delay.
+        if (t.agents.length > 0) {
+          const groupTimer = window.setTimeout(() => {
+            setRevealedGroups((prev) => {
+              if (prev.has(t.id)) return prev;
+              const next = new Set(prev);
+              next.add(t.id);
+              return next;
+            });
+            revealTimersRef.current.delete(groupTimer);
+          }, base + COMMANDER_REVEAL_MS);
+          revealTimersRef.current.add(groupTimer);
+        }
+      } else {
+        const cmdTimer = window.setTimeout(() => {
+          setRevealedCommanders((prev) => {
             if (prev.has(t.id)) return prev;
             const next = new Set(prev);
             next.add(t.id);
             return next;
           });
-          revealTimersRef.current.delete(groupTimer);
-        }, base + COMMANDER_REVEAL_MS + GROUP_REVEAL_OFFSET_MS);
-        revealTimersRef.current.add(groupTimer);
+          revealTimersRef.current.delete(cmdTimer);
+        }, base + COMMANDER_REVEAL_MS);
+        revealTimersRef.current.add(cmdTimer);
+
+        if (t.agents.length > 0) {
+          const groupTimer = window.setTimeout(() => {
+            setRevealedGroups((prev) => {
+              if (prev.has(t.id)) return prev;
+              const next = new Set(prev);
+              next.add(t.id);
+              return next;
+            });
+            revealTimersRef.current.delete(groupTimer);
+          }, base + COMMANDER_REVEAL_MS + GROUP_REVEAL_OFFSET_MS);
+          revealTimersRef.current.add(groupTimer);
+        }
       }
     }
   }, [reasoningTurns, aiCommanderStarted]);
@@ -130,10 +160,6 @@ export default function AICommanderModal({
     (id: string) => revealedGroups.has(id),
     [revealedGroups],
   );
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [chatTurns, userMessages, revealedCommanders, revealedGroups]);
 
   const handleStart = () => setAiCommanderStarted(true);
 
@@ -193,7 +219,6 @@ export default function AICommanderModal({
                   onSend={handleSend}
                   onKeyDown={handleComposerKeyDown}
                   canSend={draft.trim().length > 0}
-                  messagesEndRef={messagesEndRef}
                 />
               </div>
             </div>
@@ -242,6 +267,22 @@ function IdleStartPane({ onStart }: { onStart: () => void }) {
 // CHAIN_OF_THOUGHT — one summary cell per turn, assignment line included.
 // ---------------------------------------------------------------------------
 
+function getTurnIcon(kind: ReasoningTurn["kind"]): { Icon: LucideIcon; color: string; bg: string } {
+  switch (kind) {
+    case "seed":        return { Icon: Rocket,        color: "text-violet-600", bg: "bg-violet-100" };
+    case "phase":       return { Icon: Layers,         color: "text-sky-600",    bg: "bg-sky-100" };
+    case "strategy":    return { Icon: Navigation,     color: "text-blue-600",   bg: "bg-blue-100" };
+    case "survivor":    return { Icon: Heart,          color: "text-rose-600",   bg: "bg-rose-100" };
+    case "survivor_stage1": return { Icon: Search,     color: "text-amber-600",  bg: "bg-amber-100" };
+    case "survivor_stage2": return { Icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-100" };
+    case "survivor_alert":  return { Icon: AlertTriangle, color: "text-orange-600", bg: "bg-orange-100" };
+    case "drone_failure":   return { Icon: AlertTriangle, color: "text-red-600",    bg: "bg-red-100" };
+    case "lifecycle":   return { Icon: Activity,       color: "text-cyan-600",   bg: "bg-cyan-100" };
+    case "mission_end": return { Icon: Flag,           color: "text-green-600",  bg: "bg-green-100" };
+    default:            return { Icon: Cpu,            color: "text-slate-500",  bg: "bg-slate-100" };
+  }
+}
+
 interface ChainOfThoughtPanelProps {
   turns: ReasoningTurn[];
   isCommanderRevealed: (id: string) => boolean;
@@ -271,41 +312,55 @@ function ChainOfThoughtPanel({
             </p>
           </div>
         ) : (
-          <div className="flex flex-col items-stretch">
+          <div className="flex flex-col">
             <AnimatePresence initial={false}>
-              {turns.map((turn, idx) => (
-                <div key={turn.id} className="flex flex-col items-center">
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="w-full rounded-xl border border-blue-200/80 bg-white/90 px-3 py-2 shadow-sm"
-                  >
-                    <div className="mb-1 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                        {turn.commander.name}
+              {turns.map((turn, idx) => {
+                const { Icon, color, bg } = getTurnIcon(turn.kind);
+                const isLast = idx === turns.length - 1;
+                return (
+                  <div key={turn.id} className={`flex flex-row items-start gap-3 ${!isLast ? "pb-4" : ""}`}>
+                    {/* Icon column with straight connector line */}
+                    <div className="flex flex-col items-center flex-shrink-0 w-10 self-stretch">
+                      <span className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${bg} border-2 border-white shadow-md z-10`}>
+                        <Icon className={`w-5 h-5 ${color}`} />
                       </span>
-                      {turn.phase && (
-                        <span
-                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-                            turn.phase === "scan_building"
-                              ? "bg-amber-100 text-amber-700"
-                              : "bg-emerald-100 text-emerald-700"
-                          }`}
-                        >
-                          {turn.phase}
-                        </span>
+                      {!isLast && (
+                        <div className="w-0.5 flex-1 bg-blue-300 mt-1" />
                       )}
                     </div>
-                    {isCommanderRevealed(turn.id) ? (
-                      <CotSummary turn={turn} />
-                    ) : (
-                      <ThinkingLine name={turn.commander.name} />
-                    )}
-                  </motion.div>
-                  {idx < turns.length - 1 && <ChainConnector variant="cot" />}
-                </div>
-              ))}
+
+                    {/* Box */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                      className="flex-1 rounded-lg border border-blue-200/80 bg-white/90 px-4 py-3 shadow-sm"
+                    >
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center rounded-md bg-blue-600 px-2.5 py-0.5 text-[12px] font-bold uppercase tracking-wide text-white">
+                          {turn.commander.name}
+                        </span>
+                        {turn.phase && (
+                          <span
+                            className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[12px] font-semibold uppercase tracking-wide ${
+                              turn.phase === "scan_building"
+                                ? "bg-amber-100 text-amber-700"
+                                : "bg-emerald-100 text-emerald-700"
+                            }`}
+                          >
+                            {turn.phase}
+                          </span>
+                        )}
+                      </div>
+                      {isCommanderRevealed(turn.id) ? (
+                        <CotSummary turn={turn} />
+                      ) : (
+                        <ThinkingLine name={turn.commander.name} />
+                      )}
+                    </motion.div>
+                  </div>
+                );
+              })}
             </AnimatePresence>
           </div>
         )}
@@ -316,7 +371,7 @@ function ChainOfThoughtPanel({
 
 function CotSummary({ turn }: { turn: ReasoningTurn }) {
   return (
-    <div className="text-[13px] leading-snug text-slate-800 space-y-0.5">
+    <div className="text-[15px] leading-snug text-slate-800 space-y-1">
       <p className="font-medium">{turn.commander.reasoning}</p>
       {typeof turn.discoveredCount === "number" && (
         <p className="text-slate-700">
@@ -328,12 +383,12 @@ function CotSummary({ turn }: { turn: ReasoningTurn }) {
           <span className="font-semibold">Assignment:</span> {turn.assignmentSummary}.
         </p>
       )}
-      <p className="text-slate-600">
-        <span className="font-semibold">MCP:</span>{" "}
-        <code className="font-mono text-[12px] text-slate-800">
+      <div className="flex items-center gap-1.5 flex-wrap">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">MCP</span>
+        <code className="rounded-md border border-blue-400 bg-blue-50 px-2 py-0.5 text-[13px] font-mono font-semibold text-blue-800">
           {turn.commander.mcp}
         </code>
-      </p>
+      </div>
     </div>
   );
 }
@@ -352,7 +407,6 @@ interface ChatboxPanelProps {
   onSend: (event: FormEvent<HTMLFormElement>) => void;
   onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
   canSend: boolean;
-  messagesEndRef: React.MutableRefObject<HTMLDivElement | null>;
 }
 
 function ChatboxPanel({
@@ -365,10 +419,53 @@ function ChatboxPanel({
   onSend,
   onKeyDown,
   canSend,
-  messagesEndRef,
 }: ChatboxPanelProps) {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const [isAtBottom, setIsAtBottom] = useState(true);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const prevTurnsLenRef = useRef(turns.length);
+
+  const handleScroll = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight <= 80;
+    if (atBottom) {
+      setIsAtBottom(true);
+      setUnreadCount(0);
+    } else {
+      setIsAtBottom(false);
+    }
+  }, []);
+
+  const scrollToBottom = useCallback(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    setIsAtBottom(true);
+    setUnreadCount(0);
+  }, []);
+
+  // Auto-scroll if at bottom; track unread when scrolled up.
+  useEffect(() => {
+    const newCount = turns.length - prevTurnsLenRef.current;
+    prevTurnsLenRef.current = turns.length;
+    if (newCount <= 0) return;
+    if (isAtBottom) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      setUnreadCount((c) => c + newCount);
+    }
+  }, [turns.length, isAtBottom]);
+
+  // Always scroll and clear unread on user send.
+  useEffect(() => {
+    if (userMessages.length === 0) return;
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    setIsAtBottom(true);
+    setUnreadCount(0);
+  }, [userMessages]);
+
   return (
-    <section className="h-full min-h-[240px] rounded-2xl bg-gradient-to-br from-blue-100/70 via-sky-50/75 to-cyan-100/65 flex flex-col overflow-hidden shadow-sm">
+    <section className="relative h-full min-h-[240px] rounded-2xl bg-gradient-to-br from-blue-100/70 via-sky-50/75 to-cyan-100/65 flex flex-col overflow-hidden shadow-sm">
       <div className="px-4 py-3 bg-gradient-to-r from-blue-100/45 via-sky-100/40 to-transparent">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -383,24 +480,37 @@ function ChatboxPanel({
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4 styled-scrollbar">
+      <div
+        ref={scrollContainerRef}
+        onScroll={handleScroll}
+        className="flex-1 min-h-0 overflow-y-auto px-4 py-4 styled-scrollbar"
+      >
         {turns.length === 0 ? (
           <div className="h-full flex items-center justify-center text-center text-slate-600 text-xs">
             Reasoning turns will appear here once the Commander dispatches the
             first task.
           </div>
         ) : (
-          <div className="flex flex-col gap-6">
-            <AnimatePresence initial={false}>
-              {turns.map((turn) => (
-                <TurnBlock
-                  key={turn.id}
-                  turn={turn}
-                  commanderRevealed={isCommanderRevealed(turn.id)}
-                  groupRevealed={isGroupRevealed(turn.id)}
-                />
-              ))}
-            </AnimatePresence>
+          <div className="flex flex-col">
+            {turns.map((turn, idx) => {
+              const nextTurn = turns[idx + 1];
+              const needsChainToNext =
+                !turn.agentsOnly &&
+                turn.agents.length === 0 &&
+                nextTurn?.agentsOnly === true;
+              return (
+                <Fragment key={turn.id}>
+                  <div className={needsChainToNext ? "mb-2" : "mb-6"}>
+                    <TurnBlock
+                      turn={turn}
+                      commanderRevealed={isCommanderRevealed(turn.id)}
+                      groupRevealed={isGroupRevealed(turn.id)}
+                    />
+                  </div>
+                  {needsChainToNext && <ChainConnector variant="chat" />}
+                </Fragment>
+              );
+            })}
           </div>
         )}
 
@@ -421,6 +531,24 @@ function ChatboxPanel({
 
         <div ref={messagesEndRef} />
       </div>
+
+      {/* Jump to latest button — appears when scrolled up */}
+      {!isAtBottom && (
+        <button
+          onClick={scrollToBottom}
+          className="absolute bottom-[76px] right-4 z-20 flex flex-col items-center gap-1"
+          aria-label="Jump to latest"
+        >
+          {unreadCount > 0 && (
+            <span className="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold shadow-lg leading-none">
+              {unreadCount} new
+            </span>
+          )}
+          <span className="flex items-center justify-center w-9 h-9 rounded-full bg-white/95 border border-blue-200 shadow-[0_4px_14px_rgba(0,0,0,0.15)] text-blue-600 hover:bg-blue-50 transition-colors">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </button>
+      )}
 
       <form onSubmit={onSend} className="p-3 bg-gradient-to-r from-blue-100/40 via-sky-100/35 to-blue-50/10">
         <div className="rounded-2xl bg-gradient-to-br from-blue-50/95 via-sky-50/90 to-cyan-50/90 p-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
@@ -491,6 +619,18 @@ function TurnBlock({
   commanderRevealed: boolean;
   groupRevealed: boolean;
 }) {
+  if (turn.agentsOnly) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: "easeOut" }}
+        className="flex flex-col items-stretch"
+      >
+        <AgentGroupCard turn={turn} revealed={groupRevealed} />
+      </motion.div>
+    );
+  }
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -510,7 +650,9 @@ function TurnBlock({
 }
 
 function CommanderCard({ turn, revealed }: { turn: ReasoningTurn; revealed: boolean }) {
-  const isAlert = turn.kind === "survivor_alert";
+  const isSurvivorAlert = turn.kind === "survivor_alert";
+  const isFailure = turn.kind === "drone_failure";
+  const isAlert = isSurvivorAlert || isFailure;
   const articleClass = isAlert
     ? "commander-alert-card relative rounded-2xl border-2 border-rose-400/90 bg-gradient-to-br from-rose-50 via-red-50 to-rose-100 px-4 py-3"
     : "rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 shadow-sm";
@@ -524,9 +666,14 @@ function CommanderCard({ turn, revealed }: { turn: ReasoningTurn; revealed: bool
           {isAlert && <span aria-hidden="true">⚠</span>}
           {turn.commander.name}
         </span>
-        {isAlert && (
+        {isSurvivorAlert && (
           <span className="inline-flex items-center rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-700 border border-rose-300">
             Survivor Alert
+          </span>
+        )}
+        {isFailure && (
+          <span className="inline-flex items-center rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700 border border-red-300">
+            Drone Failure
           </span>
         )}
         {turn.phase && (
@@ -604,18 +751,18 @@ function StructuredBody({
     label = { r: "text-sky-700", m: "text-sky-900 bg-sky-100/70" };
   }
   return (
-    <div className="text-[13px] leading-relaxed">
-      <div className="mb-1">
-        <span className={`mr-1.5 text-[10px] font-bold uppercase tracking-wider ${label.r}`}>
+    <div className="text-[15px] leading-relaxed">
+      <div className="mb-1.5">
+        <span className={`mr-1.5 text-[11px] font-bold uppercase tracking-wider ${label.r}`}>
           Reasoning
         </span>
         <span className="text-slate-800">{reasoning}</span>
       </div>
-      <div>
-        <span className={`mr-1.5 text-[10px] font-bold uppercase tracking-wider ${label.r}`}>
+      <div className="flex items-center gap-1.5 flex-wrap">
+        <span className={`text-[11px] font-bold uppercase tracking-wider ${label.r}`}>
           MCP
         </span>
-        <code className={`rounded px-1.5 py-0.5 text-[12px] font-mono ${label.m}`}>
+        <code className={`rounded-md px-2 py-0.5 text-[13px] font-mono font-semibold border ${label.m} border-current/20 shadow-sm`}>
           {mcp}
         </code>
       </div>

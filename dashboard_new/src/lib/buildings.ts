@@ -42,14 +42,27 @@ const CATEGORY_DEFS: CategoryDef[] = [
   { match: (n) => n === "house" || n.startsWith("house_"), category: "house", size: [8, 6], label: "House" },
 ];
 
+// Satellite/ortho-inspired palette. Fills approximate actual rooftop
+// materials from top-down aerial imagery — tan membrane, weathered
+// concrete, warm brick, aged asphalt — rather than dashboard UI swatches.
+// Strokes are deep neutrals (not pure darkened-hue duplicates of the fill)
+// so edges look like photographed seams, not traced outlines.
+// Charging station intentionally keeps its bright blue so active hubs
+// remain scannable against the muted building stock.
 export const CATEGORY_COLORS: Record<BuildingCategory, { fill: string; stroke: string }> = {
   charging: { fill: "#0ea5e9", stroke: "#0369a1" },
-  office: { fill: "#6366f1", stroke: "#3730a3" },
-  house: { fill: "#94a3b8", stroke: "#475569" },
-  industrial: { fill: "#f97316", stroke: "#9a3412" },
-  police: { fill: "#1e40af", stroke: "#1e3a8a" },
-  fire: { fill: "#dc2626", stroke: "#7f1d1d" },
-  unknown: { fill: "#64748b", stroke: "#334155" },
+  // Office — weathered concrete roofing.
+  office: { fill: "#8d8f8a", stroke: "#3d3f3c" },
+  // House — tan membrane / asphalt shingle.
+  house: { fill: "#b1a289", stroke: "#4a3f31" },
+  // Industrial (collapsed) — grey-brown rubble.
+  industrial: { fill: "#7a7266", stroke: "#3a342d" },
+  // Police (collapsed) — weathered slate concrete.
+  police: { fill: "#6b6e74", stroke: "#2b2e33" },
+  // Fire (collapsed) — faded brick / rust.
+  fire: { fill: "#9a6f5f", stroke: "#4a2f26" },
+  // Unknown — mid neutral concrete.
+  unknown: { fill: "#8e9095", stroke: "#3e4045" },
 };
 
 export function classifyBuilding(b: Building): BuildingFootprint {

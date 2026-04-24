@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 export type DroneStatus = 'idle' | 'searching' | 'charging' | 'returning' | 'flying' | 'landed';
-export type SimulationViewMode = 'TPP' | 'AI_COMMANDER';
+export type SimulationViewMode = 'TPP' | 'AI_COMMANDER' | 'MAP';
 
 export interface Drone {
     id: string;
@@ -57,6 +57,7 @@ export type ReasoningTurnKind =
     | 'survivor_stage1'
     | 'survivor_stage2'
     | 'survivor_alert'
+    | 'drone_failure'
     | 'lifecycle'
     | 'mission_end';
 
@@ -74,6 +75,16 @@ export type LifecycleEventCode =
     | 'resume_mission'
     | 'back_to_base'
     | 'landing_complete'
+    | 'patrol_sector'
+    | 'delegate_flight'
+    | 'sensor_analysis'
+    | 'route_optimization'
+    | 'mission_summary'
+    | 'thrust_loss'
+    | 'nearest_drone_query'
+    | 'database_handoff_query'
+    | 'handoff_transfer_start'
+    | 'handoff_transfer_complete'
     | 'end';
 
 export interface TurnCommander {
@@ -109,6 +120,8 @@ export interface ReasoningTurn {
     /** Optional: lifecycle event code if this turn was emitted from a
      *  mission-lifecycle transition. */
     eventCode?: LifecycleEventCode;
+    /** When true, only the AgentGroupCard is rendered — no CommanderCard. */
+    agentsOnly?: boolean;
 }
 
 /** Friendly display name lookup. Raw node ids must never leak into the UI. */
@@ -131,11 +144,22 @@ export function friendlyAgentName(node: string | undefined): string {
  *  per-event records so the cap is lower. */
 export const REASONING_TURN_CAP = 80;
 
+export interface DroneStatusOverride {
+    damaged?: boolean;
+    image?: string;
+    label?: string;
+    reason?: string;
+    ts?: number;
+}
+
 export interface MissionUiState {
     /** When true, hide the scan-cover overlay (designated_route --skip-lawnmower). */
     disableScanOverlay: boolean;
     source?: string;
     ts?: number;
+    /** Per-drone status overrides published by mission scripts. Empty
+     *  record when no drone is flagged. */
+    droneStatusOverrides: Record<string, DroneStatusOverride>;
 }
 
 export interface ScanRevealCell {
@@ -229,7 +253,10 @@ const INITIAL_HISTORY: ReasoningHistory[] = [
 
 const INITIAL_SURVIVORS: Survivor[] = [];
 
-const INITIAL_MISSION: MissionUiState = { disableScanOverlay: false };
+const INITIAL_MISSION: MissionUiState = {
+    disableScanOverlay: false,
+    droneStatusOverrides: {},
+};
 
 export const useSwarmStore = create<SwarmState>()((set) => ({
     drones: INITIAL_DRONES,
@@ -303,7 +330,17 @@ export const useSwarmStore = create<SwarmState>()((set) => ({
     }),
 
     setMissionState: (m) => set((state) => {
-        const merged: MissionUiState = { ...state.mission, ...m };
+        const merged: MissionUiState = {
+            ...state.mission,
+            ...m,
+            // Backend omits drone_status_overrides when no drone is
+            // flagged, so an `undefined` spread from `m` leaves
+            // `state.mission.droneStatusOverrides` intact. Reset to an
+            // empty object if the backend explicitly sent none so a
+            // cleared override actually propagates to the UI.
+            droneStatusOverrides:
+                m.droneStatusOverrides ?? state.mission.droneStatusOverrides ?? {},
+        };
         return {
             mission: merged,
             scanOverlayEnabled: !merged.disableScanOverlay,

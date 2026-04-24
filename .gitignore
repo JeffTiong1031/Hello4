@@ -1,5 +1,32 @@
+# Python
 .venv/
 __pycache__/
+*.pyc
+
+# Node.js
+dashboard/node_modules/
+dashboard_new/node_modules/
+
+# Logs and outputs
 logs/
-**/node_modules/
-EOF
+*.log
+*.err
+*.out
+*.mp4
+*.jpg
+*.pt
+
+# Data and models
+data/
+models/
+map_result/
+world/
+
+# Dashboard outputs/assets
+dashboard_new/public/drones/
+dashboard_new/public/map_result/
+
+# OS/Editor files
+.DS_Store
+Thumbs.db
+.vscode/

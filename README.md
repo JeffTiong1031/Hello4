@@ -70,6 +70,7 @@ python scripts/lawnmower_search.py --step 14 --speed 28 --motion-profile fast --
 ```bash
 source .venv/bin/activate
 python scripts/designated_route.py --skip-lawnmower
+python scripts/designated_route_failover.py --skip-lawnmower
 ```
 
 Open `http://127.0.0.1:3000/simulation`. The dashboard connects to the drones

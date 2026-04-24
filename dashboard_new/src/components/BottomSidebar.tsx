@@ -6,14 +6,25 @@ import { useState } from "react";
 
 export default function BottomSidebar() {
   const [isOpen, setIsOpen] = useState(true);
-  const { isRunning, setRunning, reset, survivors, exploredCells, drones, totalSurvivors, viewMode } = useSwarmStore();
+  const { isRunning, setRunning, reset, survivors, drones, totalSurvivors, viewMode } = useSwarmStore();
+  const scanRevealCells = useSwarmStore((s) => s.scanRevealCells);
+  const disableScanOverlay = useSwarmStore((s) => s.mission.disableScanOverlay);
 
   if (viewMode === 'AI_COMMANDER') {
     return null;
   }
 
   const foundCount = survivors.filter(s => s.discovered).length;
-  const coverageCount = exploredCells.size;
+  // 185m × 185m boundary on a 6m grid → 31 × 31 = 961 max cells.
+  // Exclude the 4 spawn-pad grid cells (added on first telemetry before any
+  // flying) so coverage starts at exactly 0.0%.
+  const SCAN_COVERAGE_TOTAL_CELLS = 961;
+  const SPAWN_GRID_KEYS = new Set(["-6,14", "25,14", "25,-17", "-6,-17"]);
+  const flightRevealCells = scanRevealCells.filter((c) => !SPAWN_GRID_KEYS.has(c.key)).length;
+  // Scan_building phase removes the fog entirely → show 100%.
+  const scanCoverage = disableScanOverlay
+    ? 100
+    : Math.min(100, (flightRevealCells / SCAN_COVERAGE_TOTAL_CELLS) * 100);
   const activeDrones = drones.filter(d => d.status !== 'charging').length;
   const avgBattery = drones.length > 0 ? Math.round(drones.reduce((acc, d) => acc + d.battery, 0) / drones.length) : 0;
 
@@ -82,12 +93,12 @@ export default function BottomSidebar() {
           <div className="bg-white/30 backdrop-blur-md p-4 rounded-xl border border-slate-200/40 flex-1 min-w-[160px] shadow-sm flex flex-col justify-between">
             <div className="flex justify-between items-center mb-3">
               <span className="text-xs font-bold text-slate-800 [text-shadow:_0_1px_3px_rgb(255_255_255)] uppercase flex items-center gap-1.5 tracking-wider"><Map className="w-4 h-4" /> Map Coverage</span>
-              <span className="text-base font-extrabold text-slate-800">{(coverageCount / 100).toFixed(1)}%</span>
+              <span className="text-base font-extrabold text-slate-800">{scanCoverage.toFixed(1)}%</span>
             </div>
             <div className="w-full bg-slate-200/50 rounded-full h-2 mt-auto">
-              <div 
-                className="bg-blue-500/90 h-2 rounded-full transition-all duration-500" 
-                style={{ width: `${coverageCount / 100}%` }}
+              <div
+                className="bg-blue-500/90 h-2 rounded-full transition-all duration-500"
+                style={{ width: `${scanCoverage}%` }}
               ></div>
             </div>
           </div>

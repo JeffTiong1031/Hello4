@@ -72,6 +72,7 @@ SKIP_LAWNMOWER_BASELINE_IDS: Tuple[str, ...] = (
     "survivor_model_1",
     "survivor_model_2",
     "survivor_model_3",
+    "survivor_model_4",
     "survivor_model_5",
     "survivor_model_6",
     "survivor_model_7",
@@ -180,6 +181,24 @@ class SurvivorCatalog:
             sid for sid, bname in self._building_for_survivor.items()
             if bname is None
         }
+
+    # Rooftop survivors sit horizontally inside a building footprint but
+    # high enough above the ground floor that an overhead thermal sweep
+    # can resolve them directly — no descent needed. Tuned so ground-floor
+    # interior survivors (z≈3–5) stay gated to the descent phase while
+    # rooftop survivors (z≥6, e.g. survivor_model_4 at z=8.24) surface
+    # during the lawnmower thermal scan.
+    ROOFTOP_LAWNMOWER_Z_M: float = 6.0
+
+    def lawnmower_visible_ids(self) -> Set[str]:
+        """Survivors discoverable during the lawnmower thermal sweep: the
+        union of non-building survivors and rooftop survivors whose
+        altitude is clearly above the ground floor."""
+        visible = self.non_building_ids()
+        for s in self.survivors.values():
+            if s.z >= self.ROOFTOP_LAWNMOWER_Z_M:
+                visible.add(s.id)
+        return visible
 
     def survivors_for_buildings(self, names: Iterable[str]) -> Set[str]:
         """Union of survivor ids tied to any of the given buildings
@@ -561,12 +580,13 @@ class SurvivorTracker:
     def check_lawnmower(self, world_x: float, world_y: float) -> List[str]:
         """Call during drone movement in the sweep phase.
 
-        Marks any non-building survivor within detection_radius_m of
-        (world_x, world_y) as discovered by this drone. Returns the
-        list of newly-discovered ids (usually empty — cheap fast path)."""
-        non_building = self.catalog.non_building_ids()
+        Marks any lawnmower-visible survivor (non-building OR rooftop)
+        within detection_radius_m of (world_x, world_y) as discovered by
+        this drone. Returns the list of newly-discovered ids (usually
+        empty — cheap fast path)."""
+        visible = self.catalog.lawnmower_visible_ids()
         already = self.state.discovered_ids()
-        candidates = non_building - already
+        candidates = visible - already
         if not candidates:
             return []
         newly: List[str] = []

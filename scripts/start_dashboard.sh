@@ -199,6 +199,13 @@ fi
 export NEXT_PUBLIC_BACKEND_HTTP="http://${BACKEND_HOST}:${BACKEND_PORT}"
 export NEXT_PUBLIC_BACKEND_WS="ws://${BACKEND_HOST}:${BACKEND_PORT}/ws/telemetry"
 
+# If the caller set SKIP_LAWNMOWER in the environment, propagate it to the
+# client as NEXT_PUBLIC_SKIP_LAWNMOWER so the dashboard can start with the
+# scan-cover disabled (useful for `designated_route --skip-lawnmower`).
+if [[ -n "${SKIP_LAWNMOWER:-}" ]]; then
+  export NEXT_PUBLIC_SKIP_LAWNMOWER="${SKIP_LAWNMOWER}"
+fi
+
 echo "Starting Next.js dashboard on port ${FRONTEND_PORT}..."
 (cd "$DASHBOARD_DIR" && npm run dev -- -p "$FRONTEND_PORT") &
 FRONTEND_PID=$!

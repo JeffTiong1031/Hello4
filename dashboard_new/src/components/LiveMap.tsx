@@ -7,6 +7,20 @@ import {
 } from "@/lib/buildings";
 import type { MapData, TargetBuilding } from "@/lib/telemetry";
 import { useSwarmStore, type Drone, type DroneStatus, type ScanRevealCell, type Survivor } from "@/store/useSwarmStore";
+import BioRadarModal, { BIO_RADAR_SURVIVOR_IDS } from "./BioRadarModal";
+import ThermalVideoModal from "./ThermalVideoModal";
+
+const THERMAL_VIDEO_SRC: Record<string, string> = {
+  survivor_model_4: "/drones/thermal_video_output_2.mp4",
+};
+
+// Survivors discovered during scan_building (bio-radar) phase — thermal scan
+// button is not applicable to these models.
+const NO_THERMAL_BUTTON_IDS = new Set([
+  "survivor_model_12", "survivor_model_13", "survivor_model_14",
+  "survivor_model_15", "survivor_model_16", "survivor_model_17",
+  "survivor_model_18", "survivor_model_19",
+]);
 
 // ── Interactive entity model ────────────────────────────────────────────
 // Unified, typed view over every clickable thing on the map. Built once
@@ -29,13 +43,14 @@ function entityKey(e: Entity): string {
 
 // Pixel threshold (in viewBox units) for circular hit-tests; rectangles
 // (charging/building) hit-test against their projected bounds.
+// Tuned to match the visible glyph so hover/click only fires when the
+// cursor is actually over the object, not merely inside its decorative
+// pulse halo.
 const HIT_RADIUS_VB: Record<EntityKind, number> = {
-  drone: 28,
-  target: 22,
-  // Match the visible pulse footprint (animates r=14..22 in viewBox units)
-  // so hovering anywhere on the marker selects the survivor — important
-  // when the survivor sits inside a building footprint.
-  survivor: 24,
+  drone: 24,
+  target: 14,
+  // Core red dot is r=5; allow a small comfort margin for clicking.
+  survivor: 10,
   charging: 0,
   building: 0,
 };
@@ -105,6 +120,70 @@ const SPAWN_POSES: Array<{ id: string; x: number; y: number }> = [
   { id: "drone_sw", x: -35, y: -100 },
 ];
 
+interface FallenTreeRoadblock {
+  id: string;
+  start: { x: number; y: number };
+  end: { x: number; y: number };
+  label: string;
+}
+
+interface RouteNode {
+  x: number;
+  y: number;
+}
+
+interface SurvivorBestRoute {
+  survivorId: string;
+  blockedPath: ReadonlyArray<RouteNode>;
+  reachablePath: ReadonlyArray<RouteNode>;
+  blockedObstacle: RouteNode;
+  chargingBase: RouteNode;
+  survivorPoint: RouteNode;
+}
+
+const FALLEN_TREE_ROADBLOCKS: ReadonlyArray<FallenTreeRoadblock> = [
+  {
+    id: "fallen_tree_roadblock_1",
+    start: { x: -20, y: -50 },
+    end: { x: -30, y: -50 },
+    label: "Fallen tree",
+  },
+];
+
+const SURVIVOR_17_BEST_ROUTE: SurvivorBestRoute = {
+  survivorId: "survivor_model_17",
+  // Red route: shortest corridor, but currently blocked by the fallen tree.
+  blockedPath: [
+    { x: -25.1, y: -73.7 },
+    { x: -25.2, y: -64.4 },
+    { x: -25.4, y: -56.7 },
+    { x: -25.5, y: -50.0 },
+    { x: -25.6, y: -44.6 },
+    { x: -23.5, y: -39.1 },
+    { x: -17.1, y: -37.6 },
+    { x: -9.2, y: -36.7 },
+    { x: -5.9, y: -35.8 },
+  ],
+  // Green route: nearest currently reachable path around the blocked segment.
+  reachablePath: [
+    { x: -25.1, y: -73.7 },
+    { x: -15.5, y: -74.7 },
+    { x: -3.5, y: -74.2 },
+    { x: 8.8, y: -73.2 },
+    { x: 13.1, y: -72.9 },
+    { x: 13.0, y: -61.5 },
+    { x: 13.0, y: -50.8 },
+    { x: 13.0, y: -41.3 },
+    { x: 12.8, y: -35.4 },
+    { x: 6.2, y: -35.5 },
+    { x: 0.2, y: -35.6 },
+    { x: -5.9, y: -35.8 },
+  ],
+  blockedObstacle: { x: -25.5, y: -50.0 },
+  chargingBase: { x: -35.0, y: -100.0 },
+  survivorPoint: { x: -4.38, y: -23.36 },
+};
+
 interface Transform {
   scale: number;
   tx: number;
@@ -117,6 +196,44 @@ function worldToScreen(x: number, y: number, t: Transform) {
 
 function screenToWorld(sx: number, sy: number, t: Transform) {
   return { x: (sx - t.tx) / t.scale, y: -(sy - t.ty) / t.scale };
+}
+
+// Convert a client (clientX, clientY) pointer position into SVG viewBox
+// coordinates, honoring `preserveAspectRatio="xMinYMid meet"`. A naive
+// linear `clientX/rect.width * VIEW_W` is wrong whenever the container's
+// aspect ratio differs from the viewBox's, because "meet" uniformly scales
+// the viewBox to fit and leaves empty space on one axis. Returns the
+// computed (px, py) plus the uniform CSS-px-per-viewBox-unit scale so drag
+// deltas can be translated correctly too.
+function clientToViewBox(
+  svg: SVGSVGElement,
+  clientX: number,
+  clientY: number,
+): { px: number; py: number; cssScale: number; padX: number; padY: number; rect: DOMRect } {
+  const rect = svg.getBoundingClientRect();
+  const cssAspect = rect.width / Math.max(rect.height, 1);
+  const vbAspect = VIEW_W / VIEW_H;
+  let cssScale: number;
+  let padX = 0;
+  let padY = 0;
+  if (cssAspect > vbAspect) {
+    // Container wider than viewBox ⇒ height constrains. xMin pins content
+    // to the left, so the empty strip is on the right (padX stays 0).
+    cssScale = rect.height / VIEW_H;
+  } else {
+    // Container taller than viewBox ⇒ width constrains. YMid centers
+    // vertically, so padY splits the empty strip top and bottom.
+    cssScale = rect.width / VIEW_W;
+    padY = (rect.height - VIEW_H * cssScale) / 2;
+  }
+  return {
+    px: (clientX - rect.left - padX) / cssScale,
+    py: (clientY - rect.top - padY) / cssScale,
+    cssScale,
+    padX,
+    padY,
+    rect,
+  };
 }
 
 function pickGridStep(pxPerMeter: number): number {
@@ -183,6 +300,7 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
   const appendScanReveals = useSwarmStore((s) => s.appendScanReveals);
   const survivors = useSwarmStore((s) => s.survivors);
   const initSurvivors = useSwarmStore((s) => s.initSurvivors);
+  const setMissionState = useSwarmStore((s) => s.setMissionState);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -191,6 +309,10 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
   const [hoverWorld, setHoverWorld] = useState<{ x: number; y: number } | null>(null);
   const [hoveredEntity, setHoveredEntity] = useState<Entity | null>(null);
   const [selectedEntity, setSelectedEntity] = useState<Entity | null>(null);
+  const [bioRadarSurvivor, setBioRadarSurvivor] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [thermalVideo, setThermalVideo] = useState<{ id: string; src: string } | null>(null);
+  const showSurvivor17BestRoute = selectedEntity?.kind === "survivor"
+    && selectedEntity.id === SURVIVOR_17_BEST_ROUTE.survivorId;
   // Tracks the active pointer: where it went down, where it has moved, the
   // map translation when the press began, and whether the cumulative motion
   // has crossed the drag threshold. Lives in a ref so updates don't trigger
@@ -324,12 +446,37 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
     appendScanReveals(additions);
   }, [drones, scanOverlayEnabled, appendScanReveals]);
 
+  // Honor a startup "skip lawnmower" signal so the UI can start with the
+  // scan-cover disabled when the mission script requests it. Supported
+  // sources (in descending priority): URL query `?skip_lawnmower=1`, the
+  // build-time `NEXT_PUBLIC_SKIP_LAWNMOWER` env var, or a runtime global set
+  // by external tooling (`window.__SKIP_LAWNMOWER = true`). When present we
+  // flip the mission flag that drives `scanOverlayEnabled` so the cover is
+  // hidden just like the old behaviour.
+  useEffect(() => {
+    let skip = false;
+    try {
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const v = params.get("skip_lawnmower");
+        if (v === "1" || v === "true") skip = true;
+        if ((window as any).__SKIP_LAWNMOWER === true) skip = true;
+      }
+      if (!skip && typeof process !== "undefined" && process.env.NEXT_PUBLIC_SKIP_LAWNMOWER) {
+        if (process.env.NEXT_PUBLIC_SKIP_LAWNMOWER === "1" || process.env.NEXT_PUBLIC_SKIP_LAWNMOWER === "true") skip = true;
+      }
+    } catch {
+      // ignore parsing errors
+    }
+    if (skip) {
+      setMissionState({ disableScanOverlay: true });
+    }
+  }, [setMissionState]);
+
   // Unified entity list. Recomputed only when source data or relevant
   // toggles change, so pointermove hit-tests don't pay an allocation cost.
   const showBuildings = toggles.buildings;
   const showSurvivors = toggles.survivors;
-  const showTargets = toggles.targets;
-  const targetBuildings = mapData.target_buildings;
   const entities = useMemo<Entity[]>(() => {
     const list: Entity[] = [];
     for (const d of drones) {
@@ -350,19 +497,8 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
         list.push({ kind: "survivor", id: s.id, wx: s.x, wy: s.y, data: s });
       }
     }
-    if (showTargets) {
-      for (const t of targetBuildings || []) {
-        list.push({
-          kind: "target",
-          id: t.target_name,
-          wx: t.building_coordinates[0],
-          wy: t.building_coordinates[1],
-          data: t,
-        });
-      }
-    }
     return list;
-  }, [drones, footprints, survivors, targetBuildings, showBuildings, showSurvivors, showTargets]);
+  }, [drones, footprints, survivors, showBuildings, showSurvivors]);
 
   // Resolve nearest entity at the given viewBox-space pointer position.
   // Charging/building hits use rotated rect bounds; everything else is a
@@ -374,11 +510,10 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
       const { sx, sy } = worldToScreen(e.wx, e.wy, transform);
       if (e.kind === "charging" || e.kind === "building") {
         const f = e.data;
-        // Tight padding so a building rect doesn't swallow a survivor pulse
-        // sitting on its edge; charging pads are small enough that 1px is
-        // still comfortable to click.
-        const halfW = (f.width * transform.scale) / 2 + 1;
-        const halfH = (f.depth * transform.scale) / 2 + 1;
+        // No padding: the hit rect tracks the visible rect exactly so the
+        // cursor must be directly over the footprint to select it.
+        const halfW = (f.width * transform.scale) / 2;
+        const halfH = (f.depth * transform.scale) / 2;
         const dx = px - sx;
         const dy = py - sy;
         // SVG rotates clockwise; classifier yaw is CCW, so invert when
@@ -410,10 +545,9 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
 
   const onWheel = useCallback((e: React.WheelEvent<SVGSVGElement>) => {
     e.preventDefault();
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = ((e.clientX - rect.left) / rect.width) * VIEW_W;
-    const py = ((e.clientY - rect.top) / rect.height) * VIEW_H;
+    const svg = svgRef.current;
+    if (!svg) return;
+    const { px, py } = clientToViewBox(svg, e.clientX, e.clientY);
     const world = screenToWorld(px, py, transform);
     const factor = Math.exp(-e.deltaY * 0.0015);
     const newScale = Math.min(40, Math.max(0.3, transform.scale * factor));
@@ -436,10 +570,9 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
   }, [transform]);
 
   const onPointerMove = useCallback((e: React.PointerEvent<SVGSVGElement>) => {
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = ((e.clientX - rect.left) / rect.width) * VIEW_W;
-    const py = ((e.clientY - rect.top) / rect.height) * VIEW_H;
+    const svg = svgRef.current;
+    if (!svg) return;
+    const { px, py, cssScale } = clientToViewBox(svg, e.clientX, e.clientY);
     setHoverWorld(screenToWorld(px, py, transform));
 
     const d = dragRef.current;
@@ -450,8 +583,9 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
         d.moved = true;
       }
       if (d.moved) {
-        const dx = (cssDx / rect.width) * VIEW_W;
-        const dy = (cssDy / rect.height) * VIEW_H;
+        // Uniform scale (meet) means one cssScale suffices for both axes.
+        const dx = cssDx / cssScale;
+        const dy = cssDy / cssScale;
         setTransform((prev) => ({ ...prev, tx: d.tx + dx, ty: d.ty + dy }));
         // While dragging, suppress entity hover so labels don't flicker.
         if (hoveredEntity) setHoveredEntity(null);
@@ -476,10 +610,9 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
     } catch {}
     // Drag → never a click. Click → hit-test and select (or clear).
     if (!d || d.moved) return;
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = ((e.clientX - rect.left) / rect.width) * VIEW_W;
-    const py = ((e.clientY - rect.top) / rect.height) * VIEW_H;
+    const svg = svgRef.current;
+    if (!svg) return;
+    const { px, py } = clientToViewBox(svg, e.clientX, e.clientY);
     const hit = hitTest(px, py);
     setSelectedEntity(hit);
   }, [hitTest]);
@@ -496,9 +629,12 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
   useEffect(() => {
     if (!selectedEntity) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedEntity(null);
+      // Let the bio-radar / thermal modals handle their own Escape first.
+      if (e.key === "Escape" && !bioRadarSurvivor && !thermalVideo) setSelectedEntity(null);
     };
     const onDocDown = (e: MouseEvent) => {
+      // Don't dismiss the popup while a modal is interacting.
+      if (bioRadarSurvivor || thermalVideo) return;
       const target = e.target as Node | null;
       if (!target) return;
       if (popupRef.current && popupRef.current.contains(target)) return;
@@ -511,7 +647,7 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onDocDown);
     };
-  }, [selectedEntity]);
+  }, [selectedEntity, bioRadarSurvivor, thermalVideo]);
 
   const gridStep = pickGridStep(transform.scale);
   const topLeft = screenToWorld(0, 0, transform);
@@ -521,9 +657,6 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
   const gridMinY = Math.floor(bottomRight.y / gridStep) * gridStep;
   const gridMaxY = Math.ceil(topLeft.y / gridStep) * gridStep;
 
-  const survivorLookup = new Map(
-    (mapData.survivor_models || []).map((s) => [s.name, s]),
-  );
   // Hover gate by entity kind+id. Drones and charging bases keep their
   // always-visible labels; everything else opts in only while hovered.
   const hoveredKey = hoveredEntity ? entityKey(hoveredEntity) : null;
@@ -585,10 +718,14 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
           <stop offset="100%" stopColor="#dbeafe" />
         </radialGradient>
         <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
-          <feOffset dx="0" dy="1" result="offsetblur" />
+          {/* Directional drop shadow — NW light → SE shadow, matching
+              the buildingShade gradient direction. dx/dy offset plus a
+              tight blur reads as vertical mass in 2D, giving buildings
+              a faint 3D lift. */}
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" />
+          <feOffset dx="2" dy="2.4" result="offsetblur" />
           <feComponentTransfer>
-            <feFuncA type="linear" slope="0.5" />
+            <feFuncA type="linear" slope="0.45" />
           </feComponentTransfer>
           <feMerge>
             <feMergeNode />
@@ -599,6 +736,32 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
           <stop offset="0%" stopColor="#f87171" stopOpacity="0.9" />
           <stop offset="100%" stopColor="#f87171" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="survivorPulseDark" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#8B0000" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#8B0000" stopOpacity="0" />
+        </radialGradient>
+        {/* Directional roof shading — emulates oblique sun hitting the
+            rooftop from the northwest. Top-left reads slightly lit,
+            bottom-right sinks into shadow. Much more aerial-photo than
+            the old center-white sheen. */}
+        <linearGradient id="buildingShade" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.10" />
+          <stop offset="45%" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.22" />
+        </linearGradient>
+        {/* Grainy roof texture — turbulence passed through a low-alpha
+            matrix so it reads as photographic noise on top of each fill
+            rather than a pattern. Applied only to the sheen rect so the
+            base color stays clean. */}
+        <filter id="roofGrain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" />
+          <feColorMatrix type="matrix" values="
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0 0
+            0 0 0 0.18 0" />
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
       </defs>
 
       <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="url(#ground)" />
@@ -633,21 +796,85 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
         const { sx, sy } = worldToScreen(r.cx, r.cy, transform);
         const sw = r.length * transform.scale;
         const sh = r.width * transform.scale;
+        // Only paint shoulder and centerline details once the road is
+        // wide/long enough on screen to resolve them — keeps the render
+        // readable at low zoom.
+        const showShoulder = sh >= 4;
+        const showCenterline = sw >= 14 && sh >= 3;
+        const laneW = Math.max(0.35, sh * 0.07);
+        const dashLen = Math.max(2.5, sw * 0.05);
+        const gapLen = Math.max(3, sw * 0.07);
         return (
           <g key={r.name} transform={`translate(${sx},${sy}) rotate(${(-r.yaw * 180) / Math.PI})`}>
+            {/* Cool neutral concrete surface — tuned to sit naturally
+                on the light-blue terrain, slightly blue-tinted so it
+                harmonises with the ground gradient. */}
             <rect
               x={-sw / 2}
               y={-sh / 2}
               width={sw}
               height={sh}
-              fill="#cbd5e1"
-              stroke="#94a3b8"
+              fill="#9aa2ad"
+              stroke="#525964"
               strokeWidth={0.5}
-              opacity={0.85}
+              strokeOpacity={0.75}
             />
+            {/* Subtle shoulder highlights along both edges — cool-gray
+                pair matching the surface tone. */}
+            {showShoulder && (
+              <>
+                <line
+                  x1={-sw / 2}
+                  y1={-sh / 2 + 0.6}
+                  x2={sw / 2}
+                  y2={-sh / 2 + 0.6}
+                  stroke="#c6ccd4"
+                  strokeWidth={0.4}
+                  strokeOpacity={0.7}
+                  pointerEvents="none"
+                />
+                <line
+                  x1={-sw / 2}
+                  y1={sh / 2 - 0.6}
+                  x2={sw / 2}
+                  y2={sh / 2 - 0.6}
+                  stroke="#6b727d"
+                  strokeWidth={0.4}
+                  strokeOpacity={0.55}
+                  pointerEvents="none"
+                />
+              </>
+            )}
+            {/* Faded dashed centerline — aged road paint kept slightly
+                creamy for visible contrast against the cool surface. */}
+            {showCenterline && (
+              <line
+                x1={-sw / 2 + 2}
+                y1={0}
+                x2={sw / 2 - 2}
+                y2={0}
+                stroke="#f2ecd0"
+                strokeOpacity={0.8}
+                strokeWidth={laneW}
+                strokeDasharray={`${dashLen} ${gapLen}`}
+                pointerEvents="none"
+              />
+            )}
           </g>
         );
       })}
+
+      {showSurvivor17BestRoute && (
+        <SurvivorBestRouteLayer
+          transform={transform}
+          route={SURVIVOR_17_BEST_ROUTE}
+        />
+      )}
+
+      <FallenTreeRoadblockLayer
+        transform={transform}
+        blockers={FALLEN_TREE_ROADBLOCKS}
+      />
 
       {toggles.buildings && (
         <g filter="url(#softShadow)">
@@ -660,19 +887,96 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
             const key = `${isCharging ? "charging" : "building"}:${f.name}`;
             // Charging stations always label; other buildings only on hover.
             const labelVisible = isCharging || hoveredKey === key;
+            // Small-footprint buildings can't carry an inset parapet
+            // line without it collapsing into the outer stroke — skip it
+            // below a threshold so the edge stays crisp at low zoom.
+            const showParapet = Math.min(w, h) > 18;
             return (
               <g key={f.name} transform={`translate(${sx}, ${sy}) rotate(${(-f.yaw * 180) / Math.PI})`}>
+                {/* Base fill — flat rooftop color from the palette. Near-
+                    rectangular corners (rx=0.5) read as architecture, not
+                    an icon. */}
                 <rect
                   x={-w / 2}
                   y={-h / 2}
                   width={w}
                   height={h}
-                  rx={2}
+                  rx={0.5}
+                  ry={0.5}
                   fill={colors.fill}
-                  fillOpacity={0.85}
                   stroke={colors.stroke}
-                  strokeWidth={1.2}
+                  strokeWidth={0.75}
                 />
+                {/* Directional shade — emulates oblique sunlight from the
+                    NW. Visible depth without plasticky gloss. */}
+                <rect
+                  x={-w / 2}
+                  y={-h / 2}
+                  width={w}
+                  height={h}
+                  rx={0.5}
+                  ry={0.5}
+                  fill="url(#buildingShade)"
+                  pointerEvents="none"
+                />
+                {/* Photographic roof grain — fractal-noise alpha, very
+                    faint. Kills the flat-vector look. */}
+                <rect
+                  x={-w / 2}
+                  y={-h / 2}
+                  width={w}
+                  height={h}
+                  rx={0.5}
+                  ry={0.5}
+                  fill="#000"
+                  filter="url(#roofGrain)"
+                  pointerEvents="none"
+                />
+                {/* Collapsed-roof overlay — caved-in patches, crack lines,
+                    and debris specks layered inside the footprint. Charging
+                    stations are the only active facility and skip it.
+                    Footprint geometry is unchanged (all elements are
+                    clamped inside the rect). */}
+                {!isCharging && (
+                  <CollapsedOverlay
+                    name={f.name}
+                    w={w}
+                    h={h}
+                    strokeColor={colors.stroke}
+                  />
+                )}
+                {/* Raised rooftop mass for collapsed industrial structures
+                    — a still-standing stairwell / mechanical housing sitting
+                    at one edge of the roof. Gives the otherwise-flat slab a
+                    readable altitude variation. Footprint unchanged: the
+                    block sits inside the rect, flush with its edge. */}
+                {f.category === "industrial" && (
+                  <IndustrialRooftopBlock
+                    name={f.name}
+                    w={w}
+                    h={h}
+                    fillColor={colors.fill}
+                    strokeColor={colors.stroke}
+                  />
+                )}
+                {/* Inset parapet — a hairline set in from the edge, the
+                    thing that makes rooftops read as rooftops in aerials.
+                    Omitted on tiny footprints where it would merge with
+                    the outer stroke. */}
+                {showParapet && (
+                  <rect
+                    x={-w / 2 + 1.5}
+                    y={-h / 2 + 1.5}
+                    width={w - 3}
+                    height={h - 3}
+                    fill="none"
+                    stroke={colors.stroke}
+                    strokeOpacity={0.35}
+                    strokeWidth={0.5}
+                    strokeDasharray="2 1.5"
+                    pointerEvents="none"
+                  />
+                )}
                 {labelVisible && (
                   <text
                     x={0}
@@ -703,69 +1007,46 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
             .map((s) => {
               const { sx, sy } = worldToScreen(s.x, s.y, transform);
               const labelVisible = hoveredKey === `survivor:${s.id}`;
+              // Survivors 12-19 get a dark-red blinking marker when detected
+              // (they're the bio-radar/critical set). Everyone else uses the
+              // standard red pulse.
+              const idMatch = /^survivor_model_(\d+)$/.exec(s.id);
+              const idNum = idMatch ? parseInt(idMatch[1], 10) : NaN;
+              const isCritical = idNum >= 12 && idNum <= 19;
               return (
-                <g key={s.id}>
-                  <circle cx={sx} cy={sy} r={18} fill="url(#survivorPulse)">
+                <g
+                  key={s.id}
+                  className={isCritical ? "survivor-blink" : undefined}
+                >
+                  <circle
+                    cx={sx}
+                    cy={sy}
+                    r={18}
+                    fill={isCritical ? "url(#survivorPulseDark)" : "url(#survivorPulse)"}
+                  >
                     <animate attributeName="r" values="14;22;14" dur="2s" repeatCount="indefinite" />
                   </circle>
-                  <circle cx={sx} cy={sy} r={5} fill="#f87171" stroke="#fee2e2" strokeWidth={1.5} />
+                  <circle
+                    cx={sx}
+                    cy={sy}
+                    r={5}
+                    fill={isCritical ? "#8B0000" : "#f87171"}
+                    stroke={isCritical ? "#450a0a" : "#fee2e2"}
+                    strokeWidth={1.5}
+                  />
                   {labelVisible && (
-                    <text x={sx + 9} y={sy + 3} fontSize={10} fill="#dc2626">
+                    <text
+                      x={sx + 9}
+                      y={sy + 3}
+                      fontSize={10}
+                      fill={isCritical ? "#8B0000" : "#dc2626"}
+                    >
                       {s.id}
                     </text>
                   )}
                 </g>
               );
             })}
-        </g>
-      )}
-
-      {toggles.targets && (
-        <g>
-          {(mapData.target_buildings || []).map((t) => {
-            const { sx, sy } = worldToScreen(
-              t.building_coordinates[0],
-              t.building_coordinates[1],
-              transform,
-            );
-            const link = t.nearest_survivor_name
-              ? survivorLookup.get(t.nearest_survivor_name)
-              : undefined;
-            const linkPts = link
-              ? worldToScreen(link.coordinates[0], link.coordinates[1], transform)
-              : null;
-            const labelVisible = hoveredKey === `target:${t.target_name}`;
-            return (
-              <g key={t.target_name}>
-                <circle
-                  cx={sx}
-                  cy={sy}
-                  r={16}
-                  fill="none"
-                  stroke="#22c55e"
-                  strokeWidth={2}
-                  strokeDasharray="4 3"
-                />
-                {linkPts && (
-                  <line
-                    x1={sx}
-                    y1={sy}
-                    x2={linkPts.sx}
-                    y2={linkPts.sy}
-                    stroke="#4ade80"
-                    strokeWidth={1.2}
-                    strokeDasharray="3 3"
-                    opacity={0.7}
-                  />
-                )}
-                {labelVisible && (
-                  <text x={sx + 20} y={sy + 4} fontSize={10} fill="#15803d">
-                    {t.target_name}
-                  </text>
-                )}
-              </g>
-            );
-          })}
         </g>
       )}
 
@@ -891,6 +1172,28 @@ export default function LiveMap({ toggles: togglesOverride, focusedDroneId }: Pr
         transform={transform}
         svgEl={svgRef.current}
         onClose={() => setSelectedEntity(null)}
+        onOpenBioRadar={(s) => setBioRadarSurvivor(s)}
+        onOpenThermalVideo={(id) => {
+          // Row is only rendered for survivor_model_1..11; only survivor_model_4
+          // has footage. Clicks on the other ten are a no-op by design.
+          const src = THERMAL_VIDEO_SRC[id];
+          if (src) setThermalVideo({ id, src });
+        }}
+      />
+    )}
+    {bioRadarSurvivor && (
+      <BioRadarModal
+        survivorId={bioRadarSurvivor.id}
+        survivorX={bioRadarSurvivor.x}
+        survivorY={bioRadarSurvivor.y}
+        onClose={() => setBioRadarSurvivor(null)}
+      />
+    )}
+    {thermalVideo && (
+      <ThermalVideoModal
+        survivorId={thermalVideo.id}
+        videoSrc={thermalVideo.src}
+        onClose={() => setThermalVideo(null)}
       />
     )}
     </div>
@@ -1064,6 +1367,366 @@ interface ScanCoverOverlayProps {
   spawnPoses: ReadonlyArray<{ id: string; x: number; y: number }>;
   revealCells: Array<{ key: string; wx: number; wy: number }>;
   grid: GridSpec;
+}
+
+interface FallenTreeRoadblockLayerProps {
+  transform: Transform;
+  blockers: ReadonlyArray<FallenTreeRoadblock>;
+}
+
+interface SurvivorBestRouteLayerProps {
+  transform: Transform;
+  route: SurvivorBestRoute;
+}
+
+function SurvivorBestRouteLayer({ transform, route }: SurvivorBestRouteLayerProps) {
+  const blockedPoints = route.blockedPath
+    .map((p) => {
+      const { sx, sy } = worldToScreen(p.x, p.y, transform);
+      return `${sx.toFixed(1)},${sy.toFixed(1)}`;
+    })
+    .join(" ");
+  const reachablePoints = route.reachablePath
+    .map((p) => {
+      const { sx, sy } = worldToScreen(p.x, p.y, transform);
+      return `${sx.toFixed(1)},${sy.toFixed(1)}`;
+    })
+    .join(" ");
+  const start = worldToScreen(route.blockedPath[0].x, route.blockedPath[0].y, transform);
+  const end = worldToScreen(
+    route.blockedPath[route.blockedPath.length - 1].x,
+    route.blockedPath[route.blockedPath.length - 1].y,
+    transform,
+  );
+  const chargingBase = worldToScreen(route.chargingBase.x, route.chargingBase.y, transform);
+  const survivor = worldToScreen(route.survivorPoint.x, route.survivorPoint.y, transform);
+  const obstacle = worldToScreen(route.blockedObstacle.x, route.blockedObstacle.y, transform);
+
+  const startWorld = route.blockedPath[0];
+  const endWorld = route.blockedPath[route.blockedPath.length - 1];
+  const chargeCtrl1 = worldToScreen(route.chargingBase.x + 2.8, route.chargingBase.y + 11.0, transform);
+  const chargeCtrl2 = worldToScreen(startWorld.x - 4.2, startWorld.y - 8.0, transform);
+  const chargeToRoadPath = `M ${chargingBase.sx.toFixed(1)} ${chargingBase.sy.toFixed(1)} C ${chargeCtrl1.sx.toFixed(1)} ${chargeCtrl1.sy.toFixed(1)}, ${chargeCtrl2.sx.toFixed(1)} ${chargeCtrl2.sy.toFixed(1)}, ${start.sx.toFixed(1)} ${start.sy.toFixed(1)}`;
+
+  const survivorCtrl1 = worldToScreen(endWorld.x + 1.1, endWorld.y + 5.0, transform);
+  const survivorCtrl2 = worldToScreen(route.survivorPoint.x - 2.6, route.survivorPoint.y - 5.7, transform);
+  const roadToSurvivorPath = `M ${end.sx.toFixed(1)} ${end.sy.toFixed(1)} C ${survivorCtrl1.sx.toFixed(1)} ${survivorCtrl1.sy.toFixed(1)}, ${survivorCtrl2.sx.toFixed(1)} ${survivorCtrl2.sy.toFixed(1)}, ${survivor.sx.toFixed(1)} ${survivor.sy.toFixed(1)}`;
+
+  const blockedLabelAnchor = worldToScreen(route.blockedPath[4].x, route.blockedPath[4].y, transform);
+  const recommendedLabelAnchor = worldToScreen(route.reachablePath[7].x, route.reachablePath[7].y, transform);
+
+  const lane = Math.max(4, Math.min(12, transform.scale * 1.25));
+  const core = Math.max(2.4, lane * 0.42);
+  const connectorW = Math.max(1.4, core * 0.62);
+
+  return (
+    <g pointerEvents="none">
+      {/* Connector: charging base -> left-down road edge. */}
+      <path
+        d={chargeToRoadPath}
+        fill="none"
+        stroke="#60a5fa"
+        strokeWidth={connectorW}
+        strokeLinecap="round"
+        strokeDasharray={`${Math.max(3, connectorW * 1.8)} ${Math.max(3, connectorW * 1.2)}`}
+        opacity={0.78}
+      >
+        <animate attributeName="opacity" from="0" to="0.78" dur="380ms" fill="freeze" />
+      </path>
+
+      {/* Connector: route end -> survivor_model_17. */}
+      <path
+        d={roadToSurvivorPath}
+        fill="none"
+        stroke="#fb7185"
+        strokeWidth={connectorW}
+        strokeLinecap="round"
+        strokeDasharray={`${Math.max(3, connectorW * 1.7)} ${Math.max(3, connectorW * 1.15)}`}
+        opacity={0.78}
+      >
+        <animate attributeName="opacity" from="0" to="0.78" dur="520ms" fill="freeze" />
+      </path>
+
+      {/* Blocked route (red). */}
+      <g opacity={0}>
+        <animate attributeName="opacity" from="0" to="1" dur="500ms" fill="freeze" />
+        <polyline
+          points={blockedPoints}
+          fill="none"
+          stroke="#ef4444"
+          strokeWidth={lane * 2.9}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity={0.2}
+        />
+        <polyline
+          points={blockedPoints}
+          fill="none"
+          stroke="#f87171"
+          strokeWidth={lane * 1.7}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity={0.4}
+        />
+        <polyline
+          points={blockedPoints}
+          fill="none"
+          stroke="#ef4444"
+          strokeWidth={core}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          pathLength={1}
+          strokeDasharray="1"
+          strokeDashoffset={1}
+          opacity={0.98}
+        >
+          <animate attributeName="stroke-dashoffset" from="1" to="0" dur="650ms" fill="freeze" />
+        </polyline>
+      </g>
+
+      {/* Reachable route (green). */}
+      <g opacity={0}>
+        <animate attributeName="opacity" from="0" to="1" begin="120ms" dur="540ms" fill="freeze" />
+        <polyline
+          points={reachablePoints}
+          fill="none"
+          stroke="#a3e635"
+          strokeWidth={lane * 2.7}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity={0.2}
+        />
+        <polyline
+          points={reachablePoints}
+          fill="none"
+          stroke="#84cc16"
+          strokeWidth={lane * 1.6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity={0.35}
+        />
+        <polyline
+          points={reachablePoints}
+          fill="none"
+          stroke="#22c55e"
+          strokeWidth={core}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          pathLength={1}
+          strokeDasharray="1"
+          strokeDashoffset={1}
+          opacity={0.98}
+        >
+          <animate attributeName="stroke-dashoffset" from="1" to="0" begin="120ms" dur="760ms" fill="freeze" />
+        </polyline>
+      </g>
+
+      <g transform={`translate(${blockedLabelAnchor.sx - 12}, ${blockedLabelAnchor.sy - lane * 2.9})`} opacity={0}>
+        <animate attributeName="opacity" from="0" to="1" dur="560ms" fill="freeze" />
+        <rect x={0} y={0} width={96} height={20} rx={6} fill="#fff1f2" stroke="#f87171" strokeWidth={0.9} />
+        <text x={48} y={14} textAnchor="middle" fontSize={11} fontWeight={700} fill="#b91c1c">
+          Blocked Route
+        </text>
+      </g>
+
+      <g transform={`translate(${recommendedLabelAnchor.sx + 10}, ${recommendedLabelAnchor.sy - lane * 2.8})`} opacity={0}>
+        <animate attributeName="opacity" from="0" to="1" begin="100ms" dur="620ms" fill="freeze" />
+        <rect x={0} y={0} width={122} height={20} rx={6} fill="#ecfccb" stroke="#84cc16" strokeWidth={0.9} />
+        <text x={61} y={14} textAnchor="middle" fontSize={11} fontWeight={700} fill="#166534">
+          Recommended Route
+        </text>
+      </g>
+
+      <circle cx={start.sx} cy={start.sy} r={Math.max(3, core * 0.9)} fill="#ffffff" stroke="#334155" strokeWidth={1.2} />
+      <circle cx={end.sx} cy={end.sy} r={Math.max(3, core * 0.9)} fill="#ffffff" stroke="#334155" strokeWidth={1.2} />
+      <circle cx={chargingBase.sx} cy={chargingBase.sy} r={Math.max(2.6, core * 0.72)} fill="#dbeafe" stroke="#2563eb" strokeWidth={1} opacity={0.92} />
+      <circle cx={survivor.sx} cy={survivor.sy} r={Math.max(2.6, core * 0.72)} fill="#ffe4e6" stroke="#e11d48" strokeWidth={1} opacity={0.92} />
+
+      <g transform={`translate(${obstacle.sx - lane * 1.6}, ${obstacle.sy - lane * 1.7})`}>
+        <polygon points="0,12 7,0 14,12" fill="#fde047" stroke="#92400e" strokeWidth={1} />
+        <text x={7} y={10} textAnchor="middle" fontSize={9} fontWeight={700} fill="#111827">
+          !
+        </text>
+      </g>
+    </g>
+  );
+}
+
+function FallenTreeRoadblockLayer({
+  transform,
+  blockers,
+}: FallenTreeRoadblockLayerProps) {
+  return (
+    <g pointerEvents="none">
+      {blockers.map((blocker) => {
+        const start = worldToScreen(blocker.start.x, blocker.start.y, transform);
+        const end = worldToScreen(blocker.end.x, blocker.end.y, transform);
+        const dx = end.sx - start.sx;
+        const dy = end.sy - start.sy;
+        const length = Math.hypot(dx, dy);
+        if (length < 1) return null;
+
+        const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const trunkWidth = Math.max(4.5, Math.min(14, transform.scale * 1.9, length * 0.6));
+        const halfTrunk = trunkWidth / 2;
+        const branchWidth = Math.max(2, trunkWidth * 0.42);
+        const twigWidth = Math.max(1.2, branchWidth * 0.45);
+        const canopyR = Math.max(6.5, trunkWidth * 1.05);
+        const stumpDepth = Math.max(6, trunkWidth * 0.95);
+
+        const toothCount = 6;
+        const stumpPoints: string[] = [`0,${-halfTrunk.toFixed(2)}`];
+        for (let i = 0; i < toothCount; i += 1) {
+          const y = -halfTrunk + (((i + 0.5) * trunkWidth) / toothCount);
+          const x = i % 2 === 0 ? -stumpDepth : -stumpDepth * 0.52;
+          stumpPoints.push(`${x.toFixed(2)},${y.toFixed(2)}`);
+        }
+        stumpPoints.push(`0,${halfTrunk.toFixed(2)}`);
+
+        const crowns = [
+          { id: "upper_a", baseT: 0.23, baseY: -0.08, tipT: 0.33, tipY: -2.15, r: 0.95, c0: "#95c963", c1: "#74b34a", c2: "#5a973d" },
+          { id: "upper_b", baseT: 0.44, baseY: -0.12, tipT: 0.54, tipY: -2.65, r: 1.14, c0: "#7db34f", c1: "#66a845", c2: "#4f8f35" },
+          { id: "upper_c", baseT: 0.67, baseY: -0.06, tipT: 0.77, tipY: -2.25, r: 1.0, c0: "#74b048", c1: "#5ea03f", c2: "#4a8532" },
+          { id: "lower_a", baseT: 0.33, baseY: 0.1, tipT: 0.42, tipY: 2.08, r: 0.92, c0: "#76b64d", c1: "#65a944", c2: "#4e8c35" },
+          { id: "lower_b", baseT: 0.57, baseY: 0.14, tipT: 0.67, tipY: 2.48, r: 1.08, c0: "#7fbe53", c1: "#6aad47", c2: "#54963a" },
+        ] as const;
+
+        const fallenLeaves = [
+          { x: length * 0.2, y: trunkWidth * 3.35, rot: -18, w: trunkWidth * 1.18, h: trunkWidth * 0.6 },
+          { x: length * 0.54, y: trunkWidth * 3.52, rot: 12, w: trunkWidth * 1.1, h: trunkWidth * 0.56 },
+          { x: length * 0.78, y: trunkWidth * 3.3, rot: -8, w: trunkWidth * 0.95, h: trunkWidth * 0.5 },
+        ] as const;
+
+        return (
+          <g key={blocker.id} filter="url(#softShadow)">
+            <title>{blocker.label}</title>
+            <g transform={`translate(${start.sx}, ${start.sy}) rotate(${angleDeg})`}>
+              <line
+                x1={0}
+                y1={0}
+                x2={length}
+                y2={0}
+                stroke="#7b5840"
+                strokeWidth={trunkWidth}
+                strokeLinecap="round"
+                opacity={0.98}
+              />
+              <line
+                x1={0}
+                y1={-trunkWidth * 0.15}
+                x2={length}
+                y2={-trunkWidth * 0.1}
+                stroke="#9a6f4c"
+                strokeWidth={Math.max(1.4, trunkWidth * 0.24)}
+                strokeLinecap="round"
+                opacity={0.75}
+              />
+              {[0.24, 0.47, 0.7, 0.86].map((t, i) => {
+                const x = length * t;
+                const barkHalf = trunkWidth * (0.3 + (i % 2) * 0.08);
+                return (
+                  <line
+                    key={`trunk-groove-${blocker.id}-${i}`}
+                    x1={x}
+                    y1={-barkHalf}
+                    x2={x}
+                    y2={barkHalf}
+                    stroke="#5b3c28"
+                    strokeWidth={1.05}
+                    strokeLinecap="round"
+                    opacity={0.45}
+                  />
+                );
+              })}
+
+              <polygon
+                points={stumpPoints.join(" ")}
+                fill="#d3b28d"
+                stroke="#7e5b3f"
+                strokeWidth={1}
+                opacity={0.95}
+              />
+              <line
+                x1={-stumpDepth * 0.78}
+                y1={0}
+                x2={-stumpDepth * 0.12}
+                y2={0}
+                stroke="#a47b52"
+                strokeWidth={1}
+                strokeLinecap="round"
+                opacity={0.7}
+              />
+
+              {crowns.map((crown) => {
+                const bx = length * crown.baseT;
+                const by = trunkWidth * crown.baseY;
+                const tx = length * crown.tipT;
+                const ty = trunkWidth * crown.tipY;
+                const cr = canopyR * crown.r;
+                return (
+                  <g key={`crown-${blocker.id}-${crown.id}`}>
+                    <line
+                      x1={bx}
+                      y1={by}
+                      x2={tx}
+                      y2={ty}
+                      stroke="#7d5a3f"
+                      strokeWidth={branchWidth}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={tx - cr * 0.22}
+                      y1={ty + cr * 0.18}
+                      x2={tx + cr * 0.48}
+                      y2={ty - cr * 0.44}
+                      stroke="#7d5a3f"
+                      strokeWidth={twigWidth}
+                      strokeLinecap="round"
+                      opacity={0.8}
+                    />
+                    <g transform={`translate(${tx}, ${ty})`} opacity={0.98}>
+                      <circle cx={0} cy={0} r={cr} fill={crown.c0} />
+                      <circle cx={-cr * 0.56} cy={cr * 0.11} r={cr * 0.72} fill={crown.c1} />
+                      <circle cx={cr * 0.61} cy={-cr * 0.08} r={cr * 0.64} fill={crown.c2} />
+                      <circle cx={-cr * 0.08} cy={-cr * 0.62} r={cr * 0.53} fill={crown.c1} />
+                    </g>
+                  </g>
+                );
+              })}
+
+              {fallenLeaves.map((leaf, i) => (
+                <g
+                  key={`leaf-${blocker.id}-${i}`}
+                  transform={`translate(${leaf.x}, ${leaf.y}) rotate(${leaf.rot})`}
+                  opacity={0.9}
+                >
+                  <ellipse cx={0} cy={0} rx={leaf.w / 2} ry={leaf.h / 2} fill="#78b64b" />
+                  <line
+                    x1={-leaf.w * 0.34}
+                    y1={0}
+                    x2={leaf.w * 0.28}
+                    y2={0}
+                    stroke="#5a913c"
+                    strokeWidth={1}
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1={leaf.w * 0.28}
+                    y1={0}
+                    x2={leaf.w * 0.44}
+                    y2={leaf.h * 0.2}
+                    stroke="#5a913c"
+                    strokeWidth={0.9}
+                    strokeLinecap="round"
+                  />
+                </g>
+              ))}
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  );
 }
 
 function GridLines({
@@ -1269,10 +1932,12 @@ interface EntityPopupProps {
   transform: Transform;
   svgEl: SVGSVGElement | null;
   onClose: () => void;
+  onOpenBioRadar: (s: { id: string; x: number; y: number }) => void;
+  onOpenThermalVideo: (id: string) => void;
   popupRef: React.RefObject<HTMLDivElement>;
 }
 
-function EntityPopup({ entity, transform, svgEl, onClose, popupRef }: EntityPopupProps) {
+function EntityPopup({ entity, transform, svgEl, onClose, onOpenBioRadar, onOpenThermalVideo, popupRef }: EntityPopupProps) {
   const { sx, sy } = worldToScreen(entity.wx, entity.wy, transform);
   let left = 0;
   let top = 0;
@@ -1283,9 +1948,10 @@ function EntityPopup({ entity, transform, svgEl, onClose, popupRef }: EntityPopu
     let cssScale: number;
     let padX = 0;
     let padY = 0;
+    // Match the SVG's preserveAspectRatio="xMinYMid meet": xMin means no
+    // left padding (extra space goes to the right), YMid centers vertically.
     if (cssAspect > vbAspect) {
       cssScale = rect.height / VIEW_H;
-      padX = (rect.width - VIEW_W * cssScale) / 2;
     } else {
       cssScale = rect.width / VIEW_W;
       padY = (rect.height - VIEW_H * cssScale) / 2;
@@ -1339,12 +2005,20 @@ function EntityPopup({ entity, transform, svgEl, onClose, popupRef }: EntityPopu
       >
         ×
       </button>
-      <EntityPopupBody entity={entity} />
+      <EntityPopupBody entity={entity} onOpenBioRadar={onOpenBioRadar} onOpenThermalVideo={onOpenThermalVideo} />
     </div>
   );
 }
 
-function EntityPopupBody({ entity }: { entity: Entity }) {
+function EntityPopupBody({
+  entity,
+  onOpenBioRadar,
+  onOpenThermalVideo,
+}: {
+  entity: Entity;
+  onOpenBioRadar: (s: { id: string; x: number; y: number }) => void;
+  onOpenThermalVideo: (id: string) => void;
+}) {
   if (entity.kind === "drone") {
     const d = entity.data;
     const tele = d.hasTelemetry
@@ -1388,6 +2062,7 @@ function EntityPopupBody({ entity }: { entity: Entity }) {
   }
   if (entity.kind === "survivor") {
     const s = entity.data;
+    const hasBioRadar = BIO_RADAR_SURVIVOR_IDS.has(s.id);
     return (
       <div>
         <Header title={s.id} subtitle="Survivor" />
@@ -1396,6 +2071,12 @@ function EntityPopupBody({ entity }: { entity: Entity }) {
         <Row k="discovered" v={s.discovered ? "yes" : "no"} />
         {s.timeFound != null && (
           <Row k="found at" v={new Date(s.timeFound).toLocaleTimeString()} />
+        )}
+        {hasBioRadar && (
+          <BioRadarRow onClick={() => onOpenBioRadar({ id: s.id, x: s.x, y: s.y })} />
+        )}
+        {!NO_THERMAL_BUTTON_IDS.has(s.id) && (
+          <ThermalScanRow onClick={() => onOpenThermalVideo(s.id)} />
         )}
       </div>
     );
@@ -1433,4 +2114,358 @@ function Row({ k, v }: { k: string; v: string }) {
       <span style={{ color: "#1e293b", fontFamily: "ui-monospace, monospace" }}>{v}</span>
     </div>
   );
+}
+
+function BioRadarRow({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        marginTop: 8,
+        width: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 8,
+        padding: "8px 10px",
+        borderRadius: 6,
+        border: "1px solid #bfdbfe",
+        background: "linear-gradient(90deg, #eff6ff 0%, #fef2f2 100%)",
+        color: "#0f172a",
+        fontFamily: "ui-sans-serif, sans-serif",
+        fontSize: 12,
+        fontWeight: 600,
+        cursor: "pointer",
+      }}
+    >
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+        <span
+          aria-hidden
+          style={{
+            display: "inline-block",
+            width: 8,
+            height: 8,
+            borderRadius: "50%",
+            background: "#ef4444",
+            boxShadow: "0 0 0 3px rgba(239,68,68,0.25)",
+          }}
+        />
+        Bio-Radar Scan Results
+      </span>
+      <span style={{ color: "#64748b", fontSize: 14, lineHeight: 1 }}>›</span>
+    </button>
+  );
+}
+
+function ThermalScanRow({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        marginTop: 6,
+        width: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 8,
+        padding: "8px 10px",
+        borderRadius: 6,
+        border: "1px solid #fed7aa",
+        background: "linear-gradient(90deg, #fff7ed 0%, #fffbeb 100%)",
+        color: "#0f172a",
+        fontFamily: "ui-sans-serif, sans-serif",
+        fontSize: 12,
+        fontWeight: 600,
+        cursor: "pointer",
+      }}
+    >
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+        <span
+          aria-hidden
+          style={{
+            display: "inline-block",
+            width: 8,
+            height: 8,
+            borderRadius: "50%",
+            background: "#f97316",
+            boxShadow: "0 0 0 3px rgba(249,115,22,0.25)",
+          }}
+        />
+        Thermal Imaging Scan Result
+      </span>
+      <span style={{ color: "#64748b", fontSize: 14, lineHeight: 1 }}>›</span>
+    </button>
+  );
+}
+
+// ── Collapsed-building overlay ─────────────────────────────────────────
+// Deterministic rubble detail painted inside each building footprint:
+// caved-in dark patches, rim highlights, crack lines, and dust specks.
+// Seeded off the building name so every building keeps the same "damage
+// pattern" across re-renders, but neighbouring buildings look different.
+// Everything is clamped inside the footprint rect — size/shape unchanged.
+
+function fnv1a(s: string): number {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+}
+
+function mulberry32(a: number): () => number {
+    return () => {
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function CollapsedOverlay({
+    name,
+    w,
+    h,
+    strokeColor,
+}: {
+    name: string;
+    w: number;
+    h: number;
+    strokeColor: string;
+}) {
+    // Too small to draw meaningful damage — bail out and let the base
+    // roof + grain carry the look at far zoom.
+    if (Math.min(w, h) < 4) return null;
+
+    const rand = mulberry32(fnv1a(name));
+    const halfW = w / 2;
+    const halfH = h / 2;
+    const margin = Math.min(w, h) * 0.08;
+    const usableW = w - 2 * margin;
+    const usableH = h - 2 * margin;
+
+    const els: JSX.Element[] = [];
+
+    // --- Caved-in patches: irregular dark ellipses indicating collapsed
+    //     roof sections. Density scales with footprint area.
+    const area = w * h;
+    const nHoles = Math.max(1, Math.min(5, Math.round(area / 900) + 1));
+    for (let i = 0; i < nHoles; i++) {
+        const cx = -halfW + margin + rand() * usableW;
+        const cy = -halfH + margin + rand() * usableH;
+        const base = Math.min(w, h);
+        const rx = base * (0.08 + rand() * 0.12);
+        const ry = rx * (0.55 + rand() * 0.6);
+        const rot = rand() * 180;
+        // Darker core + thin rim highlight (exposed interior edge).
+        els.push(
+            <ellipse
+                key={`hole-${i}`}
+                cx={cx}
+                cy={cy}
+                rx={rx}
+                ry={ry}
+                transform={`rotate(${rot.toFixed(1)} ${cx.toFixed(2)} ${cy.toFixed(2)})`}
+                fill="#1a1612"
+                fillOpacity={0.55}
+                pointerEvents="none"
+            />,
+        );
+        els.push(
+            <ellipse
+                key={`hole-rim-${i}`}
+                cx={cx}
+                cy={cy}
+                rx={rx}
+                ry={ry}
+                transform={`rotate(${rot.toFixed(1)} ${cx.toFixed(2)} ${cy.toFixed(2)})`}
+                fill="none"
+                stroke={strokeColor}
+                strokeOpacity={0.7}
+                strokeWidth={0.4}
+                pointerEvents="none"
+            />,
+        );
+    }
+
+    // --- Crack lines: jagged polylines walking across the roof. Fewer
+    //     on small footprints so they don't saturate.
+    const nCracks = Math.min(3, Math.max(1, Math.floor(Math.min(w, h) / 10)));
+    for (let i = 0; i < nCracks; i++) {
+        const horizontal = rand() > 0.5;
+        const segments = 4 + Math.floor(rand() * 3);
+        const pts: string[] = [];
+        for (let s = 0; s <= segments; s++) {
+            const t = s / segments;
+            let x: number;
+            let y: number;
+            if (horizontal) {
+                const startY = -halfH + margin + rand() * usableH;
+                x = -halfW + margin + t * usableW;
+                y = startY + (rand() - 0.5) * h * 0.18;
+            } else {
+                const startX = -halfW + margin + rand() * usableW;
+                y = -halfH + margin + t * usableH;
+                x = startX + (rand() - 0.5) * w * 0.18;
+            }
+            // Clamp inside the rect so cracks never leak past the edge.
+            x = Math.max(-halfW + 0.5, Math.min(halfW - 0.5, x));
+            y = Math.max(-halfH + 0.5, Math.min(halfH - 0.5, y));
+            pts.push(`${x.toFixed(2)},${y.toFixed(2)}`);
+        }
+        els.push(
+            <polyline
+                key={`crack-${i}`}
+                points={pts.join(" ")}
+                fill="none"
+                stroke="#120e08"
+                strokeOpacity={0.6}
+                strokeWidth={0.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                pointerEvents="none"
+            />,
+        );
+    }
+
+    // --- Debris specks: small darker dots scattered across the roof for
+    //     chunk-of-rubble texture. Handful per building.
+    const nSpecks = Math.min(12, Math.max(4, Math.round(area / 400)));
+    for (let i = 0; i < nSpecks; i++) {
+        const cx = -halfW + margin + rand() * usableW;
+        const cy = -halfH + margin + rand() * usableH;
+        const r = 0.3 + rand() * 0.7;
+        els.push(
+            <circle
+                key={`speck-${i}`}
+                cx={cx}
+                cy={cy}
+                r={r}
+                fill={strokeColor}
+                fillOpacity={0.55}
+                pointerEvents="none"
+            />,
+        );
+    }
+
+    return <>{els}</>;
+}
+
+// ── Industrial rooftop block ───────────────────────────────────────────
+// A small raised mass (stairwell / mechanical housing) sitting flush
+// against one of the four edges of an industrial building. Makes the
+// otherwise-flat slab read as having altitude variation without changing
+// the footprint — the block is always contained inside the rect. Edge,
+// size, and placement along the edge are seeded from the name so each
+// industrial building has its own stable configuration.
+
+function IndustrialRooftopBlock({
+    name,
+    w,
+    h,
+    fillColor,
+    strokeColor,
+}: {
+    name: string;
+    w: number;
+    h: number;
+    fillColor: string;
+    strokeColor: string;
+}) {
+    // Too small to read as a distinct block — skip.
+    if (Math.min(w, h) < 6) return null;
+
+    const rand = mulberry32(fnv1a(name + ":rooftop"));
+    const edge = Math.floor(rand() * 4); // 0=top 1=right 2=bottom 3=left
+    const alongFactor = 0.55 + rand() * 0.25; // 0.55–0.80
+    const acrossFactor = 0.40 + rand() * 0.18; // 0.40–0.58
+
+    let bx: number;
+    let by: number;
+    let bw: number;
+    let bh: number;
+    if (edge === 0 || edge === 2) {
+        bw = w * alongFactor;
+        bh = h * acrossFactor;
+        const cx = -w / 2 + bw / 2 + rand() * (w - bw);
+        bx = cx - bw / 2;
+        by = edge === 0 ? -h / 2 : h / 2 - bh;
+    } else {
+        bw = w * acrossFactor;
+        bh = h * alongFactor;
+        const cy = -h / 2 + bh / 2 + rand() * (h - bh);
+        by = cy - bh / 2;
+        bx = edge === 3 ? -w / 2 : w / 2 - bw;
+    }
+
+    // Cast shadow from the raised block onto the lower roof — offset SE
+    // to match the global NW→SE light direction. Clipped softly by low
+    // alpha so it just adds lift without looking stamped on.
+    const shadowDX = Math.max(0.8, Math.min(w, h) * 0.06);
+    const shadowDY = shadowDX * 1.1;
+
+    return (
+        <>
+            <rect
+                x={bx + shadowDX}
+                y={by + shadowDY}
+                width={bw}
+                height={bh}
+                fill="#000"
+                fillOpacity={0.32}
+                pointerEvents="none"
+            />
+            {/* Raised mass — slightly darker than the base roof so it
+                reads as a taller structure catching less of the roof's
+                ambient light on its vertical walls. */}
+            <rect
+                x={bx}
+                y={by}
+                width={bw}
+                height={bh}
+                fill={fillColor}
+                stroke={strokeColor}
+                strokeWidth={0.6}
+                strokeOpacity={0.95}
+                pointerEvents="none"
+            />
+            {/* Directional shade on the raised mass — darker toward SE,
+                lighter toward NW — so the block itself also picks up
+                the scene's light direction. */}
+            <rect
+                x={bx}
+                y={by}
+                width={bw}
+                height={bh}
+                fill="url(#buildingShade)"
+                pointerEvents="none"
+            />
+            {/* Collapsed detail on the raised mass — partial caved-in
+                patches, cracks, and debris specks scaled to the block's
+                own footprint. Translate into the block's local frame so
+                CollapsedOverlay (which centers on origin) clamps all
+                detail inside the block's rectangle. */}
+            <g transform={`translate(${(bx + bw / 2).toFixed(2)} ${(by + bh / 2).toFixed(2)})`}>
+                <CollapsedOverlay
+                    name={name + ":block"}
+                    w={bw}
+                    h={bh}
+                    strokeColor={strokeColor}
+                />
+            </g>
+            {/* NW highlight seam — thin light line along the top and
+                left edges of the block, hinting a lit vertical face. */}
+            <path
+                d={`M ${(bx).toFixed(2)} ${(by + bh).toFixed(2)} L ${(bx).toFixed(2)} ${(by).toFixed(2)} L ${(bx + bw).toFixed(2)} ${(by).toFixed(2)}`}
+                fill="none"
+                stroke="#ffffff"
+                strokeOpacity={0.28}
+                strokeWidth={0.5}
+                pointerEvents="none"
+            />
+        </>
+    );
 }

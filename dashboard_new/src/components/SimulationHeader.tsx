@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
 
 export default function SimulationHeader() {
   const router = useRouter();
-  const { exploredCells, survivors, totalSurvivors } = useSwarmStore();
+  const { survivors, totalSurvivors } = useSwarmStore();
+  const scanRevealCells = useSwarmStore((s) => s.scanRevealCells);
+  const disableScanOverlay = useSwarmStore((s) => s.mission.disableScanOverlay);
   const [deploymentInfo, setDeploymentInfo] = useState<any>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -21,7 +23,11 @@ export default function SimulationHeader() {
   const handleRecord = async () => {
     const timeUsed = deploymentInfo ? Math.round((new Date().getTime() - deploymentInfo.startTime) / 1000) : 0;
     const survivorsFound = survivors.filter((s) => s.discovered).length;
-    const coverage = ((exploredCells.size / (100 * 100)) * 100).toFixed(1); // Grid is 100x100
+    const SPAWN_GRID_KEYS = new Set(["-6,14", "25,14", "25,-17", "-6,-17"]);
+    const flightCells = scanRevealCells.filter((c) => !SPAWN_GRID_KEYS.has(c.key)).length;
+    const coverage = disableScanOverlay
+      ? "100.0"
+      : Math.min(100, (flightCells / 961) * 100).toFixed(1);
     
     const record = {
       id: crypto.randomUUID(),

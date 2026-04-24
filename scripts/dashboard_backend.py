@@ -607,6 +607,35 @@ class MissionUiStateReader:
         ts = data.get("ts")
         if isinstance(ts, (int, float)):
             out["ts"] = float(ts)
+        overrides = data.get("drone_status_overrides")
+        if isinstance(overrides, dict):
+            # Per-drone status overrides emitted by mission scripts (e.g.
+            # designated_route_failover marks drone_se DAMAGED on thrust
+            # loss). Only forward well-known fields so an errant writer
+            # can't smuggle arbitrary payloads into the fleet frame.
+            clean: Dict[str, Dict[str, object]] = {}
+            for drone_id, payload in overrides.items():
+                if not isinstance(drone_id, str) or not isinstance(payload, dict):
+                    continue
+                entry: Dict[str, object] = {}
+                if "damaged" in payload:
+                    entry["damaged"] = bool(payload.get("damaged"))
+                label = payload.get("label")
+                if isinstance(label, str):
+                    entry["label"] = label
+                image = payload.get("image")
+                if isinstance(image, str):
+                    entry["image"] = image
+                reason = payload.get("reason")
+                if isinstance(reason, str):
+                    entry["reason"] = reason
+                ov_ts = payload.get("ts")
+                if isinstance(ov_ts, (int, float)):
+                    entry["ts"] = float(ov_ts)
+                if entry:
+                    clean[drone_id] = entry
+            if clean:
+                out["drone_status_overrides"] = clean
         self._cached = out
         self._cached_mtime = st.st_mtime
         return self._cached

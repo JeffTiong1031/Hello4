@@ -126,4 +126,32 @@
         0 10px 30px rgba(244, 63, 94, 0.25);
     }
   }
+
+  /* Blinking DAMAGED badge + pulsing alarm wash on the right-panel drone
+     condition image. Driven by the failover script's status override. */
+  .damaged-badge {
+    animation: damaged-blink 0.8s steps(1, end) infinite;
+  }
+  .damaged-backdrop {
+    animation: damaged-pulse 1s ease-in-out infinite;
+  }
+  @keyframes damaged-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.15; }
+  }
+  @keyframes damaged-pulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.35; }
+  }
+
+  /* Dark-red blinking survivor marker — applied to the <g> wrapping bio-radar
+     survivors (survivor_model_12..19) on the live map. Blinks the whole group
+     (halo + core dot + label) so the attention signal is unmistakable. */
+  .survivor-blink {
+    animation: survivor-blink 0.7s steps(1, end) infinite;
+  }
+  @keyframes survivor-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.25; }
+  }
 }

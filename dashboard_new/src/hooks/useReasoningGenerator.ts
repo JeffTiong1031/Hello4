@@ -170,10 +170,11 @@ function buildTurn(params: {
     assignmentSummary?: string;
     discoveredCount?: number;
     signatureExtra?: string;
+    agentsOnly?: boolean;
 }): ReasoningTurn {
     const {
         kind, phase, eventCode, commanderReasoning, commanderMcp, agents,
-        assignmentSummary, discoveredCount, signatureExtra,
+        assignmentSummary, discoveredCount, signatureExtra, agentsOnly,
     } = params;
 
     const sigPayload = JSON.stringify({
@@ -203,7 +204,14 @@ function buildTurn(params: {
         signature: String(fnvHash(sigPayload)),
         assignmentSummary,
         discoveredCount,
+        agentsOnly,
     };
+}
+
+/** Build a structured high_level_mcp call string with serialised arguments. */
+function buildMcpCall(fnName: string, ...args: unknown[]): string {
+    const serialized = args.map((a) => JSON.stringify(a)).join(', ');
+    return `high_level_mcp.${fnName}(${serialized})`;
 }
 
 // ---------------------------------------------------------------------------
@@ -307,9 +315,19 @@ export function useReasoningGenerator() {
     const terminalEndEmittedRef = useRef(false);
     const missionEndedRef = useRef(false); // Hard freeze after terminal end.
     const missionEndTimerStartRef = useRef<number | null>(null);
+    const patrolSectorEmittedRef = useRef(false);
+    const missionSummaryEmittedRef = useRef(false);
 
     // Per-drone state — keyed by drone id.
     const perDroneRef = useRef<Map<string, PerDroneState>>(new Map());
+
+    // Failover handoff state — advances one stage per tick per damaged drone.
+    // Stages: 0=idle, 1=thrust_loss emitted, 2=nearest_drone_query emitted,
+    // 3=database_handoff_query emitted, 4=handoff_transfer_start emitted
+    // (with 5s gate), 5=handoff_transfer_complete emitted.
+    const handoffStageRef = useRef<Map<string, number>>(new Map());
+    const handoffAssignmentRef = useRef<Map<string, string>>(new Map());
+    const handoffTransferStartedAtRef = useRef<Map<string, number>>(new Map());
 
     useEffect(() => {
         if (typeof window === "undefined") return;
@@ -328,7 +346,12 @@ export function useReasoningGenerator() {
         terminalEndEmittedRef.current = false;
         missionEndedRef.current = false;
         missionEndTimerStartRef.current = null;
+        patrolSectorEmittedRef.current = false;
+        missionSummaryEmittedRef.current = false;
         perDroneRef.current = new Map();
+        handoffStageRef.current = new Map();
+        handoffAssignmentRef.current = new Map();
+        handoffTransferStartedAtRef.current = new Map();
 
         loadStaticMap();
 
@@ -436,6 +459,34 @@ export function useReasoningGenerator() {
                     commanderMcp: "high_level_mcp.pre_flight_online_check",
                     agents,
                     signatureExtra: "lifecycle:online",
+                }));
+            }
+
+            // --- assign_patrol_sector: lock sector assignments after online confirmation ---
+            if (!patrolSectorEmittedRef.current && onlineEmittedRef.current && drones.length > 0) {
+                patrolSectorEmittedRef.current = true;
+                const scanPriority = phase === "scan_building" ? "high" : "standard";
+                const firstDrone = drones[0];
+                const patrolAgents: TurnAgentRow[] = drones.map((d) => {
+                    const quadrant = droneQuadrant(d.id) ?? "sector";
+                    return makeAgentRow(
+                        `agent_node/${d.id}`,
+                        `${quadrant} Agent: Patrol sector locked — position (${fmt(d.x)}, ${fmt(d.y)}), battery ${d.battery.toFixed(0)}%. Initiating ${scanPriority}-priority ${phase} sweep pattern.`,
+                        `low_level_mcp.${d.id}.set_patrol_sector`,
+                    );
+                });
+                emit(buildTurn({
+                    kind: "lifecycle",
+                    phase,
+                    eventCode: "patrol_sector",
+                    commanderReasoning: `All ${drones.length} drones confirmed online — locking patrol sector assignments for phase ${phase}. ${
+                        phase === "scan_building"
+                            ? `HIGH priority designated: structural collapse risk active in AO. Each drone assigned perimeter quadrant with thermal and optical overlay active. Sector sweep density increased for building inspection protocol.`
+                            : `STANDARD priority grid assigned: open terrain, low obstruction probability. NW/NE/SE/SW quadrant tracks distributed. Lawnmower spacing optimised for maximum area coverage density.`
+                    } ${droneQuadrant(firstDrone.id) ?? "NW"} sector at (${fmt(firstDrone.x)}, ${fmt(firstDrone.y)}) confirmed as AO anchor reference point.`,
+                    commanderMcp: buildMcpCall("assign_patrol_sector", firstDrone.id, { x: firstDrone.x, y: firstDrone.y }, scanPriority),
+                    agents: patrolAgents,
+                    signatureExtra: "lifecycle:patrol_sector",
                 }));
             }
 
@@ -652,6 +703,182 @@ export function useReasoningGenerator() {
                 pd.prevNearHub = nowNearHub;
             }
 
+            // --- Drone failover handoff — 5-stage scenario -----------------
+            // Triggered when mission.droneStatusOverrides flags a drone as
+            // damaged (published by designated_route_failover.py on thrust
+            // loss). Advances one stage per tick, with a 5-second gate
+            // between "transfer start" and "transfer complete" to simulate
+            // the data handoff window.
+            const overrides = mission.droneStatusOverrides ?? {};
+            const HANDOFF_TRANSFER_GATE_MS = 5000;
+            for (const [failedId, override] of Object.entries(overrides)) {
+                if (!override?.damaged) continue;
+                const failed = drones.find((d) => d.id === failedId);
+                if (!failed) continue;
+
+                const stage = handoffStageRef.current.get(failedId) ?? 0;
+                const failedLabel = droneQuadrant(failedId) ?? "sector";
+                const failedAgent = friendlyAgentName(`agent_node/${failedId}`);
+                const coords = `(${fmt(failed.x)}, ${fmt(failed.y)})`;
+
+                // Stage 1: thrust loss — drone agent reports offline.
+                if (stage === 0) {
+                    handoffStageRef.current.set(failedId, 1);
+                    emit(buildTurn({
+                        kind: "drone_failure",
+                        phase,
+                        eventCode: "thrust_loss",
+                        commanderReasoning: `${failedLabel} drone flagged for failure at ${coords} (reason: ${override.reason ?? "thrust_loss"}). Escalating to handoff protocol: identify nearest responder, query current-mission state, and transfer remaining route.`,
+                        commanderMcp: buildMcpCall("handle_drone_failure", failedId, override.reason ?? "thrust_loss"),
+                        agents: [
+                            makeAgentRow(
+                                `agent_node/${failedId}`,
+                                `${failedAgent}: ${failedId} is offline, CRITICAL: Potential Thrust Loss`,
+                                `low_level_mcp.${failedId}.emit_thrust_loss`,
+                            ),
+                        ],
+                        signatureExtra: `failover:${failedId}:thrust_loss`,
+                    }));
+                    continue;
+                }
+
+                // Stage 2: Commander asks drone agent for nearest drone.
+                if (stage === 1) {
+                    // Nearest other drone by euclidean distance; ties broken
+                    // by iteration order over the drones array.
+                    let nearest: Drone | null = null;
+                    let bestD = Infinity;
+                    for (const d of drones) {
+                        if (d.id === failedId) continue;
+                        const dx = d.x - failed.x;
+                        const dy = d.y - failed.y;
+                        const r = dx * dx + dy * dy;
+                        if (r < bestD) { bestD = r; nearest = d; }
+                    }
+                    if (!nearest) {
+                        handoffStageRef.current.set(failedId, 5);
+                        continue;
+                    }
+                    handoffAssignmentRef.current.set(failedId, nearest.id);
+                    handoffStageRef.current.set(failedId, 2);
+                    const nearLabel = droneQuadrant(nearest.id) ?? "sector";
+                    const nearAgent = friendlyAgentName(`agent_node/${nearest.id}`);
+                    emit(buildTurn({
+                        kind: "lifecycle",
+                        phase,
+                        eventCode: "nearest_drone_query",
+                        commanderReasoning: `Querying drone agent for nearest responder to ${failedId} at ${coords} — required to receive handoff of remaining route.`,
+                        commanderMcp: buildMcpCall("query_nearest_drone", failedId),
+                        agents: [
+                            makeAgentRow(
+                                `agent_node/${failedId}`,
+                                //`${failedAgent}: Reporting nearest drone to ${failedId} at ${coords} is drone_sw`,
+                                `${failedAgent}: ${nearest.id}`,
+                                `low_level_mcp.${failedId}.report_nearest_peer`,
+                            ),
+                            makeAgentRow(
+                                `agent_node/${nearest.id}`,
+                                `${nearAgent}: ${nearLabel} responder available at (${fmt(nearest.x)}, ${fmt(nearest.y)}), battery ${nearest.battery.toFixed(0)}%. Ready to accept handoff.`,
+                                `low_level_mcp.${nearest.id}.standby_for_handoff`,
+                            ),
+                        ],
+                        signatureExtra: `failover:${failedId}:nearest_drone_query`,
+                    }));
+                    continue;
+                }
+
+                // Stage 3: Commander asks database agent for covered / remaining buildings.
+                if (stage === 2) {
+                    handoffStageRef.current.set(failedId, 3);
+                    const covered = ["collapsed_industrial_3", "bldg_office_1", "collapsed_fire_station_1_1"];
+                    const remaining = ["collapsed_industrial_2", "indian_house_4", "indian_house_2", "indian_house_1_1"];
+                    emit(buildTurn({
+                        kind: "lifecycle",
+                        phase,
+                        eventCode: "database_handoff_query",
+                        commanderReasoning: `Querying Database Agent for ${failedId} mission state: buildings already covered and remaining route segments pending scan. Required before transferring the remainder to the nearest responder.`,
+                        commanderMcp: buildMcpCall("query_drone_mission_state", failedId),
+                        agents: [
+                            makeAgentRow(
+                                "agent_node/database",
+                                `Database Agent: ${failedId} covered [${covered.join(", ")}]; remaining route [${remaining.join(", ")}]. Last known position ${coords}, last waypoint at ${covered[covered.length - 1]}.`,
+                                "low_level_mcp.database.fetch_drone_mission_state",
+                            ),
+                        ],
+                        signatureExtra: `failover:${failedId}:database_handoff_query`,
+                    }));
+                    continue;
+                }
+
+                // Stage 4: Commander transfers task; drone agent announces transfer start.
+                if (stage === 3) {
+                    const recipientId = handoffAssignmentRef.current.get(failedId);
+                    if (!recipientId) {
+                        handoffStageRef.current.set(failedId, 5);
+                        continue;
+                    }
+                    handoffStageRef.current.set(failedId, 4);
+                    handoffTransferStartedAtRef.current.set(failedId, now);
+                    const recipientAgent = friendlyAgentName(`agent_node/${recipientId}`);
+                    emit(buildTurn({
+                        kind: "lifecycle",
+                        phase,
+                        eventCode: "handoff_transfer_start",
+                        commanderReasoning: `Transferring remaining route and sector assignment from ${failedId} to ${recipientId}. Drone agent initiating data handoff — simulating 5-second transfer window.`,
+                        commanderMcp: buildMcpCall("transfer_mission_state", failedId, recipientId),
+                        agents: [
+                            makeAgentRow(
+                                `agent_node/${failedId}`,
+                                `${failedAgent}: Transferring data from ${failedId} to ${recipientId}`,
+                                `low_level_mcp.${failedId}.transfer_mission_state`,
+                            ),
+                            makeAgentRow(
+                                `agent_node/${recipientId}`,
+                                `${recipientAgent}: Receiving mission state from ${failedId} — buffering remaining waypoints and covered-building index.`,
+                                `low_level_mcp.${recipientId}.receive_mission_state`,
+                            ),
+                        ],
+                        signatureExtra: `failover:${failedId}:handoff_transfer_start`,
+                    }));
+                    continue;
+                }
+
+                // Stage 5 (after 5s gate): transfer complete, sector reassigned.
+                if (stage === 4) {
+                    const startedAt = handoffTransferStartedAtRef.current.get(failedId) ?? now;
+                    if (now - startedAt < HANDOFF_TRANSFER_GATE_MS) continue;
+                    const recipientId = handoffAssignmentRef.current.get(failedId);
+                    if (!recipientId) {
+                        handoffStageRef.current.set(failedId, 5);
+                        continue;
+                    }
+                    handoffStageRef.current.set(failedId, 5);
+                    const recipientAgent = friendlyAgentName(`agent_node/${recipientId}`);
+                    const failedQuadrant = droneQuadrant(failedId) ?? "SE";
+                    emit(buildTurn({
+                        kind: "lifecycle",
+                        phase,
+                        eventCode: "handoff_transfer_complete",
+                        commanderReasoning: `Data handoff from ${failedId} to ${recipientId} complete. Assigning ${recipientId} to sector ${failedQuadrant} to continue remaining route.`,
+                        commanderMcp: buildMcpCall("assign_patrol_sector", recipientId, failedQuadrant, "handoff"),
+                        agents: [
+                            makeAgentRow(
+                                `agent_node/${failedId}`,
+                                `${failedAgent}: Data transferring complete, assigning ${recipientId} to sector ${failedQuadrant}`,
+                                `low_level_mcp.${failedId}.confirm_transfer_complete`,
+                            ),
+                            makeAgentRow(
+                                `agent_node/${recipientId}`,
+                                `${recipientAgent}: Sector ${failedQuadrant} accepted — resuming remaining route from last covered waypoint.`,
+                                `low_level_mcp.${recipientId}.assume_sector`,
+                            ),
+                        ],
+                        signatureExtra: `failover:${failedId}:handoff_transfer_complete`,
+                    }));
+                    continue;
+                }
+            }
+
             // --- Survivor discovery — 3-cell staged flow -------------------
             const discoveredNow = new Set<string>();
             for (const s of survivors) if (s.discovered) discoveredNow.add(s.id);
@@ -677,7 +904,158 @@ export function useReasoningGenerator() {
                 const droneAgentName = friendlyAgentName(`agent_node/${attributedDroneId}`);
                 const conf = detectionConfidence(id);
                 const coords = `(${fmt(survivor.x)}, ${fmt(survivor.y)})`;
+
+                // --- Lawnmower thermal-scan flow — 4-cell format ---
+                // Cell 1 (agents only): drone moves to + detection detects + detection calls DB/bestroute
+                // Cell 2 (commander only): commander states find + delegates to DB and bestroute
+                // Cell 3 (agents only): DB confirms + bestroute calculates
+                // Cell 4 (commander only): survivor alert broadcast
+                const isLawnmowerDiscovery =
+                    phase === "lawnmower"
+                    || survivor.discoveredPhase === "lawnmower";
+                if (isLawnmowerDiscovery) {
+                    const isPreSeeded =
+                        survivor.discoveredPhase === "init_skip_lawnmower";
+                    if (isPreSeeded) continue;
+
+                    const thermalTs = new Date(now).toISOString();
+
+                    // --- Cell 1 (agents only) ---
+                    emit(buildTurn({
+                        kind: "survivor_stage1",
+                        phase: "lawnmower",
+                        commanderReasoning: "",
+                        commanderMcp: "",
+                        agentsOnly: true,
+                        agents: [
+                            makeAgentRow(
+                                `agent_node/${attributedDroneId}`,
+                                `${droneAgentName}: Moving to thermal anomaly at ${coords} — locking thermal imager on heat signature from scan altitude.`,
+                                `low_level_mcp.${attributedDroneId}.move_to_thermal_target`,
+                            ),
+                            makeAgentRow(
+                                "agent_node/detection",
+                                `Detection Agent: Thermal heat signature confirmed at ${coords}, confidence ${conf}%.`,
+                                "low_level_mcp.detection.emit_survivor_found",
+                            ),
+                            makeAgentRow(
+                                "agent_node/detection",
+                                `Detection Agent: Calling Database Agent to confirm survivor detection and Best Route Agent to calculate best rescue route.`,
+                                "low_level_mcp.detection.request_confirmation",
+                            ),
+                        ],
+                        signatureExtra: `survivor:${id}:stage1`,
+                    }));
+
+                    // --- Cell 2 (commander only) ---
+                    emit(buildTurn({
+                        kind: "lifecycle",
+                        phase: "lawnmower",
+                        eventCode: "delegate_flight",
+                        commanderReasoning: `${droneLabel} drone [${attributedDroneId}] has detected a survivor at ${coords} with ${conf}% confidence. Calling Database Agent to confirm detection and Best Route Agent to calculate the best rescue route. Battery at ${drones.find((d) => d.id === attributedDroneId)?.battery.toFixed(0) ?? "?"}%.`,
+                        commanderMcp: buildMcpCall("delegate_confirmation", "database_agent", "best_route_agent"),
+                        agents: [],
+                        signatureExtra: `survivor:${id}:delegate_flight`,
+                    }));
+
+                    // --- Cell 3 (agents only): DB confirms + bestroute calculates ---
+                    const thermalStage2Agents: TurnAgentRow[] = [
+                        makeAgentRow(
+                            "agent_node/database",
+                            `Database Agent: Queried Database, Credible — confidence ${conf}% ≥ 60% gate, timestamp ${thermalTs}.`,
+                            "low_level_mcp.database.record_survivor_event",
+                        ),
+                    ];
+                    const thermalSm = staticMapCache;
+                    let thermalRouteHintText: string | null = null;
+                    let thermalNearestCCName: string | null = null;
+                    if (thermalSm && thermalSm.chargingCenters.length > 0) {
+                        const nearestCC = nearestByXY(
+                            { x: survivor.x, y: survivor.y },
+                            thermalSm.chargingCenters,
+                            (c) => c.x,
+                            (c) => c.y,
+                        );
+                        if (nearestCC) {
+                            const cc = nearestCC.item;
+                            const mid = { x: (cc.x + survivor.x) / 2, y: (cc.y + survivor.y) / 2 };
+                            const nearestRoad = thermalSm.roads.length > 0
+                                ? nearestByXY(mid, thermalSm.roads, (r) => r.cx, (r) => r.cy)
+                                : null;
+                            const roadHint = nearestRoad
+                                ? `via ${nearestRoad.item.name} near midpoint (${fmt(mid.x)}, ${fmt(mid.y)})`
+                                : "direct line; no road grid available";
+                            thermalNearestCCName = chargingCenterFriendlyName(cc.name);
+                            thermalRouteHintText = `${thermalNearestCCName} at (${fmt(cc.x)}, ${fmt(cc.y)}), ${nearestCC.dist.toFixed(1)}m away; ${roadHint}`;
+                            thermalStage2Agents.push(makeAgentRow(
+                                "agent_node/best_route",
+                                `Best Route Agent: Nearest hub ${thermalNearestCCName} at (${fmt(cc.x)}, ${fmt(cc.y)}), ${nearestCC.dist.toFixed(1)}m. Recommended approach ${roadHint}.`,
+                                "low_level_mcp.best_route.recommend_nearest",
+                            ));
+                        }
+                    }
+                    if (thermalStage2Agents.length === 1) {
+                        thermalStage2Agents.push(makeAgentRow(
+                            "agent_node/best_route",
+                            `Best Route Agent: No static hub data loaded; deferring route to on-board planner.`,
+                            "low_level_mcp.best_route.recommend_nearest",
+                        ));
+                    }
+                    emit(buildTurn({
+                        kind: "survivor_stage2",
+                        phase: "lawnmower",
+                        commanderReasoning: "",
+                        commanderMcp: "",
+                        agentsOnly: true,
+                        agents: thermalStage2Agents,
+                        signatureExtra: `survivor:${id}:stage2`,
+                    }));
+
+                    // --- Cell 4 (commander only): survivor alert ---
+                    const thermalRouteLine = thermalRouteHintText
+                        ? `Recommended hub: ${thermalRouteHintText}.`
+                        : "Recommended hub: pending route data.";
+                    emit(buildTurn({
+                        kind: "survivor_alert",
+                        phase: "lawnmower",
+                        commanderReasoning: `🚨 SURVIVOR CONFIRMED (THERMAL SCAN) — ${droneAgentName} at ${coords}. Confidence ${conf}% (gate ≥ 60%), timestamp ${thermalTs}. ${thermalRouteLine}`,
+                        commanderMcp: "high_level_mcp.survivor_alert_broadcast",
+                        agents: [],
+                        signatureExtra: `survivor:${id}:alert`,
+                    }));
+
+                    // Skip the scan_building bio-radar descent flow below.
+                    continue;
+                }
                 const ts = new Date(now).toISOString();
+
+                // --- delegate_flight_mission: retask drone for deep scan hover ---
+                const areaBounds = {
+                    minX: survivor.x - 20,
+                    minY: survivor.y - 20,
+                    maxX: survivor.x + 20,
+                    maxY: survivor.y + 20,
+                };
+                emit(buildTurn({
+                    kind: "lifecycle",
+                    phase,
+                    eventCode: "delegate_flight",
+                    commanderReasoning: `Drone arrive near building ${coords}. Retasking ${droneLabel} drone [${attributedDroneId}] from ${phase} patrol grid to BIO_RADAR_SCAN mission over 40m × 40m bounding area (${fmt(areaBounds.minX)}, ${fmt(areaBounds.minY)}) → (${fmt(areaBounds.maxX)}, ${fmt(areaBounds.maxY)}). Battery at ${drones.find((d) => d.id === attributedDroneId)?.battery.toFixed(0) ?? "?"}%. All other drones maintaining assigned tracks — attribution window open until sensor gate closes.`,
+                    commanderMcp: buildMcpCall("delegate_flight_mission", "deep_scan_hover"),
+                    agents: [
+                        makeAgentRow(
+                            `agent_node/${attributedDroneId}`,
+                            `${droneAgentName}: Flight delegation acknowledged — breaking from ${phase} patrol track. Descending to scan altitude over ${coords}. BIO_RADAR_SCAN mode activated.`,
+                            `low_level_mcp.${attributedDroneId}.switch_mission_mode`,
+                        ),
+                        makeAgentRow(
+                            "agent_node/detection",
+                            `Detection Agent: Weak Heartbeat detected near ${coords}.`,
+                            "low_level_mcp.detection.detect_heartbeat",
+                        ),
+                    ],
+                    signatureExtra: `survivor:${id}:delegate_flight`,
+                }));
 
                 // --- Stage 1 — responder + Detection Agent --------------
                 const stage1Agents: TurnAgentRow[] = [
@@ -700,17 +1078,34 @@ export function useReasoningGenerator() {
                 emit(buildTurn({
                     kind: "survivor_stage1",
                     phase,
-                    commanderReasoning: `Detection spike near ${coords} — ${droneLabel} responder descending for close-range sensor pass. Confidence ${conf}%.`,
+                    commanderReasoning: `Weak Heartbeat detected near ${coords} — ${droneLabel} responder descending for close-range sensor pass.`,
                     commanderMcp: "high_level_mcp.survivor_event_review",
                     agents: stage1Agents,
                     signatureExtra: `survivor:${id}:stage1`,
+                }));
+
+                // --- assign_sensor_analysis: deploy full sensor suite before confirmation ---
+                emit(buildTurn({
+                    kind: "lifecycle",
+                    phase,
+                    eventCode: "sensor_analysis",
+                    commanderReasoning: `Full Bio-Radar sensor analysis suite deployed at ${coords} — ${droneLabel} drone executing cardiac waveform capture (heartbeat cadence at ${conf}% confidence). Consolidated packet forwarding to Database Agent for confidence gate validation (threshold ≥ 60%).`,
+                    commanderMcp: buildMcpCall("assign_sensor_analysis", { x: survivor.x, y: survivor.y }),
+                    agents: [
+                        makeAgentRow(
+                            `agent_node/${attributedDroneId}`,
+                            `${droneAgentName}: Bio-radar suite active at ${coords} — heartbeat waveform locked at ${conf}% confidence, acoustic feed nominal. Consolidated sensor packet forwarded to Database Agent.`,
+                            `low_level_mcp.${attributedDroneId}.run_sensor_suite`,
+                        ),
+                    ],
+                    signatureExtra: `survivor:${id}:sensor_analysis`,
                 }));
 
                 // --- Stage 2 — Database + Best Route --------------------
                 const stage2Agents: TurnAgentRow[] = [
                     makeAgentRow(
                         "agent_node/database",
-                        `Database Agent: Credible — confidence ${conf}% ≥ 60% gate, timestamp ${ts}.`,
+                        `Database Agent: Queried Database, Credible — confidence ${conf}% ≥ 60% gate, timestamp ${ts}.`,
                         "low_level_mcp.database.record_survivor_event",
                     ),
                 ];
@@ -758,6 +1153,38 @@ export function useReasoningGenerator() {
                     agents: stage2Agents,
                     signatureExtra: `survivor:${id}:stage2`,
                 }));
+
+                // --- request_route_optimization: safe rescue corridor computation ---
+                {
+                    const routeMap = staticMapCache;
+                    const routeCC = (routeMap && routeMap.chargingCenters.length > 0)
+                        ? nearestByXY({ x: survivor.x, y: survivor.y }, routeMap.chargingCenters, (c) => c.x, (c) => c.y)
+                        : null;
+                    const routeOrigin = routeCC
+                        ? { x: routeCC.item.x, y: routeCC.item.y }
+                        : SPAWN_POSES.drone_nw;
+                    const routeConstraints = {
+                        avoidCollapsedStructures: true,
+                        avoidDebris: true,
+                        blockedRoadsExcluded: true,
+                        preferSafePassablePaths: true,
+                    };
+                    emit(buildTurn({
+                        kind: "lifecycle",
+                        phase,
+                        eventCode: "route_optimization",
+                        commanderReasoning: `Route optimisation requested for confirmed survivor at ${coords}. Best Route Agent computing safe rescue corridor from ${nearestCCName ?? "primary hub"} at (${fmt(routeOrigin.x)}, ${fmt(routeOrigin.y)}) to survivor position — constraints enforced: collapsed structure avoidance, debris-field exclusion, blocked-road filter active, preference for structurally-assessed passable corridors. Medical team dispatch vector pending route lock.`,
+                        commanderMcp: buildMcpCall("request_route_optimization", "best_route_agent", routeOrigin, { x: survivor.x, y: survivor.y }),
+                        agents: [
+                            makeAgentRow(
+                                "agent_node/best_route",
+                                `Best Route Agent: Safe-path solver activated — origin (${fmt(routeOrigin.x)}, ${fmt(routeOrigin.y)}), target ${coords}. Collapse-zone and debris exclusion polygons loaded. Passable-path graph traversal underway.`,
+                                "low_level_mcp.best_route.compute_safe_route",
+                            ),
+                        ],
+                        signatureExtra: `survivor:${id}:route_optimization`,
+                    }));
+                }
 
                 // --- Stage 3 — Commander alert summary ------------------
                 const routeLine = routeHintText
@@ -822,6 +1249,31 @@ export function useReasoningGenerator() {
                     signatureExtra: "lifecycle:landing_complete",
                 }));
                 missionEndTimerStartRef.current = now;
+            }
+
+            // --- get_mission_summary: mission debrief retrieval before terminal end ---
+            if (!missionSummaryEmittedRef.current && landingCompleteEmittedRef.current
+                && !terminalEndEmittedRef.current && drones.length > 0) {
+                missionSummaryEmittedRef.current = true;
+                const totalDiscovered = survivors.filter((s) => s.discovered).length;
+                for (const d of drones) {
+                    const quadrant = droneQuadrant(d.id) ?? "sector";
+                    emit(buildTurn({
+                        kind: "lifecycle",
+                        phase,
+                        eventCode: "mission_summary",
+                        commanderReasoning: `Retrieving post-mission debrief for ${quadrant} drone [${d.id}] — aggregating flight vector logs, sensor event timeline, survivor contact records, and battery cycle history from agent node. ${d.survivorsFound} survivor contact(s) attributed to this unit (${totalDiscovered} total across AO). Final position (${fmt(d.x)}, ${fmt(d.y)}), battery ${d.battery.toFixed(0)}%. All telemetry and log data queued for vector store ingestion and incident report generation.`,
+                        commanderMcp: buildMcpCall("get_mission_summary", d.id),
+                        agents: [
+                            makeAgentRow(
+                                `agent_node/${d.id}`,
+                                `${quadrant} Agent: Mission debrief packet compiled — flight path vector logged, ${d.survivorsFound} survivor contact(s) recorded, sensor event timeline assembled, battery cycle data captured. Log bundle ready for vector store commit.`,
+                                `low_level_mcp.${d.id}.transmit_mission_log`,
+                            ),
+                        ],
+                        signatureExtra: `lifecycle:mission_summary:${d.id}`,
+                    }));
+                }
             }
 
             // end: terminal signal OR debounced completion after landing.

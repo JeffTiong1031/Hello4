@@ -21,6 +21,22 @@ export interface DroneFrame {
   gz_age_ms: number | null;
 }
 
+/** Per-drone status override published by mission scripts (e.g. the
+ *  failover script flags drone_se on thrust loss). Forwarded verbatim by
+ *  the backend so the UI can swap the condition image and render a
+ *  DAMAGED badge. */
+export interface DroneStatusOverride {
+  damaged?: boolean;
+  /** Filename under `/drones/` that replaces the default condition image. */
+  image?: string;
+  /** Short text rendered on the blinking overlay (e.g. "DAMAGED"). */
+  label?: string;
+  /** Optional machine-readable cause code for filters / analytics. */
+  reason?: string;
+  /** Epoch seconds the override was written. */
+  ts?: number;
+}
+
 export interface MissionState {
   /** When true, the dashboard hides the scan-cover overlay. Set by
    *  `designated_route.py --skip-lawnmower`. Absent / false → overlay enabled. */
@@ -29,6 +45,9 @@ export interface MissionState {
   source?: string;
   /** Epoch seconds the flag was written, for staleness checks if needed. */
   ts?: number;
+  /** Keyed by drone id; present only when a mission script has flagged
+   *  one or more drones (e.g. DAMAGED on thrust loss). */
+  drone_status_overrides?: Record<string, DroneStatusOverride>;
 }
 
 /** Global survivor discovery state piggy-backed onto every fleet frame.
